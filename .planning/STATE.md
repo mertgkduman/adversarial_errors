@@ -1,0 +1,80 @@
+---
+gsd_state_version: '1.0'
+status: planning
+progress:
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 7
+  completed_plans: 0
+  percent: 0
+---
+
+# Project State
+
+## Project Reference
+
+See: .planning/PROJECT.md (updated 2026-10-11)
+
+**Core value:** Make the half-stabilizer ambiguity directly observable through reproducible per-iteration marginal traces and quantitative diagnostics.
+**Current focus:** Phase 1 — Binary Adversarial Trace MVP
+
+## Current Position
+
+Phase: 1 of 3 (Binary Adversarial Trace MVP)
+Plan: 0 of 3 in current phase
+Status: Ready to plan
+Last activity: 2026-10-11 — Initialized project with approved 3-phase vertical-MVP roadmap
+
+Progress: ░░░░░░░░░░ 0%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: —
+- Total execution time: 0.0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:** No execution data yet.
+
+## Accumulated Context
+
+### Decisions
+
+Decisions are logged in PROJECT.md Key Decisions table.
+
+- Use the canonical IBM BB `[[72,12,6]]` code; the originally supplied `[[72,6,12]]` parameters were transposed.
+- Preserve full per-iteration beliefs for both binary BP and BP4.
+- Diagnostic runs use fixed iteration counts rather than early stopping.
+- Adapt the local `affine_decoder` BP4 architecture without a runtime sibling dependency.
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+None.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+
+## Deferred Items
+
+| Category | Item | Status | Deferred At | Milestone |
+|----------|------|--------|-------------|-----------|
+| Codes | Odd-weight stabilizer experiments | Deferred | Initialization | v2+ |
+| Noise | Phenomenological and circuit-level noise | Deferred | Initialization | v2+ |
+
+## Session Continuity
+
+Last session: 2026-10-11
+Stopped at: Project initialized; ready for first quick implementation task
+Resume file: None

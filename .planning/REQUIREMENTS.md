@@ -89,41 +89,41 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CODE-01 | — | Pending |
-| CODE-02 | — | Pending |
-| CODE-03 | — | Pending |
-| CODE-04 | — | Pending |
-| PAIR-01 | — | Pending |
-| PAIR-02 | — | Pending |
-| PAIR-03 | — | Pending |
-| PAIR-04 | — | Pending |
-| PAIR-05 | — | Pending |
-| BINA-01 | — | Pending |
-| BINA-02 | — | Pending |
-| BINA-03 | — | Pending |
-| BP4-01 | — | Pending |
-| BP4-02 | — | Pending |
-| BP4-03 | — | Pending |
-| DECO-01 | — | Pending |
-| DECO-02 | — | Pending |
-| DECO-03 | — | Pending |
-| DECO-04 | — | Pending |
-| DIAG-01 | — | Pending |
-| DIAG-02 | — | Pending |
-| DIAG-03 | — | Pending |
-| DIAG-04 | — | Pending |
-| DIAG-05 | — | Pending |
-| EXPR-01 | — | Pending |
-| EXPR-02 | — | Pending |
-| EXPR-03 | — | Pending |
-| EXPR-04 | — | Pending |
-| EXPR-05 | — | Pending |
+| CODE-01 | Phase 1 | Pending |
+| CODE-02 | Phase 1 | Pending |
+| CODE-03 | Phase 1 | Pending |
+| CODE-04 | Phase 2 | Pending |
+| PAIR-01 | Phase 1 | Pending |
+| PAIR-02 | Phase 3 | Pending |
+| PAIR-03 | Phase 1 | Pending |
+| PAIR-04 | Phase 1 | Pending |
+| PAIR-05 | Phase 3 | Pending |
+| BINA-01 | Phase 1 | Pending |
+| BINA-02 | Phase 1 | Pending |
+| BINA-03 | Phase 1 | Pending |
+| BP4-01 | Phase 2 | Pending |
+| BP4-02 | Phase 2 | Pending |
+| BP4-03 | Phase 2 | Pending |
+| DECO-01 | Phase 2 | Pending |
+| DECO-02 | Phase 2 | Pending |
+| DECO-03 | Phase 2 | Pending |
+| DECO-04 | Phase 2 | Pending |
+| DIAG-01 | Phase 1 | Pending |
+| DIAG-02 | Phase 1 | Pending |
+| DIAG-03 | Phase 2 | Pending |
+| DIAG-04 | Phase 3 | Pending |
+| DIAG-05 | Phase 3 | Pending |
+| EXPR-01 | Phase 1 | Pending |
+| EXPR-02 | Phase 3 | Pending |
+| EXPR-03 | Phase 3 | Pending |
+| EXPR-04 | Phase 3 | Pending |
+| EXPR-05 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 29 total
-- Mapped to phases: 0
-- Unmapped: 29 ⚠️
+- Mapped to phases: 29
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-10-11*
-*Last updated: 2026-10-11 after initial definition*
+*Last updated: 2026-10-11 after roadmap traceability mapping*
