@@ -1,0 +1,44 @@
+schema_version = 1
+
+[[experiments]]
+name = "surface-d3-x"
+code = "surface"
+distance = 3
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 101
+decoders = ["binary", "bp4"]
+
+[[experiments]]
+name = "color-d3-x"
+code = "color"
+distance = 3
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 102
+decoders = ["binary", "bp4"]
+
+[[experiments]]
+name = "bb-72-x"
+code = "bb72"
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 103
+decoders = ["binary", "bp4"]
+
+[[experiments]]
+name = "gross-144-x"
+code = "gross"
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 104
+decoders = ["binary", "bp4"]
+
