@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adversarial-errors"
+version = "0.1.0"
+description = "Trace half-stabilizer adversarial errors through binary BP and BP4 quantum decoders"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "Adversarial Errors contributors" }]
+dependencies = [
+  "matplotlib>=3.9,<4",
+  "numpy>=2.1,<3",
+  "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "hypothesis>=6.120,<7",
+  "pytest>=8.3,<10",
+]
+
+[project.scripts]
+adversarial-errors = "adversarial_errors.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adversarial_errors"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
