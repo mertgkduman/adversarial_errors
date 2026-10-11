@@ -9,3 +9,6 @@ dist/
 build/
 *.egg-info/
 .DS_Store
+
+# Generated local Data App authoring workspace and build products.
+results/html-report-app/
