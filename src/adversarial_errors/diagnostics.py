@@ -1,0 +1,137 @@
+"""Temporal ambiguity and oscillation diagnostics for decoder traces."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+from numpy.typing import NDArray
+
+
+@dataclass(frozen=True)
+class ScalarTraceDiagnostics:
+    window_start: int
+    window_stop: int
+    temporal_mean: NDArray[np.float64]
+    rms_deviation: NDArray[np.float64]
+    max_deviation: NDArray[np.float64]
+    sign_flips: NDArray[np.int64]
+    period_two_amplitude: NDArray[np.float64]
+    lag_two_residual: NDArray[np.float64]
+    support_metrics: dict[str, dict[str, float | int]]
+
+    def summary(self) -> dict[str, Any]:
+        return {
+            "window_start": self.window_start,
+            "window_stop": self.window_stop,
+            "support_metrics": self.support_metrics,
+        }
+
+
+def _support_summary(
+    indices: NDArray[np.int64],
+    mean: NDArray[np.float64],
+    rms: NDArray[np.float64],
+    maximum: NDArray[np.float64],
+    flips: NDArray[np.int64],
+    period_two: NDArray[np.float64],
+    lag_two: NDArray[np.float64],
+) -> dict[str, float | int]:
+    if indices.size == 0:
+        raise ValueError("diagnostic support cannot be empty")
+    return {
+        "size": int(indices.size),
+        "mean_abs_averaged_llr": float(np.mean(np.abs(mean[indices]))),
+        "sum_abs_averaged_llr": float(np.sum(np.abs(mean[indices]))),
+        "rms_deviation": float(np.sqrt(np.mean(np.square(rms[indices])))),
+        "max_deviation": float(np.max(maximum[indices])),
+        "mean_sign_flips": float(np.mean(flips[indices])),
+        "mean_period_two_amplitude": float(np.mean(period_two[indices])),
+        "mean_lag_two_residual": float(np.mean(lag_two[indices])),
+    }
+
+
+def diagnose_scalar_trace(
+    trace: object,
+    *,
+    first_support: object,
+    complement_support: object,
+    window: int | None = None,
+) -> ScalarTraceDiagnostics:
+    values = np.asarray(trace, dtype=np.float64)
+    if values.ndim != 2 or values.shape[0] < 1 or not np.all(np.isfinite(values)):
+        raise ValueError("trace must be a finite (iterations, variables) array")
+    width = values.shape[0] if window is None else int(window)
+    if not 1 <= width <= values.shape[0]:
+        raise ValueError("window must lie within the recorded iteration count")
+    selected = values[-width:]
+    mean = selected.mean(axis=0)
+    deviations = selected - mean
+    rms = np.sqrt(np.mean(np.square(deviations), axis=0))
+    maximum = np.max(np.abs(deviations), axis=0)
+    signs = np.signbit(selected)
+    flips = np.sum(signs[1:] != signs[:-1], axis=0).astype(np.int64)
+    even = selected[::2]
+    odd = selected[1::2]
+    if odd.shape[0]:
+        period_two = np.abs(even[: odd.shape[0]].mean(axis=0) - odd.mean(axis=0)) / 2.0
+    else:
+        period_two = np.zeros(values.shape[1], dtype=np.float64)
+    if selected.shape[0] >= 3:
+        lag_two = np.mean(np.abs(selected[2:] - selected[:-2]), axis=0)
+    else:
+        lag_two = np.zeros(values.shape[1], dtype=np.float64)
+    first = np.asarray(first_support, dtype=np.int64)
+    complement = np.asarray(complement_support, dtype=np.int64)
+    if np.any(first < 0) or np.any(first >= values.shape[1]) or np.any(complement < 0) or np.any(complement >= values.shape[1]):
+        raise ValueError("support index outside trace width")
+    metrics = {
+        "first": _support_summary(first, mean, rms, maximum, flips, period_two, lag_two),
+        "complement": _support_summary(complement, mean, rms, maximum, flips, period_two, lag_two),
+        "union": _support_summary(np.unique(np.concatenate([first, complement])), mean, rms, maximum, flips, period_two, lag_two),
+    }
+    frozen_arrays = [mean, rms, maximum, flips, period_two, lag_two]
+    for array in frozen_arrays:
+        array.setflags(write=False)
+    return ScalarTraceDiagnostics(
+        window_start=values.shape[0] - width + 1,
+        window_stop=values.shape[0],
+        temporal_mean=mean,
+        rms_deviation=rms,
+        max_deviation=maximum,
+        sign_flips=flips,
+        period_two_amplitude=period_two,
+        lag_two_residual=lag_two,
+        support_metrics=metrics,
+    )
+
+
+def bp4_projections(
+    posterior_log_trace: object,
+    stabilizer: object,
+) -> dict[str, NDArray[np.float64]]:
+    """Project authoritative four-state beliefs into named scalar diagnostics."""
+    trace = np.asarray(posterior_log_trace, dtype=np.float64)
+    stabilizer_pauli = np.asarray(stabilizer, dtype=np.uint8)
+    if trace.ndim != 3 or trace.shape[2] != 4 or stabilizer_pauli.shape != (trace.shape[1],):
+        raise ValueError("expected (iterations, qubits, 4) trace and matching stabilizer")
+    if np.any(stabilizer_pauli > 3):
+        raise ValueError("invalid stabilizer Pauli")
+    rows = np.arange(trace.shape[0])[:, None]
+    qubits = np.arange(trace.shape[1])[None, :]
+    directional = trace[:, :, 0] - trace[rows, qubits, stabilizer_pauli[None, :]]
+    maximum = np.max(trace[:, :, 1:], axis=2)
+    any_error_log = maximum + np.log(np.exp(trace[:, :, 1:] - maximum[:, :, None]).sum(axis=2))
+    any_error_llr = trace[:, :, 0] - any_error_log
+    probabilities = np.exp(trace)
+    entropy = -np.sum(probabilities * trace, axis=2)
+    projected = {
+        "identity_vs_stabilizer_pauli": directional,
+        "identity_vs_any_error_llr": any_error_llr,
+        "pauli_entropy": entropy,
+    }
+    for array in projected.values():
+        array.setflags(write=False)
+    return projected
+

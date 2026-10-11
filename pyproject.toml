@@ -31,4 +31,4 @@ packages = ["src/adversarial_errors"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-
+pythonpath = ["src"]

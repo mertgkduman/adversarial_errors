@@ -1,0 +1,20 @@
+import numpy as np
+
+from adversarial_errors.diagnostics import bp4_projections, diagnose_scalar_trace
+
+
+def test_scalar_diagnostics_detect_period_two_zero_average() -> None:
+    trace = np.array([[2.0, -2.0], [-2.0, 2.0], [2.0, -2.0], [-2.0, 2.0]])
+    diagnostics = diagnose_scalar_trace(trace, first_support=[0], complement_support=[1], window=4)
+    assert np.allclose(diagnostics.temporal_mean, 0.0)
+    assert np.allclose(diagnostics.period_two_amplitude, 2.0)
+    assert diagnostics.sign_flips.tolist() == [3, 3]
+    assert diagnostics.support_metrics["first"]["mean_abs_averaged_llr"] == 0.0
+
+
+def test_bp4_projections_have_named_meaning() -> None:
+    probabilities = np.array([[[0.7, 0.1, 0.1, 0.1], [0.4, 0.2, 0.3, 0.1]]])
+    projected = bp4_projections(np.log(probabilities), np.array([1, 2], dtype=np.uint8))
+    assert np.allclose(projected["identity_vs_stabilizer_pauli"], [[np.log(7), np.log(4 / 3)]])
+    assert np.allclose(projected["identity_vs_any_error_llr"], [[np.log(7 / 3), np.log(2 / 3)]])
+    assert np.all(projected["pauli_entropy"] > 0)
