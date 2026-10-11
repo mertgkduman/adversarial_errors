@@ -1,0 +1,123 @@
+{
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "6e4649c314853744adbc27e31a2ebf991bb2b207",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "experiments": [
+      {
+        "clip": 50.0,
+        "code": "surface",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 3,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "surface-d3-x",
+        "sector": "x",
+        "seed": 101,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 3,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "color-d3-x",
+        "sector": "x",
+        "seed": 102,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "clip": 50.0,
+        "code": "bb72",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": null,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "bb-72-x",
+        "sector": "x",
+        "seed": 103,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "clip": 50.0,
+        "code": "gross",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": null,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "gross-144-x",
+        "sector": "x",
+        "seed": 104,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      }
+    ],
+    "schema_version": 1
+  },
+  "runs": [
+    {
+      "manifest_sha256": "151cc9ba0f27ce6fe9a55e9bd9bc2de06119e9a937e40876fa2be09b3eb3bb69",
+      "name": "surface-d3-x",
+      "path": "01-surface-d3-x",
+      "run_id": "cd3f3a5c24f9711c"
+    },
+    {
+      "manifest_sha256": "95aa87823a940c7eda3f234379c95ce09e2b403053a903742c9fcdca991ded98",
+      "name": "color-d3-x",
+      "path": "02-color-d3-x",
+      "run_id": "6e7364943befc08a"
+    },
+    {
+      "manifest_sha256": "3138cc648446d8b2c27d9a15b2f4bc2b86a2ca035bfbb400622c6b8147228182",
+      "name": "bb-72-x",
+      "path": "03-bb-72-x",
+      "run_id": "03b42f291e8cb7a6"
+    },
+    {
+      "manifest_sha256": "a05c287f50a23124d14d2615181442819d2643932cd2416a0dd4746dd8a174c7",
+      "name": "gross-144-x",
+      "path": "04-gross-144-x",
+      "run_id": "5991bb7a2e9e59d5"
+    }
+  ],
+  "schema_version": 1
+}
