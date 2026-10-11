@@ -1,0 +1,23 @@
+schema_version = 1
+
+[[experiments]]
+name = "surface-d7-x"
+code = "surface"
+distance = 7
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 107
+decoders = ["binary", "bp4"]
+
+[[experiments]]
+name = "color-d7-x"
+code = "color"
+distance = 7
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 108
+decoders = ["binary", "bp4"]

@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "6e4649c314853744adbc27e31a2ebf991bb2b207",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "experiments": [
+      {
+        "clip": 50.0,
+        "code": "surface",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 7,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "surface-d7-x",
+        "sector": "x",
+        "seed": 107,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 7,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "color-d7-x",
+        "sector": "x",
+        "seed": 108,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      }
+    ],
+    "schema_version": 1
+  },
+  "runs": [
+    {
+      "manifest_sha256": "2ac24c2d0ce8fd72db9d3ef81f1ccb71f6e3d25dc133ad0e99ee04bd8acab701",
+      "name": "surface-d7-x",
+      "path": "01-surface-d7-x",
+      "run_id": "e7b26ff9bc652cd2"
+    },
+    {
+      "manifest_sha256": "77e4d413c8ee29070113e9e0151f4b3b87645ec317213f8b5922204c6193a9b8",
+      "name": "color-d7-x",
+      "path": "02-color-d7-x",
+      "run_id": "9fc9c59a8d53038b"
+    }
+  ],
+  "schema_version": 1
+}
