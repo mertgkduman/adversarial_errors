@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-11 — Initialized project with approved 3-phase vertical-MVP roadmap
+Last activity: 2026-10-11 — Completed Quick task 261011-h9q: full v1 adversarial BP/BP4 toolkit
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -65,6 +65,7 @@ None.
 
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
+| 261011-h9q | Build the v1 adversarial quantum-error toolkit | 2026-10-11 | 0513387 | [261011-h9q](./quick/261011-h9q-build-the-v1-adversarial-quantum-error-t/) |
 
 ## Deferred Items
 
@@ -76,5 +77,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-11
-Stopped at: Project initialized; ready for first quick implementation task
+Stopped at: Quick task 261011-h9q complete; formal Phase 1 remains ready to plan
 Resume file: None

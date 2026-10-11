@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Adversarial Errors is a Python research toolkit for constructing half-stabilizer errors in quantum error-correcting codes and measuring how belief-propagation decoders behave on the resulting posterior degeneracy. It provides reproducible experiments across surface codes, color codes, `[[72,6,12]]`, and `[[144,12,12]]`, with both binary CSS-sector BP and quaternary BP4 decoding.
+Adversarial Errors is a Python research toolkit for constructing half-stabilizer errors in quantum error-correcting codes and measuring how belief-propagation decoders behave on the resulting posterior degeneracy. It provides reproducible experiments across surface codes, color codes, the canonical bivariate-bicycle `[[72,12,6]]` code, and the gross `[[144,12,12]]` code, with both binary CSS-sector BP and quaternary BP4 decoding.
 
 ## Core Value
 
@@ -22,7 +22,7 @@ Make the half-stabilizer ambiguity directly observable through reproducible per-
 - [ ] Run BP4 under a configurable depolarizing channel while retaining quaternary posterior information.
 - [ ] Trace bit/qubit marginals or LLRs at every decoder iteration.
 - [ ] Compute moving or fixed-window iteration averages and deviations for each adversarial half and its complement.
-- [ ] Compare adversarial behavior across surface, color, `[[72,6,12]]`, and `[[144,12,12]]` code families.
+- [ ] Compare adversarial behavior across surface, color, `[[72,12,6]]`, and `[[144,12,12]]` code families.
 - [ ] Export reproducible, analysis-ready experiment records and summary diagnostics.
 
 ### Out of Scope
@@ -44,7 +44,7 @@ The intended users are researchers investigating quantum LDPC decoding, degenera
 
 - **Language**: Python — supports scientific iteration, sparse linear algebra, notebooks, plotting, and reusable command-line experiments.
 - **Decoder models**: Both binary CSS-sector BP and quaternary BP4 are required in v1 — conclusions should not depend on only one posterior factorization.
-- **Initial code suite**: Surface codes, color codes, `[[72,6,12]]`, and `[[144,12,12]]` — comparisons across all four are part of v1.
+- **Initial code suite**: Surface codes, color codes, the canonical bivariate-bicycle `[[72,12,6]]` code, and the gross `[[144,12,12]]` code — comparisons across all four are part of v1.
 - **Code inputs**: Ship built-in generators/data for the named codes and accept external binary symplectic or CSS check matrices for extension.
 - **Reproducibility**: Every result records code parameters, stabilizer identity, chosen half, complement, channel parameters, decoder configuration, iteration count, and random seed.
 - **Scientific validity**: Verify commutation, dimensions, stabilizer membership, syndrome equivalence, and complement equivalence before interpreting decoder traces.

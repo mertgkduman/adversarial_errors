@@ -10,11 +10,10 @@
 
 | Technology | Version | Purpose | Why Recommended |
 |------------|---------|---------|-----------------|
-| CPython | 3.13.15 | Runtime and CLI | Matches the validated sibling `affine_decoder` environment and has current scientific wheels. |
-| uv | 0.12.21 | Reproducible environments and lockfile | Matches `affine_decoder`; supports exact locked/offline runs after provisioning. |
-| NumPy | 2.5.3 | Dense GF(2), message arrays, trace analysis | Fast, inspectable, and already validated by the reference architecture. |
-| SciPy | 1.18.1 | CSR check matrices and sparse graph preparation | Canonical interchange for the target LDPC matrices; hot loops can use flattened edge arrays. |
-| Pydantic | 2.13.5 | Strict immutable configs, manifests, and results | Mirrors `affine_decoder`'s auditable contracts and rejects ambiguous experiment state. |
+| CPython | 3.12.13 | Runtime and CLI | The locked default avoids a Python 3.13.15 editable-install regression while retaining current scientific wheels. |
+| uv | 0.11.16+ | Reproducible environments and lockfile | Supports exact locked/offline runs after provisioning. |
+| NumPy | 2.5.4 | Dense GF(2), message arrays, trace analysis | Fast, inspectable, and sufficient for the implemented flattened Tanner-graph architecture. |
+| Pydantic | 2.14.0 | Strict configs and manifests | Rejects ambiguous experiment configuration and provides stable resolved records. |
 
 ### Supporting Libraries
 
@@ -42,7 +41,7 @@ uv run pytest -q
 uv run adversarial-errors run experiments/example.toml
 ```
 
-Core runtime dependencies should remain NumPy, SciPy, and Pydantic. Put `qldpc`, `ldpc`, `galois`, plotting, and columnar output in named dependency groups so the reference decoder remains inspectable.
+The implemented core runtime dependencies are NumPy, Pydantic, and Matplotlib. Keep SciPy, `qldpc`, `ldpc`, `galois`, and columnar output optional until sparse scale or external-oracle tests justify them.
 
 ## Decoder Implementation Decision
 
@@ -81,9 +80,9 @@ The BP4 numerical kernels may be adapted from `../affine_decoder/src/affine_deco
 
 | Package | Compatible With | Notes |
 |---------|-----------------|-------|
-| NumPy 2.5.3 | Python 3.13.15 | Validated in `affine_decoder`. |
-| SciPy 1.18.1 | NumPy 2.5.3, Python 3.13.15 | Validated in `affine_decoder`. |
-| Pydantic 2.13.5 | Python 3.13.15 | Use frozen, strict records for public artifacts. |
+| NumPy 2.5.4 | Python 3.11–3.12 | Locked and verified by the project test suite. |
+| Matplotlib 3.11.2 | NumPy 2.5.4, Python 3.11–3.12 | Locked and verified by baseline artifact generation. |
+| Pydantic 2.14.0 | Python 3.11–3.12 | Locked and verified for strict campaign configuration. |
 | qldpc 0.4.1 | Python 3 | Pin exact version because its API is pre-1.0. |
 | ldpc 2.4.1 | Python >=3.10 | Pin and record schedule, method, scaling, and iteration cap explicitly. |
 
