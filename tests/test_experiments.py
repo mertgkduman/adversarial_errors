@@ -43,3 +43,28 @@ def test_experiment_records_damping(tmp_path) -> None:
         tmp_path,
     )
     assert artifacts.manifest["resolved_config"]["damping"] == 0.5
+
+
+def test_affine_experiment_records_two_matrices_and_probability_trace(tmp_path) -> None:
+    artifacts = run_experiment(
+        ExperimentConfig(
+            code="surface",
+            distance=3,
+            iterations=4,
+            window=2,
+            seed=19,
+            decoders=("affine_binary",),
+        ),
+        tmp_path,
+    )
+    record = artifacts.manifest["decoders"]["affine_binary"]
+    assert record["ensemble_size"] == 2
+    assert record["syndrome_conditioning"].startswith("oracle-conditioned")
+    assert len({member["matrix_hash"] for member in record["members"]}) == 2
+    n = artifacts.manifest["code"]["n"]
+    with np.load(artifacts.trace_path) as traces:
+        for representative in ("first", "complement"):
+            assert traces[f"affine_binary_{representative}_probability"].shape == (4, n)
+            assert traces[f"affine_binary_{representative}_llr"].shape == (4, n)
+            assert traces[f"affine_binary_{representative}_member_0_llr"].shape == (4, n)
+            assert traces[f"affine_binary_{representative}_member_1_llr"].shape == (4, n)

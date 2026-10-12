@@ -21,6 +21,7 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from . import __version__
+from .affine import run_affine_binary_ensemble
 from .algebra import in_row_space, pauli_syndrome
 from .bp import BinaryBPConfig, run_binary_bp
 from .bp4 import BP4Config, run_bp4
@@ -44,7 +45,10 @@ class ExperimentConfig(BaseModel):
     error_rate: float = Field(default=0.05, gt=0.0, lt=1.0)
     iterations: int = Field(default=20, ge=1)
     window: int = Field(default=6, ge=1)
-    decoders: tuple[Literal["binary", "bp4"], ...] = ("binary", "bp4")
+    decoders: tuple[Literal["binary", "bp4", "affine_binary"], ...] = ("binary", "bp4")
+    affine_ensemble_size: int = Field(default=2, ge=1)
+    affine_rows_per_member: int = Field(default=1, ge=1)
+    affine_seed: int | None = None
     clip: float = Field(default=50.0, gt=0.0)
     damping: float = Field(default=0.0, ge=0.0, lt=1.0)
     max_trace_bytes: int = Field(default=512 * 1024 * 1024, ge=1)
@@ -325,6 +329,93 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> Experime
             "config_hash": result.config_hash,
             "llr_sign": "log(P(bit=0)/P(bit=1)); negative favors an error",
             "representatives": binary_details,
+        }
+
+    if "affine_binary" in config.decoders:
+        checks = code.hz if pair.sector == "x" else code.hx
+        binary_stabilizer = (pair.stabilizer != 0).astype(np.uint8)
+        construction_seed = config.seed if config.affine_seed is None else config.affine_seed
+        affine_details: dict[str, Any] = {}
+        affine_members: list[dict[str, Any]] | None = None
+        for representative, pauli_error in representative_errors.items():
+            binary_error = (pauli_error != 0).astype(np.uint8)
+            affine = run_affine_binary_ensemble(
+                checks,
+                pair.syndrome,
+                binary_error,
+                binary_stabilizer,
+                error_rate=config.error_rate,
+                config=BinaryBPConfig(
+                    iterations=config.iterations,
+                    clip=config.clip,
+                    damping=config.damping,
+                    trace_mode="full",
+                    max_trace_bytes=config.max_trace_bytes,
+                ),
+                ensemble_size=config.affine_ensemble_size,
+                rows_per_member=config.affine_rows_per_member,
+                seed=construction_seed,
+            )
+            trace_arrays[f"affine_binary_{representative}_probability"] = affine.marginal_probability_trace
+            trace_arrays[f"affine_binary_{representative}_llr"] = affine.posterior_llr_trace
+            for member, member_result in zip(affine.members, affine.member_results, strict=True):
+                assert member_result.trace is not None
+                trace_arrays[f"affine_binary_{representative}_member_{member.member_index}_llr"] = member_result.trace
+            scalar_plot_traces[f"affine binary/{representative}"] = affine.posterior_llr_trace
+            diagnostics = diagnose_scalar_trace(
+                affine.posterior_llr_trace,
+                first_support=pair.first_support,
+                complement_support=pair.complement_support,
+                window=config.window,
+            )
+            outcome = _binary_outcome(
+                code,
+                pair,
+                binary_error,
+                affine.final_hard_decision,
+                affine.syndrome_match,
+            )
+            affine_details[representative] = {
+                "first_syndrome_match": affine.first_syndrome_match,
+                "termination": "iteration_limit",
+                "iterations_completed": config.iterations,
+                "clipped_events": sum(result.clipped_events for result in affine.member_results),
+                "virtual_syndromes": [bits.tolist() for bits in affine.member_virtual_syndromes],
+                "member_first_syndrome_matches": [result.first_syndrome_match for result in affine.member_results],
+                "outcome": outcome,
+                "diagnostics": diagnostics.summary(),
+            }
+            if affine_members is None:
+                affine_members = [
+                    {
+                        "member_index": member.member_index,
+                        "matrix_hash": member.matrix_hash,
+                        "graph_hash": result.graph_hash,
+                        "splitter_rows": member.splitter_rows.tolist(),
+                    }
+                    for member, result in zip(affine.members, affine.member_results, strict=True)
+                ]
+            for support_name, metrics in diagnostics.support_metrics.items():
+                summary_rows.append(
+                    {
+                        "decoder": "affine_binary",
+                        "representative": representative,
+                        "support": support_name,
+                        "residual_class": outcome["residual_class"],
+                        **metrics,
+                    }
+                )
+        assert affine_members is not None
+        decoder_manifest["affine_binary"] = {
+            "config_hash": affine.config_hash,
+            "construction_seed": construction_seed,
+            "ensemble_size": config.affine_ensemble_size,
+            "rows_per_member": config.affine_rows_per_member,
+            "averaging": "arithmetic mean of P(bit=1), converted to log(P(0)/P(1))",
+            "syndrome_conditioning": "oracle-conditioned on the injected representative",
+            "llr_sign": "log(P(bit=0)/P(bit=1)); negative favors an error",
+            "members": affine_members,
+            "representatives": affine_details,
         }
 
     if "bp4" in config.decoders:

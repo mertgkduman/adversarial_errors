@@ -1,0 +1,76 @@
+schema_version = 1
+
+[[experiments]]
+name = "surface-d3-x"
+code = "surface"
+distance = 3
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 101
+decoders = ["affine_binary"]
+
+[[experiments]]
+name = "surface-d7-x"
+code = "surface"
+distance = 7
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 107
+decoders = ["affine_binary"]
+
+[[experiments]]
+name = "color-d3-x"
+code = "color"
+distance = 3
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 102
+decoders = ["affine_binary"]
+
+[[experiments]]
+name = "color-d7-x"
+code = "color"
+distance = 7
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 108
+decoders = ["affine_binary"]
+
+[[experiments]]
+name = "color-d11-x"
+code = "color"
+distance = 11
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 111
+decoders = ["affine_binary"]
+
+[[experiments]]
+name = "bb-72-x"
+code = "bb72"
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 103
+decoders = ["affine_binary"]
+
+[[experiments]]
+name = "gross-144-x"
+code = "gross"
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 104
+decoders = ["affine_binary"]
