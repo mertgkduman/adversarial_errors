@@ -1,0 +1,455 @@
+{
+  "artifacts": {
+    "marginal_trace.png": "b55b9c51a0540da707ffeb6e256ecc07b7d8ce799d38b1e94eef85c4a4f3eb73",
+    "summary.csv": "4e56b2412024899128b56fb58ab4c369e67b40fd96cc9318f4de8fff506cf236",
+    "temporal_mean.png": "8606bbea816d29ad9e6d24758e2def8bec17267a22ebd4419b48c201c75b9df1",
+    "traces.npz": "a4e8a8cf17f5be2b8e83f0c4ce8ac430a50e7d2f089f55a2d8bf2bd36dfe8803"
+  },
+  "code": {
+    "all_checks_even": true,
+    "k": 12,
+    "logical_pairs": 12,
+    "matrix_hash": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02",
+    "metadata": {
+      "distance": 6,
+      "ell": 6,
+      "family": "bivariate-bicycle",
+      "m": 6,
+      "recipe": "A=x^3+y+y^2;B=y^3+x+x^2;Hx=[A|B];Hz=[B^T|A^T]",
+      "recipe_version": 1
+    },
+    "n": 72,
+    "name": "bb-72",
+    "rank_x": 30,
+    "rank_z": 30,
+    "x_check_weights": [
+      6
+    ],
+    "x_checks": 36,
+    "z_check_weights": [
+      6
+    ],
+    "z_checks": 36
+  },
+  "decoders": {
+    "affine_binary": {
+      "averaging": "arithmetic mean of P(bit=1), converted to log(P(0)/P(1))",
+      "config_hash": "92ffa74f60d6212b2df5947cf7edf3ec5b8b3eadf430d999412c925b1eed2a8b",
+      "construction_seed": 103,
+      "ensemble_size": 2,
+      "llr_sign": "log(P(bit=0)/P(bit=1)); negative favors an error",
+      "members": [
+        {
+          "graph_hash": "f1674d89ca8d61e2aa6d27c8c1edd245efd3ea20d6104ae1d7e650aa3e4d2568",
+          "matrix_hash": "ef63a744a00da58ec1ca811a6dc4774a6e9f7569f5f9745126d053d3d154caca",
+          "member_index": 0,
+          "splitter_rows": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "graph_hash": "208f1175f6c573f618ad5e2ebb440863011d3642a8f425818b1eb0168769cb10",
+          "matrix_hash": "5bfc5bd8d8bfb8116a2993ae1a8bfb145c4b1f9b023b97b3a9e2b190b6c5d9bf",
+          "member_index": 1,
+          "splitter_rows": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "representatives": {
+        "complement": {
+          "clipped_events": 12182,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 7.105427357601002e-15,
+                "mean_abs_averaged_llr": 36.043653389117146,
+                "mean_averaged_abs_llr": 36.043653389117146,
+                "mean_lag_two_residual": 0.0,
+                "mean_period_two_amplitude": 0.0,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 7.105427357601002e-15,
+                "size": 3,
+                "sum_abs_averaged_llr": 108.13096016735145,
+                "sum_averaged_abs_llr": 108.13096016735145
+              },
+              "first": {
+                "max_deviation": 7.105427357601002e-15,
+                "mean_abs_averaged_llr": 36.043653389117146,
+                "mean_averaged_abs_llr": 36.043653389117146,
+                "mean_lag_two_residual": 0.0,
+                "mean_period_two_amplitude": 0.0,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 7.105427357601002e-15,
+                "size": 3,
+                "sum_abs_averaged_llr": 108.13096016735145,
+                "sum_averaged_abs_llr": 108.13096016735145
+              },
+              "union": {
+                "max_deviation": 7.105427357601002e-15,
+                "mean_abs_averaged_llr": 36.043653389117146,
+                "mean_averaged_abs_llr": 36.043653389117146,
+                "mean_lag_two_residual": 0.0,
+                "mean_period_two_amplitude": 0.0,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 7.105427357601002e-15,
+                "size": 6,
+                "sum_abs_averaged_llr": 216.26192033470286,
+                "sum_averaged_abs_llr": 216.26192033470286
+              }
+            },
+            "window_start": 15,
+            "window_stop": 20
+          },
+          "first_syndrome_match": 2,
+          "iterations_completed": 20,
+          "member_first_syndrome_matches": [
+            2,
+            2
+          ],
+          "outcome": {
+            "exact_match": true,
+            "residual_class": "exact_representative",
+            "residual_weight": 0,
+            "syndrome_match": true
+          },
+          "termination": "iteration_limit",
+          "virtual_syndromes": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        },
+        "first": {
+          "clipped_events": 11742,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 7.105427357601002e-15,
+                "mean_abs_averaged_llr": 36.043653389117146,
+                "mean_averaged_abs_llr": 36.043653389117146,
+                "mean_lag_two_residual": 0.0,
+                "mean_period_two_amplitude": 0.0,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 7.105427357601002e-15,
+                "size": 3,
+                "sum_abs_averaged_llr": 108.13096016735145,
+                "sum_averaged_abs_llr": 108.13096016735145
+              },
+              "first": {
+                "max_deviation": 7.105427357601002e-15,
+                "mean_abs_averaged_llr": 36.043653389117146,
+                "mean_averaged_abs_llr": 36.043653389117146,
+                "mean_lag_two_residual": 0.0,
+                "mean_period_two_amplitude": 0.0,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 7.105427357601002e-15,
+                "size": 3,
+                "sum_abs_averaged_llr": 108.13096016735145,
+                "sum_averaged_abs_llr": 108.13096016735145
+              },
+              "union": {
+                "max_deviation": 7.105427357601002e-15,
+                "mean_abs_averaged_llr": 36.043653389117146,
+                "mean_averaged_abs_llr": 36.043653389117146,
+                "mean_lag_two_residual": 0.0,
+                "mean_period_two_amplitude": 0.0,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 7.105427357601002e-15,
+                "size": 6,
+                "sum_abs_averaged_llr": 216.26192033470286,
+                "sum_averaged_abs_llr": 216.26192033470286
+              }
+            },
+            "window_start": 15,
+            "window_stop": 20
+          },
+          "first_syndrome_match": 3,
+          "iterations_completed": 20,
+          "member_first_syndrome_matches": [
+            3,
+            3
+          ],
+          "outcome": {
+            "exact_match": true,
+            "residual_class": "exact_representative",
+            "residual_weight": 0,
+            "syndrome_match": true
+          },
+          "termination": "iteration_limit",
+          "virtual_syndromes": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "rows_per_member": 1,
+      "syndrome_conditioning": "oracle-conditioned on the injected representative"
+    }
+  },
+  "pair": {
+    "complement_support": [
+      39,
+      42,
+      48
+    ],
+    "equal_posterior": true,
+    "first_support": [
+      1,
+      2,
+      18
+    ],
+    "pair_hash": "e828391fe81f1851cca8f8c49912fc127e35d3a0b3f97bf456f9ea7c02a8449d",
+    "prior_log_ratio": -0.0,
+    "proof": {
+      "difference_is_stabilizer": true,
+      "disjoint_halves": true,
+      "equal_weight": true,
+      "pauli_syndrome_agrees": true,
+      "same_syndrome": true,
+      "stabilizer_in_declared_row_space": true,
+      "support_partition": true
+    },
+    "sector": "x",
+    "seed": 103,
+    "selection": "deterministic",
+    "selection_index": 0,
+    "stabilizer_index": 0,
+    "stabilizer_support": [
+      1,
+      2,
+      18,
+      39,
+      42,
+      48
+    ],
+    "syndrome": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "0749bf98a105d6a33ed9663f21f8d0c8ebe9301e",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "affine_ensemble_size": 2,
+    "affine_rows_per_member": 1,
+    "affine_seed": null,
+    "clip": 50.0,
+    "code": "bb72",
+    "damping": 0.0,
+    "decoders": [
+      "affine_binary"
+    ],
+    "distance": null,
+    "error_rate": 0.05,
+    "iterations": 20,
+    "max_trace_bytes": 536870912,
+    "name": "bb-72-x",
+    "sector": "x",
+    "seed": 103,
+    "selection": "deterministic",
+    "selection_index": 0,
+    "stabilizer_index": null,
+    "window": 6
+  },
+  "run_id": "2dcd739d298b5eea",
+  "schema_version": 1
+}

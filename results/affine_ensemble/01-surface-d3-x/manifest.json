@@ -1,0 +1,314 @@
+{
+  "artifacts": {
+    "marginal_trace.png": "4129546c5d0fb4b5cfc0818e722fce14fa5fbeeb283783d67a2ae2bca51bbad8",
+    "summary.csv": "9ac0ce8d07d05bf0dcc3c0d536101b0519a5d3f47515434c53e504ba3a72bf16",
+    "temporal_mean.png": "579366e17663394114629bef0cdf4ea461b122f657002562c0194130b023c3d1",
+    "traces.npz": "02a8e1cd944f23b28f57ed8417bf86ea52a185a6612ae167fd9ae9648829404e"
+  },
+  "code": {
+    "all_checks_even": true,
+    "k": 2,
+    "logical_pairs": 2,
+    "matrix_hash": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+    "metadata": {
+      "distance": 3,
+      "family": "surface",
+      "geometry": "periodic-toric",
+      "recipe": "surface-toric-v1"
+    },
+    "n": 18,
+    "name": "surface-toric-d3",
+    "rank_x": 8,
+    "rank_z": 8,
+    "x_check_weights": [
+      4
+    ],
+    "x_checks": 9,
+    "z_check_weights": [
+      4
+    ],
+    "z_checks": 9
+  },
+  "decoders": {
+    "affine_binary": {
+      "averaging": "arithmetic mean of P(bit=1), converted to log(P(0)/P(1))",
+      "config_hash": "1fc78e795893aa324abbedd6b708bcca446afe7cd0d0e5d6210d6897b5a987c3",
+      "construction_seed": 101,
+      "ensemble_size": 2,
+      "llr_sign": "log(P(bit=0)/P(bit=1)); negative favors an error",
+      "members": [
+        {
+          "graph_hash": "1dde55832d1f4f9c7c7d959836a275003b2c70c4d5e10024635670d575f6f9c7",
+          "matrix_hash": "97c21f69cb0df9509b07e890009cdc379de9479b61a9a1bfd1197143d1abb02f",
+          "member_index": 0,
+          "splitter_rows": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "graph_hash": "028e43980fdfb4b159f06f76ac2a16c85ee1de11fb7abcfc9abe48e3bc01c0e0",
+          "matrix_hash": "024a20010b5a83f8041a901566bd86cc486324aeca2a26eddca6445158674d0f",
+          "member_index": 1,
+          "splitter_rows": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "representatives": {
+        "complement": {
+          "clipped_events": 40,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 2.1477621416361004,
+                "mean_abs_averaged_llr": 14.781677168092905,
+                "mean_averaged_abs_llr": 14.781677168092905,
+                "mean_lag_two_residual": 1.7107355918704874,
+                "mean_period_two_amplitude": 0.39078112366457507,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 1.4512118354071486,
+                "size": 2,
+                "sum_abs_averaged_llr": 29.56335433618581,
+                "sum_averaged_abs_llr": 29.56335433618581
+              },
+              "first": {
+                "max_deviation": 2.1990055293089377,
+                "mean_abs_averaged_llr": 15.789956801103264,
+                "mean_averaged_abs_llr": 15.789956801103264,
+                "mean_lag_two_residual": 1.6791400273654116,
+                "mean_period_two_amplitude": 0.470441442199502,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 1.4508537870541074,
+                "size": 2,
+                "sum_abs_averaged_llr": 31.579913602206528,
+                "sum_averaged_abs_llr": 31.579913602206528
+              },
+              "union": {
+                "max_deviation": 2.1990055293089377,
+                "mean_abs_averaged_llr": 15.285816984598084,
+                "mean_averaged_abs_llr": 15.285816984598084,
+                "mean_lag_two_residual": 1.6949378096179495,
+                "mean_period_two_amplitude": 0.43061128293203854,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 1.4510328222743671,
+                "size": 4,
+                "sum_abs_averaged_llr": 61.143267938392334,
+                "sum_averaged_abs_llr": 61.143267938392334
+              }
+            },
+            "window_start": 15,
+            "window_stop": 20
+          },
+          "first_syndrome_match": 1,
+          "iterations_completed": 20,
+          "member_first_syndrome_matches": [
+            2,
+            2
+          ],
+          "outcome": {
+            "exact_match": true,
+            "residual_class": "exact_representative",
+            "residual_weight": 0,
+            "syndrome_match": true
+          },
+          "termination": "iteration_limit",
+          "virtual_syndromes": [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        },
+        "first": {
+          "clipped_events": 40,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 4.169411094435805,
+                "mean_abs_averaged_llr": 28.59643180105456,
+                "mean_averaged_abs_llr": 28.59643180105456,
+                "mean_lag_two_residual": 3.3037685394085994,
+                "mean_period_two_amplitude": 0.8257265382979249,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 2.821258579417359,
+                "size": 2,
+                "sum_abs_averaged_llr": 57.19286360210912,
+                "sum_averaged_abs_llr": 57.19286360210912
+              },
+              "first": {
+                "max_deviation": 4.169748402140883,
+                "mean_abs_averaged_llr": 27.222128218056394,
+                "mean_averaged_abs_llr": 27.222128218056394,
+                "mean_lag_two_residual": 3.2867324788951278,
+                "mean_period_two_amplitude": 0.8356593943705981,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 2.8111167253743576,
+                "size": 2,
+                "sum_abs_averaged_llr": 54.44425643611279,
+                "sum_averaged_abs_llr": 54.44425643611279
+              },
+              "union": {
+                "max_deviation": 4.169748402140883,
+                "mean_abs_averaged_llr": 27.909280009555477,
+                "mean_averaged_abs_llr": 27.909280009555477,
+                "mean_lag_two_residual": 3.2952505091518636,
+                "mean_period_two_amplitude": 0.8306929663342615,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 2.8161922178373677,
+                "size": 4,
+                "sum_abs_averaged_llr": 111.63712003822191,
+                "sum_averaged_abs_llr": 111.63712003822191
+              }
+            },
+            "window_start": 15,
+            "window_stop": 20
+          },
+          "first_syndrome_match": 2,
+          "iterations_completed": 20,
+          "member_first_syndrome_matches": [
+            3,
+            3
+          ],
+          "outcome": {
+            "exact_match": true,
+            "residual_class": "exact_representative",
+            "residual_weight": 0,
+            "syndrome_match": true
+          },
+          "termination": "iteration_limit",
+          "virtual_syndromes": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        }
+      },
+      "rows_per_member": 1,
+      "syndrome_conditioning": "oracle-conditioned on the injected representative"
+    }
+  },
+  "pair": {
+    "complement_support": [
+      9,
+      15
+    ],
+    "equal_posterior": true,
+    "first_support": [
+      0,
+      2
+    ],
+    "pair_hash": "603f54d85282087fd5ed28f5a97a9eb87933514365b6d39038b5cc8c964f955c",
+    "prior_log_ratio": -0.0,
+    "proof": {
+      "difference_is_stabilizer": true,
+      "disjoint_halves": true,
+      "equal_weight": true,
+      "pauli_syndrome_agrees": true,
+      "same_syndrome": true,
+      "stabilizer_in_declared_row_space": true,
+      "support_partition": true
+    },
+    "sector": "x",
+    "seed": 101,
+    "selection": "deterministic",
+    "selection_index": 0,
+    "stabilizer_index": 0,
+    "stabilizer_support": [
+      0,
+      2,
+      9,
+      15
+    ],
+    "syndrome": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "0749bf98a105d6a33ed9663f21f8d0c8ebe9301e",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "affine_ensemble_size": 2,
+    "affine_rows_per_member": 1,
+    "affine_seed": null,
+    "clip": 50.0,
+    "code": "surface",
+    "damping": 0.0,
+    "decoders": [
+      "affine_binary"
+    ],
+    "distance": 3,
+    "error_rate": 0.05,
+    "iterations": 20,
+    "max_trace_bytes": 536870912,
+    "name": "surface-d3-x",
+    "sector": "x",
+    "seed": 101,
+    "selection": "deterministic",
+    "selection_index": 0,
+    "stabilizer_index": null,
+    "window": 6
+  },
+  "run_id": "581e8f44739245b6",
+  "schema_version": 1
+}

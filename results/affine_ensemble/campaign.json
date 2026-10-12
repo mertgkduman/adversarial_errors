@@ -1,0 +1,219 @@
+{
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "0749bf98a105d6a33ed9663f21f8d0c8ebe9301e",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "experiments": [
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "surface",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": 3,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "surface-d3-x",
+        "sector": "x",
+        "seed": 101,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "surface",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": 7,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "surface-d7-x",
+        "sector": "x",
+        "seed": 107,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": 3,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "color-d3-x",
+        "sector": "x",
+        "seed": 102,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": 7,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "color-d7-x",
+        "sector": "x",
+        "seed": 108,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-x",
+        "sector": "x",
+        "seed": 111,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "bb72",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": null,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "bb-72-x",
+        "sector": "x",
+        "seed": 103,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      },
+      {
+        "affine_ensemble_size": 2,
+        "affine_rows_per_member": 1,
+        "affine_seed": null,
+        "clip": 50.0,
+        "code": "gross",
+        "damping": 0.0,
+        "decoders": [
+          "affine_binary"
+        ],
+        "distance": null,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "gross-144-x",
+        "sector": "x",
+        "seed": 104,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      }
+    ],
+    "schema_version": 1
+  },
+  "runs": [
+    {
+      "manifest_sha256": "51a9672b7ef672cbda5285ff9b38db76d772987968e46efe921811f71eb23580",
+      "name": "surface-d3-x",
+      "path": "01-surface-d3-x",
+      "run_id": "581e8f44739245b6"
+    },
+    {
+      "manifest_sha256": "4e3d68b6b5a96878fcf6b8d8682a2501f7e702172ffb30efc38269187636cf67",
+      "name": "surface-d7-x",
+      "path": "02-surface-d7-x",
+      "run_id": "cf8e0aa3910aa5af"
+    },
+    {
+      "manifest_sha256": "a6f13737071db9d0abfe246f7dbd06892bdbbe3eb6006b1a239766e3843bfc47",
+      "name": "color-d3-x",
+      "path": "03-color-d3-x",
+      "run_id": "ca8d0e9e5508c21f"
+    },
+    {
+      "manifest_sha256": "eb8e10ee55627e867435611914fe9c20b09f84ff7a83dcb19d338a34a8d7089d",
+      "name": "color-d7-x",
+      "path": "04-color-d7-x",
+      "run_id": "6a55befcf9922f80"
+    },
+    {
+      "manifest_sha256": "564294981b1466250fbabfcaced13294d90a6277e47e49d9160ebb7b625ad7c4",
+      "name": "color-d11-x",
+      "path": "05-color-d11-x",
+      "run_id": "de50e1da58edc148"
+    },
+    {
+      "manifest_sha256": "dc61b7898fe147371414e13f3b99f2f3d7e16ceffd7c56c49da109284e4d4716",
+      "name": "bb-72-x",
+      "path": "06-bb-72-x",
+      "run_id": "2dcd739d298b5eea"
+    },
+    {
+      "manifest_sha256": "5ccb5113ce5f759cb73691f93726750ac54f62d2980af90eb7276980354c01de",
+      "name": "gross-144-x",
+      "path": "07-gross-144-x",
+      "run_id": "1c314a4d475134da"
+    }
+  ],
+  "schema_version": 1
+}

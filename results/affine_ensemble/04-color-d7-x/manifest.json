@@ -1,0 +1,363 @@
+{
+  "artifacts": {
+    "marginal_trace.png": "e6256d059834ff6c4b633415c1aeabbe643fd83719535773d4a31040da5b4fbf",
+    "summary.csv": "206173c2633a590d4775b6a328dbe568d20a343c6c5a70b6b22bbeace7c825e2",
+    "temporal_mean.png": "c3b260f6cd01826f3b305cbbcf4b401b37832fbf7b9c0bff6a0bc1a2c02166e6",
+    "traces.npz": "83b6b0c42f6125b965af8e0896d1ceaf29838f32e8fe19023ff39d16c6f7021e"
+  },
+  "code": {
+    "all_checks_even": true,
+    "k": 1,
+    "logical_pairs": 1,
+    "matrix_hash": "72b75abb7f0b8fe7eaa6f1117a1f2102eb4b166778d4f0cd213760ef53878faa",
+    "metadata": {
+      "distance": 7,
+      "family": "color",
+      "geometry": "triangular-6.6.6",
+      "recipe": "color-666-v1"
+    },
+    "n": 37,
+    "name": "color-triangular-d7",
+    "rank_x": 18,
+    "rank_z": 18,
+    "x_check_weights": [
+      4,
+      6
+    ],
+    "x_checks": 18,
+    "z_check_weights": [
+      4,
+      6
+    ],
+    "z_checks": 18
+  },
+  "decoders": {
+    "affine_binary": {
+      "averaging": "arithmetic mean of P(bit=1), converted to log(P(0)/P(1))",
+      "config_hash": "993bb61f4313012be7d9f8ebe2e8672081dc6902941aa2c3632c1f14e5ec637b",
+      "construction_seed": 108,
+      "ensemble_size": 2,
+      "llr_sign": "log(P(bit=0)/P(bit=1)); negative favors an error",
+      "members": [
+        {
+          "graph_hash": "7961c6e192a8ee1a0a2ac82e442f0e7c84d5b5d61201f8cfc78fc51173d7c5e7",
+          "matrix_hash": "2dbf77476f4fc43521d92ea9aaaca321e6eca41076af2043569216d06c87bbfe",
+          "member_index": 0,
+          "splitter_rows": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "graph_hash": "1ef76e3f9c9f5074b78ddf3f15af0ff4e8c910653bb27537e2fdaa4119b04026",
+          "matrix_hash": "e268aabda13bb1eefe19ed1936f4dc6abd1d4259be8f1190c81779d7a30b31af",
+          "member_index": 1,
+          "splitter_rows": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "representatives": {
+        "complement": {
+          "clipped_events": 40,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 3.4004998319075384,
+                "mean_abs_averaged_llr": 0.9763478336525557,
+                "mean_averaged_abs_llr": 0.9763478336525557,
+                "mean_lag_two_residual": 1.7915505831457061,
+                "mean_period_two_amplitude": 0.14121713239204922,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 1.3072192813573713,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.9526956673051115,
+                "sum_averaged_abs_llr": 1.9526956673051115
+              },
+              "first": {
+                "max_deviation": 1.0573017540372054,
+                "mean_abs_averaged_llr": 10.192284632968228,
+                "mean_averaged_abs_llr": 10.192284632968228,
+                "mean_lag_two_residual": 0.5364246730513327,
+                "mean_period_two_amplitude": 0.0017481580874815217,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.46404105195839174,
+                "size": 2,
+                "sum_abs_averaged_llr": 20.384569265936456,
+                "sum_averaged_abs_llr": 20.384569265936456
+              },
+              "union": {
+                "max_deviation": 3.4004998319075384,
+                "mean_abs_averaged_llr": 5.584316233310392,
+                "mean_averaged_abs_llr": 5.584316233310392,
+                "mean_lag_two_residual": 1.1639876280985195,
+                "mean_period_two_amplitude": 0.07148264523976537,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.980855837382623,
+                "size": 4,
+                "sum_abs_averaged_llr": 22.337264933241567,
+                "sum_averaged_abs_llr": 22.337264933241567
+              }
+            },
+            "window_start": 15,
+            "window_stop": 20
+          },
+          "first_syndrome_match": 2,
+          "iterations_completed": 20,
+          "member_first_syndrome_matches": [
+            null,
+            4
+          ],
+          "outcome": {
+            "exact_match": true,
+            "residual_class": "exact_representative",
+            "residual_weight": 0,
+            "syndrome_match": true
+          },
+          "termination": "iteration_limit",
+          "virtual_syndromes": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "first": {
+          "clipped_events": 40,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 0.35581222247488675,
+                "mean_abs_averaged_llr": 7.157971561288191,
+                "mean_averaged_abs_llr": 7.157971561288191,
+                "mean_lag_two_residual": 0.23193243056483825,
+                "mean_period_two_amplitude": 0.010938340461048912,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.17132903708567196,
+                "size": 2,
+                "sum_abs_averaged_llr": 14.315943122576382,
+                "sum_averaged_abs_llr": 14.315943122576382
+              },
+              "first": {
+                "max_deviation": 0.24715704417391382,
+                "mean_abs_averaged_llr": 0.7641064672818978,
+                "mean_averaged_abs_llr": 0.7641064672818978,
+                "mean_lag_two_residual": 0.24757067966475627,
+                "mean_period_two_amplitude": 0.0053137054273656725,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.13352673871418053,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.5282129345637956,
+                "sum_averaged_abs_llr": 1.5282129345637956
+              },
+              "union": {
+                "max_deviation": 0.35581222247488675,
+                "mean_abs_averaged_llr": 3.9610390142850442,
+                "mean_averaged_abs_llr": 3.9610390142850442,
+                "mean_lag_two_residual": 0.23975155511479726,
+                "mean_period_two_amplitude": 0.008126022944207292,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.15359529436208094,
+                "size": 4,
+                "sum_abs_averaged_llr": 15.844156057140177,
+                "sum_averaged_abs_llr": 15.844156057140177
+              }
+            },
+            "window_start": 15,
+            "window_stop": 20
+          },
+          "first_syndrome_match": 3,
+          "iterations_completed": 20,
+          "member_first_syndrome_matches": [
+            3,
+            null
+          ],
+          "outcome": {
+            "exact_match": true,
+            "residual_class": "exact_representative",
+            "residual_weight": 0,
+            "syndrome_match": true
+          },
+          "termination": "iteration_limit",
+          "virtual_syndromes": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ]
+        }
+      },
+      "rows_per_member": 1,
+      "syndrome_conditioning": "oracle-conditioned on the injected representative"
+    }
+  },
+  "pair": {
+    "complement_support": [
+      7,
+      8
+    ],
+    "equal_posterior": true,
+    "first_support": [
+      1,
+      2
+    ],
+    "pair_hash": "0ae27a004c1251383f7a8441cc494bda07e8fa68ebb44fa5e16789c4f001be99",
+    "prior_log_ratio": -0.0,
+    "proof": {
+      "difference_is_stabilizer": true,
+      "disjoint_halves": true,
+      "equal_weight": true,
+      "pauli_syndrome_agrees": true,
+      "same_syndrome": true,
+      "stabilizer_in_declared_row_space": true,
+      "support_partition": true
+    },
+    "sector": "x",
+    "seed": 108,
+    "selection": "deterministic",
+    "selection_index": 0,
+    "stabilizer_index": 0,
+    "stabilizer_support": [
+      1,
+      2,
+      7,
+      8
+    ],
+    "syndrome": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "0749bf98a105d6a33ed9663f21f8d0c8ebe9301e",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "affine_ensemble_size": 2,
+    "affine_rows_per_member": 1,
+    "affine_seed": null,
+    "clip": 50.0,
+    "code": "color",
+    "damping": 0.0,
+    "decoders": [
+      "affine_binary"
+    ],
+    "distance": 7,
+    "error_rate": 0.05,
+    "iterations": 20,
+    "max_trace_bytes": 536870912,
+    "name": "color-d7-x",
+    "sector": "x",
+    "seed": 108,
+    "selection": "deterministic",
+    "selection_index": 0,
+    "stabilizer_index": null,
+    "window": 6
+  },
+  "run_id": "6a55befcf9922f80",
+  "schema_version": 1
+}
