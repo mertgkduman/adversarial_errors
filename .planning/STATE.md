@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-11 - Completed quick task 261011-vvb: Compare color d=11 boundary/interior splits and numerical controls in 60-iteration BP/BP4 runs
+Last activity: 2026-10-11 - Completed quick task 261011-whb: Add mean absolute over time diagnostics as report columns for binary BP and BP4
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -69,6 +69,7 @@ None.
 | 261011-jw4 | Run distance-7 surface and color half-stabilizer BP/BP4 experiments and add d3-vs-d7 results to the HTML report | 2026-10-11 | 9abcefd | [261011-jw4](./quick/261011-jw4-run-distance-7-surface-and-color-half-st/) |
 | 261011-kjt | Run color-code distance-11 half-stabilizer BP/BP4 experiment and add d3-d7-d11 progression to the HTML report | 2026-10-11 | 53c5705 | [261011-kjt](./quick/261011-kjt-run-color-code-distance-11-half-stabiliz/) |
 | 261011-vvb | Compare color d=11 boundary/interior stabilizers, half-splits, clipping, and damping across 60-iteration BP/BP4 runs | 2026-10-11 | cb2fb85 | [261011-vvb](./quick/261011-vvb-compare-boundary-and-interior-color-code/) |
+| 261011-whb | Add mean absolute over time diagnostics as report columns for binary BP and BP4 | 2026-10-11 | 6b053d6 | [261011-whb](./quick/261011-whb-add-mean-absolute-over-time-diagnostics-/) |
 
 ## Deferred Items
 
@@ -80,5 +81,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-11
-Stopped at: Quick task 261011-vvb complete; formal Phase 1 remains ready to plan
+Stopped at: Quick task 261011-whb complete; formal Phase 1 remains ready to plan
 Resume file: None
