@@ -14,6 +14,7 @@ class ScalarTraceDiagnostics:
     window_start: int
     window_stop: int
     temporal_mean: NDArray[np.float64]
+    temporal_mean_absolute: NDArray[np.float64]
     rms_deviation: NDArray[np.float64]
     max_deviation: NDArray[np.float64]
     sign_flips: NDArray[np.int64]
@@ -32,6 +33,7 @@ class ScalarTraceDiagnostics:
 def _support_summary(
     indices: NDArray[np.int64],
     mean: NDArray[np.float64],
+    mean_absolute: NDArray[np.float64],
     rms: NDArray[np.float64],
     maximum: NDArray[np.float64],
     flips: NDArray[np.int64],
@@ -44,6 +46,8 @@ def _support_summary(
         "size": int(indices.size),
         "mean_abs_averaged_llr": float(np.mean(np.abs(mean[indices]))),
         "sum_abs_averaged_llr": float(np.sum(np.abs(mean[indices]))),
+        "mean_averaged_abs_llr": float(np.mean(mean_absolute[indices])),
+        "sum_averaged_abs_llr": float(np.sum(mean_absolute[indices])),
         "rms_deviation": float(np.sqrt(np.mean(np.square(rms[indices])))),
         "max_deviation": float(np.max(maximum[indices])),
         "mean_sign_flips": float(np.mean(flips[indices])),
@@ -67,6 +71,7 @@ def diagnose_scalar_trace(
         raise ValueError("window must lie within the recorded iteration count")
     selected = values[-width:]
     mean = selected.mean(axis=0)
+    mean_absolute = np.abs(selected).mean(axis=0)
     deviations = selected - mean
     rms = np.sqrt(np.mean(np.square(deviations), axis=0))
     maximum = np.max(np.abs(deviations), axis=0)
@@ -87,17 +92,20 @@ def diagnose_scalar_trace(
     if np.any(first < 0) or np.any(first >= values.shape[1]) or np.any(complement < 0) or np.any(complement >= values.shape[1]):
         raise ValueError("support index outside trace width")
     metrics = {
-        "first": _support_summary(first, mean, rms, maximum, flips, period_two, lag_two),
-        "complement": _support_summary(complement, mean, rms, maximum, flips, period_two, lag_two),
-        "union": _support_summary(np.unique(np.concatenate([first, complement])), mean, rms, maximum, flips, period_two, lag_two),
+        "first": _support_summary(first, mean, mean_absolute, rms, maximum, flips, period_two, lag_two),
+        "complement": _support_summary(complement, mean, mean_absolute, rms, maximum, flips, period_two, lag_two),
+        "union": _support_summary(
+            np.unique(np.concatenate([first, complement])), mean, mean_absolute, rms, maximum, flips, period_two, lag_two
+        ),
     }
-    frozen_arrays = [mean, rms, maximum, flips, period_two, lag_two]
+    frozen_arrays = [mean, mean_absolute, rms, maximum, flips, period_two, lag_two]
     for array in frozen_arrays:
         array.setflags(write=False)
     return ScalarTraceDiagnostics(
         window_start=values.shape[0] - width + 1,
         window_stop=values.shape[0],
         temporal_mean=mean,
+        temporal_mean_absolute=mean_absolute,
         rms_deviation=rms,
         max_deviation=maximum,
         sign_flips=flips,
@@ -134,4 +142,3 @@ def bp4_projections(
     for array in projected.values():
         array.setflags(write=False)
     return projected
-

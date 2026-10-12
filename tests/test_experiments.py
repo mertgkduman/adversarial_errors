@@ -1,3 +1,4 @@
+import csv
 import json
 
 import numpy as np
@@ -19,6 +20,10 @@ def test_experiment_writes_complete_replayable_artifacts(tmp_path) -> None:
     with np.load(artifacts.trace_path) as traces:
         assert np.array_equal(traces["binary_first_llr"], traces["binary_complement_llr"])
         assert np.array_equal(traces["bp4_first_log_weights"], traces["bp4_complement_log_weights"])
+    with artifacts.summary_path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    assert all("mean_averaged_abs_llr" in row for row in rows)
+    assert all(float(row["mean_averaged_abs_llr"]) >= float(row["mean_abs_averaged_llr"]) for row in rows)
     comparison = replay_manifest(artifacts.manifest_path, tmp_path / "replay")
     assert comparison == {"trace_equal": True, "discrete_equal": True, "passed": True}
 

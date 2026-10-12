@@ -7,9 +7,11 @@ def test_scalar_diagnostics_detect_period_two_zero_average() -> None:
     trace = np.array([[2.0, -2.0], [-2.0, 2.0], [2.0, -2.0], [-2.0, 2.0]])
     diagnostics = diagnose_scalar_trace(trace, first_support=[0], complement_support=[1], window=4)
     assert np.allclose(diagnostics.temporal_mean, 0.0)
+    assert np.allclose(diagnostics.temporal_mean_absolute, 2.0)
     assert np.allclose(diagnostics.period_two_amplitude, 2.0)
     assert diagnostics.sign_flips.tolist() == [3, 3]
     assert diagnostics.support_metrics["first"]["mean_abs_averaged_llr"] == 0.0
+    assert diagnostics.support_metrics["first"]["mean_averaged_abs_llr"] == 2.0
 
 
 def test_bp4_projections_have_named_meaning() -> None:
