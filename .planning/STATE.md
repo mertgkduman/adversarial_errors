@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-11 - Completed quick task 261011-whb: Add mean absolute over time diagnostics as report columns for binary BP and BP4
+Last activity: 2026-10-11 - Completed quick task 261011-x1l: Implement and report a two-member affine binary-BP ensemble
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -52,6 +52,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Preserve full per-iteration beliefs for both binary BP and BP4.
 - Diagnostic runs use fixed iteration counts rather than early stopping.
 - Adapt the local `affine_decoder` BP4 architecture without a runtime sibling dependency.
+- Average affine ensemble bit marginals in probability space, not by averaging LLRs.
+- Treat planted-error virtual syndromes as an explicitly oracle-conditioned diagnostic until an operational path-selection rule is implemented.
 
 ### Pending Todos
 
@@ -70,6 +72,7 @@ None.
 | 261011-kjt | Run color-code distance-11 half-stabilizer BP/BP4 experiment and add d3-d7-d11 progression to the HTML report | 2026-10-11 | 53c5705 | [261011-kjt](./quick/261011-kjt-run-color-code-distance-11-half-stabiliz/) |
 | 261011-vvb | Compare color d=11 boundary/interior stabilizers, half-splits, clipping, and damping across 60-iteration BP/BP4 runs | 2026-10-11 | cb2fb85 | [261011-vvb](./quick/261011-vvb-compare-boundary-and-interior-color-code/) |
 | 261011-whb | Add mean absolute over time diagnostics as report columns for binary BP and BP4 | 2026-10-11 | 6b053d6 | [261011-whb](./quick/261011-whb-add-mean-absolute-over-time-diagnostics-/) |
+| 261011-x1l | Implement a two-member affine binary BP ensemble and add its experiment results to the HTML report | 2026-10-11 | 56a2ded | [261011-x1l](./quick/261011-x1l-implement-a-two-member-affine-binary-bp-/) |
 
 ## Deferred Items
 
