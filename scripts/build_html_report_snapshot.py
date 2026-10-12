@@ -13,6 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "results" / "baseline"
 DISTANCE7 = ROOT / "results" / "distance7"
+DISTANCE11 = ROOT / "results" / "distance11"
 OUTPUT = ROOT / "results" / "html-report-snapshot.json"
 TAIL_WINDOW = 6
 
@@ -22,13 +23,13 @@ def source_metadata(label: str, files: list[str], definitions: list[dict]) -> di
         "label": label,
         "files": files,
         "filters": [
-            "Baseline and distance-7 campaigns: p=0.05, X-error sector, 20 fixed iterations, final six-iteration diagnostic window.",
+            "Baseline plus distance-7 and color distance-11 campaigns: p=0.05, X-error sector, 20 fixed iterations, final six-iteration diagnostic window.",
             "One deterministic half-stabilizer pair from the first eligible generator per code.",
         ],
         "evidenceFlow": [
             {
                 "title": "Experiment execution",
-                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for six runs spanning surface/color distances 3 and 7 plus the two BB codes.",
+                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for seven runs spanning surface distances 3 and 7, color distances 3, 7, and 11, plus the two BB codes.",
             },
             {
                 "title": "Report transformation",
@@ -42,12 +43,12 @@ def source_metadata(label: str, files: list[str], definitions: list[dict]) -> di
 def main() -> None:
     run_dirs = [
         path
-        for campaign in (BASELINE, DISTANCE7)
+        for campaign in (BASELINE, DISTANCE7, DISTANCE11)
         for path in sorted(campaign.glob("0*"))
         if path.is_dir()
     ]
-    if len(run_dirs) != 6:
-        raise RuntimeError(f"expected six experiment runs, found {len(run_dirs)}")
+    if len(run_dirs) != 7:
+        raise RuntimeError(f"expected seven experiment runs, found {len(run_dirs)}")
 
     code_rows: list[dict] = []
     outcome_rows: list[dict] = []
@@ -82,6 +83,7 @@ def main() -> None:
                     "surface-toric-d7": "Surface toric d=7",
                     "color-triangular-d3": "Color d=3",
                     "color-triangular-d7": "Color d=7",
+                    "color-triangular-d11": "Color d=11",
                     "bb-72": "[[72,12,6]] BB",
                     "gross-144": "[[144,12,12]] Gross",
                 }[code_name],
@@ -285,7 +287,7 @@ def main() -> None:
         "title": "Half-stabilizer errors produce code- and distance-dependent BP failure signatures",
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "status": "reviewed",
-        "buildStatus": "creating",
+        "buildStatus": "complete",
         "filters": [],
         "queries": {
             "code_metadata": {
