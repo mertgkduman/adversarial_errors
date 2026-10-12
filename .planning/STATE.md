@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-11 - Completed quick task 261011-x1l: Implement and report a two-member affine binary-BP ensemble
+Last activity: 2026-10-12 - Completed quick task 261012-0c7: Move affine results into a dedicated report tab with nested code tabs
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -73,6 +73,7 @@ None.
 | 261011-vvb | Compare color d=11 boundary/interior stabilizers, half-splits, clipping, and damping across 60-iteration BP/BP4 runs | 2026-10-11 | cb2fb85 | [261011-vvb](./quick/261011-vvb-compare-boundary-and-interior-color-code/) |
 | 261011-whb | Add mean absolute over time diagnostics as report columns for binary BP and BP4 | 2026-10-11 | 6b053d6 | [261011-whb](./quick/261011-whb-add-mean-absolute-over-time-diagnostics-/) |
 | 261011-x1l | Implement a two-member affine binary BP ensemble and add its experiment results to the HTML report | 2026-10-11 | 56a2ded | [261011-x1l](./quick/261011-x1l-implement-a-two-member-affine-binary-bp-/) |
+| 261012-0c7 | Move affine results into a dedicated report tab with nested code tabs | 2026-10-12 | 58665cd | [261012-0c7](./quick/261012-0c7-move-affine-results-into-a-dedicated-rep/) |
 
 ## Deferred Items
 
@@ -83,6 +84,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-10-11
-Stopped at: Quick task 261011-whb complete; formal Phase 1 remains ready to plan
+Last session: 2026-10-12
+Stopped at: Quick task 261012-0c7 complete; formal Phase 1 remains ready to plan
 Resume file: None
