@@ -46,6 +46,7 @@ class ExperimentConfig(BaseModel):
     window: int = Field(default=6, ge=1)
     decoders: tuple[Literal["binary", "bp4"], ...] = ("binary", "bp4")
     clip: float = Field(default=50.0, gt=0.0)
+    damping: float = Field(default=0.0, ge=0.0, lt=1.0)
     max_trace_bytes: int = Field(default=512 * 1024 * 1024, ge=1)
 
     @model_validator(mode="after")
@@ -284,6 +285,7 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> Experime
                 config=BinaryBPConfig(
                     iterations=config.iterations,
                     clip=config.clip,
+                    damping=config.damping,
                     trace_mode="full",
                     max_trace_bytes=config.max_trace_bytes,
                 ),
@@ -336,6 +338,7 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> Experime
                 config=BP4Config(
                     iterations=config.iterations,
                     clip=config.clip,
+                    damping=config.damping,
                     trace_mode="full",
                     max_trace_bytes=config.max_trace_bytes,
                 ),
@@ -470,4 +473,3 @@ def replay_manifest(manifest_path: str | Path, output_dir: str | Path) -> dict[s
 
 def validate_suite() -> list[dict[str, Any]]:
     return [code.validation_record() for code in standard_suite()]
-

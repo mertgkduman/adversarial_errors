@@ -31,3 +31,10 @@ def test_z_sector_experiment_uses_matching_css_decoder(tmp_path) -> None:
     assert artifacts.manifest["pair"]["sector"] == "z"
     assert set(artifacts.manifest["decoders"]) == {"binary", "bp4"}
 
+
+def test_experiment_records_damping(tmp_path) -> None:
+    artifacts = run_experiment(
+        ExperimentConfig(code="color", distance=3, iterations=3, window=2, damping=0.5),
+        tmp_path,
+    )
+    assert artifacts.manifest["resolved_config"]["damping"] == 0.5

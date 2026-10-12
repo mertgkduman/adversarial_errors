@@ -36,3 +36,15 @@ def test_bp4_explicit_prior_and_budget() -> None:
     with pytest.raises(MemoryError):
         run_bp4(checks, [0], config=BP4Config(iterations=2, max_trace_bytes=1))
 
+
+def test_bp4_damping_is_validated_and_zero_preserves_trace() -> None:
+    checks = np.array([[1, 1, 0], [0, 1, 1]], dtype=np.uint8)
+    syndrome = np.array([1, 0], dtype=np.uint8)
+    default = run_bp4(checks, syndrome, config=BP4Config(iterations=5))
+    explicit_zero = run_bp4(checks, syndrome, config=BP4Config(iterations=5, damping=0.0))
+    damped = run_bp4(checks, syndrome, config=BP4Config(iterations=5, damping=0.5))
+    assert np.array_equal(default.trace, explicit_zero.trace)
+    assert not np.allclose(default.trace, damped.trace)
+    assert np.allclose(np.exp(damped.trace).sum(axis=2), 1.0)
+    with pytest.raises(ValueError, match="damping"):
+        BP4Config(damping=-0.1)

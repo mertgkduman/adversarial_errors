@@ -24,6 +24,7 @@ def _frozen(array: object, dtype: object | None = None) -> np.ndarray:
 class BinaryBPConfig:
     iterations: int = 20
     clip: float = 50.0
+    damping: float = 0.0
     trace_mode: TraceMode = "full"
     max_trace_bytes: int = 512 * 1024 * 1024
 
@@ -32,6 +33,8 @@ class BinaryBPConfig:
             raise ValueError("iterations must be positive")
         if self.clip <= 0:
             raise ValueError("clip must be positive")
+        if not 0.0 <= self.damping < 1.0:
+            raise ValueError("damping must be in [0, 1)")
         if self.trace_mode not in {"off", "aggregate", "full"}:
             raise ValueError("trace_mode must be off, aggregate, or full")
 
@@ -89,14 +92,18 @@ def binary_bp_step(
     state: BinaryBPState,
     *,
     clip: float = 50.0,
+    damping: float = 0.0,
 ) -> tuple[BinaryBPState, BinaryBPSnapshot]:
     target = binary_matrix(syndrome, ndim=1)
     prior = np.asarray(channel_llr, dtype=np.float64)
     if target.shape != (graph.check_count,) or prior.shape != (graph.variable_count,):
         raise ValueError("syndrome or prior shape does not match graph")
     incoming = np.asarray(state.variable_to_check, dtype=np.float64)
-    if incoming.shape != (graph.edge_count,):
+    previous_check = np.asarray(state.check_to_variable, dtype=np.float64)
+    if incoming.shape != (graph.edge_count,) or previous_check.shape != (graph.edge_count,):
         raise ValueError("state does not match graph")
+    if not 0.0 <= damping < 1.0:
+        raise ValueError("damping must be in [0, 1)")
     check_messages = np.zeros(graph.edge_count, dtype=np.float64)
     clipped_events = 0
     epsilon = np.finfo(np.float64).eps
@@ -114,7 +121,7 @@ def binary_bp_step(
             clipped = float(np.clip(raw, -clip, clip))
             if clipped != raw:
                 clipped_events += 1
-            check_messages[edge] = clipped
+            check_messages[edge] = clipped if damping == 0.0 else (1.0 - damping) * clipped + damping * previous_check[edge]
     posterior = prior.copy()
     for variable in range(graph.variable_count):
         posterior[variable] += float(check_messages[graph.variable_edges(variable)].sum())
@@ -129,7 +136,7 @@ def binary_bp_step(
             clipped = float(np.clip(raw, -clip, clip))
             if clipped != raw:
                 clipped_events += 1
-            next_messages[edge] = clipped
+            next_messages[edge] = clipped if damping == 0.0 else (1.0 - damping) * clipped + damping * incoming[edge]
     next_state = BinaryBPState(
         iteration=state.iteration + 1,
         variable_to_check=_frozen(next_messages),
@@ -177,7 +184,14 @@ def run_binary_bp(
     total_clipped = 0
     final_snapshot: BinaryBPSnapshot | None = None
     for _ in range(resolved.iterations):
-        state, snapshot = binary_bp_step(graph, syndrome, prior, state, clip=resolved.clip)
+        state, snapshot = binary_bp_step(
+            graph,
+            syndrome,
+            prior,
+            state,
+            clip=resolved.clip,
+            damping=resolved.damping,
+        )
         final_snapshot = snapshot
         total_clipped += snapshot.clipped_events
         if snapshot.syndrome_match and first_match is None:
@@ -192,7 +206,7 @@ def run_binary_bp(
     config_hash = stable_array_hash(
         prior,
         np.asarray(syndrome, dtype=np.uint8),
-        labels=("binary-bp-v1", str(resolved.iterations), str(resolved.clip)),
+        labels=("binary-bp-v2", str(resolved.iterations), str(resolved.clip), str(resolved.damping)),
     )
     return BinaryBPResult(
         final_state=state,
@@ -204,4 +218,3 @@ def run_binary_bp(
         config_hash=config_hash,
         clipped_events=total_clipped,
     )
-

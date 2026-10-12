@@ -77,6 +77,7 @@ iterations = 20
 window = 6
 decoders = ["binary", "bp4"]
 clip = 50.0
+damping = 0.0 # fraction of each previous message retained; must be in [0, 1)
 max_trace_bytes = 536870912
 ```
 

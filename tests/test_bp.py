@@ -44,3 +44,13 @@ def test_binary_explicit_prior() -> None:
     result = run_binary_bp(np.array([[1, 1, 1]], dtype=np.uint8), [1], channel_llr=prior)
     assert result.final_snapshot.posterior_llr.shape == (3,)
 
+
+def test_binary_damping_is_validated_and_zero_preserves_trace() -> None:
+    checks = np.array([[1, 1, 0], [0, 1, 1]], dtype=np.uint8)
+    default = run_binary_bp(checks, [1, 0], config=BinaryBPConfig(iterations=5))
+    explicit_zero = run_binary_bp(checks, [1, 0], config=BinaryBPConfig(iterations=5, damping=0.0))
+    damped = run_binary_bp(checks, [1, 0], config=BinaryBPConfig(iterations=5, damping=0.5))
+    assert np.array_equal(default.trace, explicit_zero.trace)
+    assert not np.allclose(default.trace, damped.trace)
+    with pytest.raises(ValueError, match="damping"):
+        BinaryBPConfig(damping=1.0)

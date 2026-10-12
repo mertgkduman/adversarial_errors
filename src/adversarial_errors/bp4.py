@@ -39,6 +39,7 @@ def _anticommutes(local_pauli: int) -> NDArray[np.bool_]:
 class BP4Config:
     iterations: int = 20
     clip: float = 50.0
+    damping: float = 0.0
     trace_mode: TraceMode = "full"
     max_trace_bytes: int = 512 * 1024 * 1024
 
@@ -47,6 +48,8 @@ class BP4Config:
             raise ValueError("iterations must be positive")
         if self.clip <= 0:
             raise ValueError("clip must be positive")
+        if not 0.0 <= self.damping < 1.0:
+            raise ValueError("damping must be in [0, 1)")
         if self.trace_mode not in {"off", "aggregate", "full"}:
             raise ValueError("trace_mode must be off, aggregate, or full")
 
@@ -110,14 +113,18 @@ def bp4_step(
     state: BP4State,
     *,
     clip: float = 50.0,
+    damping: float = 0.0,
 ) -> tuple[BP4State, BP4Snapshot]:
     target = np.asarray(syndrome, dtype=np.uint8)
     prior = _validated_prior(log_prior, graph.variable_count)
     if target.shape != (graph.check_count,) or np.any(target > 1):
         raise ValueError("syndrome shape does not match graph")
     incoming = np.asarray(state.variable_to_check, dtype=np.float64)
-    if incoming.shape != (graph.edge_count, 4):
+    previous_check = np.asarray(state.check_to_variable, dtype=np.float64)
+    if incoming.shape != (graph.edge_count, 4) or previous_check.shape != (graph.edge_count,):
         raise ValueError("state does not match graph")
+    if not 0.0 <= damping < 1.0:
+        raise ValueError("damping must be in [0, 1)")
     scalar_incoming = np.zeros(graph.edge_count, dtype=np.float64)
     clipped_events = 0
     for edge in range(graph.edge_count):
@@ -139,7 +146,7 @@ def bp4_step(
             clipped = float(np.clip(raw, -clip, clip))
             if clipped != raw:
                 clipped_events += 1
-            check_messages[edge] = clipped
+            check_messages[edge] = clipped if damping == 0.0 else (1.0 - damping) * clipped + damping * previous_check[edge]
 
     posterior = prior.copy()
     for variable in range(graph.variable_count):
@@ -162,7 +169,12 @@ def bp4_step(
                 anti = _anticommutes(int(graph.edge_local[edge]))
                 scores[~anti] += 0.5 * check_messages[edge]
                 scores[anti] -= 0.5 * check_messages[edge]
-            next_messages[destination] = _normalize_log(scores)
+            normalized = _normalize_log(scores)
+            next_messages[destination] = (
+                normalized
+                if damping == 0.0
+                else _normalize_log((1.0 - damping) * normalized + damping * incoming[destination])
+            )
     next_state = BP4State(
         iteration=state.iteration + 1,
         variable_to_check=_frozen(next_messages),
@@ -215,7 +227,14 @@ def run_bp4(
     total_clipped = 0
     final_snapshot: BP4Snapshot | None = None
     for _ in range(resolved.iterations):
-        state, snapshot = bp4_step(graph, syndrome, prior, state, clip=resolved.clip)
+        state, snapshot = bp4_step(
+            graph,
+            syndrome,
+            prior,
+            state,
+            clip=resolved.clip,
+            damping=resolved.damping,
+        )
         final_snapshot = snapshot
         total_clipped += snapshot.clipped_events
         if snapshot.syndrome_match and first_match is None:
@@ -233,7 +252,7 @@ def run_bp4(
     config_hash = stable_array_hash(
         prior,
         np.asarray(syndrome, dtype=np.uint8),
-        labels=("bp4-v1", str(resolved.iterations), str(resolved.clip)),
+        labels=("bp4-v2", str(resolved.iterations), str(resolved.clip), str(resolved.damping)),
     )
     return BP4Result(
         final_state=state,
@@ -245,4 +264,3 @@ def run_bp4(
         config_hash=config_hash,
         clipped_events=total_clipped,
     )
-
