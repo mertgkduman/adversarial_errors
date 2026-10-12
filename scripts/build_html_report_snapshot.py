@@ -15,6 +15,7 @@ BASELINE = ROOT / "results" / "baseline"
 DISTANCE7 = ROOT / "results" / "distance7"
 DISTANCE11 = ROOT / "results" / "distance11"
 COLOR_CONTROLS = ROOT / "results" / "color_locality_controls"
+AFFINE_ENSEMBLE = ROOT / "results" / "affine_ensemble"
 OUTPUT = ROOT / "results" / "html-report-snapshot.json"
 
 
@@ -23,13 +24,13 @@ def source_metadata(label: str, files: list[str], definitions: list[dict]) -> di
         "label": label,
         "files": files,
         "filters": [
-            "Baseline and distance campaigns use 20 fixed iterations with six-iteration tails; the color locality/control campaign uses 60 iterations with 20-iteration tails. All runs use p=0.05 in the X-error sector.",
+            "Baseline, distance, and affine-ensemble campaigns use 20 fixed iterations with six-iteration tails; the color locality/control campaign uses 60 iterations with 20-iteration tails. All runs use p=0.05 in the X-error sector.",
             "One deterministic half-stabilizer pair from the first eligible generator per code.",
         ],
         "evidenceFlow": [
             {
                 "title": "Experiment execution",
-                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for 19 runs: the seven-code distance baseline plus 12 color d=11 boundary/interior split and numerical-control runs.",
+                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for 26 runs: the seven-code distance baseline, 12 color d=11 boundary/interior split and numerical-control runs, and seven two-member affine-ensemble overlays.",
             },
             {
                 "title": "Report transformation",
@@ -49,6 +50,10 @@ def main() -> None:
     ]
     if len(run_dirs) != 19:
         raise RuntimeError(f"expected 19 experiment runs, found {len(run_dirs)}")
+    affine_dirs = sorted(AFFINE_ENSEMBLE.glob("[0-9][0-9]-*"))
+    if len(affine_dirs) != 7:
+        raise RuntimeError(f"expected 7 affine ensemble runs, found {len(affine_dirs)}")
+    affine_by_code_id = {path.name.split("-", 1)[1]: path for path in affine_dirs}
 
     code_rows: list[dict] = []
     outcome_rows: list[dict] = []
@@ -76,6 +81,22 @@ def main() -> None:
         source_files.extend(
             str(path.relative_to(ROOT)) for path in (manifest_path, summary_path, trace_path)
         )
+        affine_dir = affine_by_code_id.get(code_id)
+        affine_manifest = None
+        affine_arrays: dict[str, np.ndarray] = {}
+        if affine_dir is not None:
+            affine_manifest_path = affine_dir / "manifest.json"
+            affine_summary_path = affine_dir / "summary.csv"
+            affine_trace_path = affine_dir / "traces.npz"
+            affine_manifest = json.loads(affine_manifest_path.read_text(encoding="utf-8"))
+            if affine_manifest["pair"]["pair_hash"] != pair["pair_hash"]:
+                raise RuntimeError(f"affine pair mismatch for {code_id}")
+            source_files.extend(
+                str(path.relative_to(ROOT))
+                for path in (affine_manifest_path, affine_summary_path, affine_trace_path)
+            )
+            with np.load(affine_trace_path) as retained:
+                affine_arrays = {name: retained[name].copy() for name in retained.files}
 
         if is_control_study:
             region = "boundary" if "-boundary-" in code_id else "interior"
@@ -127,7 +148,20 @@ def main() -> None:
                 "studyCondition": condition,
                 "runGroup": "color-locality-controls" if is_control_study else "distance-baseline",
                 "runId": manifest["run_id"],
+                "affineAvailable": affine_manifest is not None,
             }
+        if affine_manifest is not None:
+            affine_record = affine_manifest["decoders"]["affine_binary"]
+            code_row.update(
+                affineRunId=affine_manifest["run_id"],
+                affineEnsembleSize=affine_record["ensemble_size"],
+                affineRowsPerMember=affine_record["rows_per_member"],
+                affineMemberQubits=[
+                    [index for row in member["splitter_rows"] for index, bit in enumerate(row) if bit]
+                    for member in affine_record["members"]
+                ],
+                affineSyndromeConditioning=affine_record["syndrome_conditioning"],
+            )
         code_rows.append(code_row)
 
         for decoder in ("binary", "bp4"):
@@ -153,6 +187,30 @@ def main() -> None:
                     }
                 )
 
+        if affine_manifest is not None:
+            decoder_record = affine_manifest["decoders"]["affine_binary"]
+            graph_hash = ",".join(member["graph_hash"] for member in decoder_record["members"])
+            for representative in ("first", "complement"):
+                record = decoder_record["representatives"][representative]
+                outcome_rows.append(
+                    {
+                        "codeId": code_id,
+                        "codeName": code_name,
+                        "decoder": "affine_binary",
+                        "representative": representative,
+                        "firstSyndromeMatch": record["first_syndrome_match"],
+                        "iterationsCompleted": record["iterations_completed"],
+                        "termination": record["termination"],
+                        "clippedEvents": record["clipped_events"],
+                        "residualClass": record["outcome"]["residual_class"],
+                        "syndromeMatchFinal": record["outcome"]["syndrome_match"],
+                        "residualWeight": record["outcome"]["residual_weight"],
+                        "exactMatch": record["outcome"]["exact_match"],
+                        "graphHash": graph_hash,
+                        "configHash": decoder_record["config_hash"],
+                    }
+                )
+
         with summary_path.open(newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
                 support_row = {
@@ -174,6 +232,29 @@ def main() -> None:
                 support_metric_rows.append(support_row)
                 run_support_metrics[(row["decoder"], row["representative"], row["support"])] = support_row
 
+        if affine_manifest is not None:
+            with (affine_dir / "summary.csv").open(newline="", encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    support_row = {
+                        "codeId": code_id,
+                        "codeName": code_name,
+                        "decoder": "affine_binary",
+                        "representative": row["representative"],
+                        "support": row["support"],
+                        "residualClass": row["residual_class"],
+                        "size": int(row["size"]),
+                        "meanAbsAveraged": float(row["mean_abs_averaged_llr"]),
+                        "sumAbsAveraged": float(row["sum_abs_averaged_llr"]),
+                        "meanAbsoluteValue": float(row["mean_averaged_abs_llr"]),
+                        "rmsDeviation": float(row["rms_deviation"]),
+                        "maxDeviation": float(row["max_deviation"]),
+                        "meanSignFlips": float(row["mean_sign_flips"]),
+                        "periodTwoAmplitude": float(row["mean_period_two_amplitude"]),
+                        "lagTwoResidual": float(row["mean_lag_two_residual"]),
+                    }
+                    support_metric_rows.append(support_row)
+                    run_support_metrics[("affine_binary", row["representative"], row["support"])] = support_row
+
         with np.load(trace_path) as traces:
             code_row["binaryRepresentativeMaxDelta"] = float(
                 np.max(
@@ -191,6 +272,18 @@ def main() -> None:
                     )
                 )
             )
+            code_row["affineRepresentativeMaxDelta"] = (
+                float(
+                    np.max(
+                        np.abs(
+                            affine_arrays["affine_binary_first_llr"]
+                            - affine_arrays["affine_binary_complement_llr"]
+                        )
+                    )
+                )
+                if affine_arrays
+                else None
+            )
             for representative in ("first", "complement"):
                 binary = traces[f"binary_{representative}_llr"]
                 bp4_logs = traces[f"bp4_{representative}_log_weights"]
@@ -198,6 +291,10 @@ def main() -> None:
                 any_error = traces[f"bp4_{representative}_identity_vs_any_error_llr"]
                 entropy = traces[f"bp4_{representative}_pauli_entropy"]
                 probabilities = np.exp(bp4_logs)
+                affine_llr = affine_arrays.get(f"affine_binary_{representative}_llr")
+                affine_probability = affine_arrays.get(f"affine_binary_{representative}_probability")
+                affine_member_0 = affine_arrays.get(f"affine_binary_{representative}_member_0_llr")
+                affine_member_1 = affine_arrays.get(f"affine_binary_{representative}_member_1_llr")
 
                 for iteration in range(binary.shape[0]):
                     for qubit in range(binary.shape[1]):
@@ -226,6 +323,10 @@ def main() -> None:
                                 "pX": float(probabilities[iteration, qubit, 1]),
                                 "pZ": float(probabilities[iteration, qubit, 2]),
                                 "pY": float(probabilities[iteration, qubit, 3]),
+                                "affineBinaryLlr": None if affine_llr is None else float(affine_llr[iteration, qubit]),
+                                "affineBinaryProbability": None if affine_probability is None else float(affine_probability[iteration, qubit]),
+                                "affineMember0Llr": None if affine_member_0 is None else float(affine_member_0[iteration, qubit]),
+                                "affineMember1Llr": None if affine_member_1 is None else float(affine_member_1[iteration, qubit]),
                             }
                         )
 
@@ -241,6 +342,7 @@ def main() -> None:
                     contrast_tail = contrast[tail_slice, qubit]
                     any_error_tail = any_error[tail_slice, qubit]
                     entropy_tail = entropy[tail_slice, qubit]
+                    affine_tail = None if affine_llr is None else affine_llr[tail_slice, qubit]
                     tail_rows.append(
                         {
                             "codeId": code_id,
@@ -259,10 +361,17 @@ def main() -> None:
                             "bp4AnyErrorAbsAverage": float(abs(any_error_tail.mean())),
                             "bp4AnyErrorMeanAbsolute": float(np.abs(any_error_tail).mean()),
                             "bp4EntropyAverage": float(entropy_tail.mean()),
+                            "affineBinaryAverage": None if affine_tail is None else float(affine_tail.mean()),
+                            "affineBinaryAbsAverage": None if affine_tail is None else float(abs(affine_tail.mean())),
+                            "affineBinaryMeanAbsolute": None if affine_tail is None else float(np.abs(affine_tail).mean()),
+                            "affineBinaryRmsDeviation": None if affine_tail is None else float(np.sqrt(np.mean((affine_tail - affine_tail.mean()) ** 2))),
                         }
                     )
 
-                for decoder, values in (("binary", binary), ("bp4", contrast)):
+                decoder_values = [("binary", binary), ("bp4", contrast)]
+                if affine_llr is not None:
+                    decoder_values.append(("affine_binary", affine_llr))
+                for decoder, values in decoder_values:
                     for support_name, indices in (
                         ("first", sorted(first_support)),
                         ("complement", sorted(complement_support)),
@@ -313,6 +422,11 @@ def main() -> None:
             "label": "Pauli entropy",
             "definition": "Shannon entropy in nats of the normalized BP4 I/X/Z/Y posterior at a qubit and iteration.",
             "formula": "-sum_a P(a) log P(a)",
+        },
+        {
+            "label": "Affine binary ensemble marginal",
+            "definition": "Two distinct H matrices each append one validated weight-one splitter row with odd overlap on the selected stabilizer. BP runs on both using the injected representative's added syndrome bit; P(error=1) is averaged per qubit and iteration, then converted back to an LLR.",
+            "formula": "LLR_ens = log((1 - mean_m P_m(error=1)) / mean_m P_m(error=1))",
         },
     ]
 
