@@ -1,0 +1,335 @@
+{
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "69de4a33f4300a35e99a895188310674938a5211",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "experiments": [
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-boundary-w4-s0-base",
+        "sector": "x",
+        "seed": 210,
+        "selection": "exhaustive",
+        "selection_index": 0,
+        "stabilizer_index": 0,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-boundary-w4-s1-base",
+        "sector": "x",
+        "seed": 211,
+        "selection": "exhaustive",
+        "selection_index": 1,
+        "stabilizer_index": 0,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-boundary-w4-s2-base",
+        "sector": "x",
+        "seed": 212,
+        "selection": "exhaustive",
+        "selection_index": 2,
+        "stabilizer_index": 0,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s0-base",
+        "sector": "x",
+        "seed": 220,
+        "selection": "exhaustive",
+        "selection_index": 0,
+        "stabilizer_index": 21,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s1-base",
+        "sector": "x",
+        "seed": 221,
+        "selection": "exhaustive",
+        "selection_index": 1,
+        "stabilizer_index": 21,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s2-base",
+        "sector": "x",
+        "seed": 222,
+        "selection": "exhaustive",
+        "selection_index": 2,
+        "stabilizer_index": 21,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s5-base",
+        "sector": "x",
+        "seed": 225,
+        "selection": "exhaustive",
+        "selection_index": 5,
+        "stabilizer_index": 21,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s9-base",
+        "sector": "x",
+        "seed": 229,
+        "selection": "exhaustive",
+        "selection_index": 9,
+        "stabilizer_index": 21,
+        "window": 20
+      },
+      {
+        "clip": 10.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-boundary-w4-s0-clip10",
+        "sector": "x",
+        "seed": 230,
+        "selection": "exhaustive",
+        "selection_index": 0,
+        "stabilizer_index": 0,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.5,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-boundary-w4-s0-damp50",
+        "sector": "x",
+        "seed": 231,
+        "selection": "exhaustive",
+        "selection_index": 0,
+        "stabilizer_index": 0,
+        "window": 20
+      },
+      {
+        "clip": 10.0,
+        "code": "color",
+        "damping": 0.0,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s0-clip10",
+        "sector": "x",
+        "seed": 240,
+        "selection": "exhaustive",
+        "selection_index": 0,
+        "stabilizer_index": 21,
+        "window": 20
+      },
+      {
+        "clip": 50.0,
+        "code": "color",
+        "damping": 0.5,
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 60,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-interior-w6-s0-damp50",
+        "sector": "x",
+        "seed": 241,
+        "selection": "exhaustive",
+        "selection_index": 0,
+        "stabilizer_index": 21,
+        "window": 20
+      }
+    ],
+    "schema_version": 1
+  },
+  "runs": [
+    {
+      "manifest_sha256": "416980e0f0fdf61c1f44cbd65b38f30a1c1f5a2e36d40e258485f883e9c10e8f",
+      "name": "color-d11-boundary-w4-s0-base",
+      "path": "01-color-d11-boundary-w4-s0-base",
+      "run_id": "54c95e847e9707ee"
+    },
+    {
+      "manifest_sha256": "656ff838023108cb01f2d0b8157b064935027e253f5b51702a1a0f424b9d6427",
+      "name": "color-d11-boundary-w4-s1-base",
+      "path": "02-color-d11-boundary-w4-s1-base",
+      "run_id": "e9202f9d11d0bcd6"
+    },
+    {
+      "manifest_sha256": "9b41f00c22716eba79cb152d454333e35b945aa3f77fb57dff93d8d489cab896",
+      "name": "color-d11-boundary-w4-s2-base",
+      "path": "03-color-d11-boundary-w4-s2-base",
+      "run_id": "14a6711c786f594c"
+    },
+    {
+      "manifest_sha256": "53e7c32d1a7e6ebd1f3dddab4a9560166bbc315f1b5a4e0cb5ab139dcfa81a89",
+      "name": "color-d11-interior-w6-s0-base",
+      "path": "04-color-d11-interior-w6-s0-base",
+      "run_id": "ad24301ef28563cc"
+    },
+    {
+      "manifest_sha256": "2cd65c1dcc4b561eae7dd0bec196f00a66a6e9ea7e1cabbc93fda440f38513ea",
+      "name": "color-d11-interior-w6-s1-base",
+      "path": "05-color-d11-interior-w6-s1-base",
+      "run_id": "20af53e67de96e65"
+    },
+    {
+      "manifest_sha256": "f5d4328d30331f92a36c8a0f7980ef2f58dc344410a4881d72f428858e9b4924",
+      "name": "color-d11-interior-w6-s2-base",
+      "path": "06-color-d11-interior-w6-s2-base",
+      "run_id": "c9adee61fe1b0d70"
+    },
+    {
+      "manifest_sha256": "20c83abff3f30c640c9ce0bbc6d9ea97189a7893133eb12c79230b9579b251ed",
+      "name": "color-d11-interior-w6-s5-base",
+      "path": "07-color-d11-interior-w6-s5-base",
+      "run_id": "ed3933cacb7fc6b1"
+    },
+    {
+      "manifest_sha256": "fd35c8288135851f6958ee410260bed8e00d20846ca4ddb523efc2bd6e4a5a46",
+      "name": "color-d11-interior-w6-s9-base",
+      "path": "08-color-d11-interior-w6-s9-base",
+      "run_id": "3bdca9c1abee2fab"
+    },
+    {
+      "manifest_sha256": "bbabd9ef8a2e1e402b5fd8e8446a6aa2eba9d60cf49cfd315af9df0896f3bc63",
+      "name": "color-d11-boundary-w4-s0-clip10",
+      "path": "09-color-d11-boundary-w4-s0-clip10",
+      "run_id": "daeb11c0d319d916"
+    },
+    {
+      "manifest_sha256": "0d41cb3c9d6fc1090e703340a2781334c6c352236f692e18a460ecd27a63919f",
+      "name": "color-d11-boundary-w4-s0-damp50",
+      "path": "10-color-d11-boundary-w4-s0-damp50",
+      "run_id": "029e3c5cc89b628a"
+    },
+    {
+      "manifest_sha256": "fd386e53ebd4f73362f6becdb7eed1d868ff6608465a83c5370589e82ffd5fa4",
+      "name": "color-d11-interior-w6-s0-clip10",
+      "path": "11-color-d11-interior-w6-s0-clip10",
+      "run_id": "189433c86017b805"
+    },
+    {
+      "manifest_sha256": "26cb9aaff39f9d524a94b27bf99b3d87e5741b6eeaa0d8aa34f4764e63a34663",
+      "name": "color-d11-interior-w6-s0-damp50",
+      "path": "12-color-d11-interior-w6-s0-damp50",
+      "run_id": "4002210175619831"
+    }
+  ],
+  "schema_version": 1
+}

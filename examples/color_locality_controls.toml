@@ -1,0 +1,196 @@
+schema_version = 1
+
+# Weight-4 boundary generator (row 0): all three canonical half-splits.
+[[experiments]]
+name = "color-d11-boundary-w4-s0-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 0
+selection = "exhaustive"
+selection_index = 0
+seed = 210
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-boundary-w4-s1-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 0
+selection = "exhaustive"
+selection_index = 1
+seed = 211
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-boundary-w4-s2-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 0
+selection = "exhaustive"
+selection_index = 2
+seed = 212
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+# Central weight-6 generator (row 21): five of ten canonical half-splits.
+[[experiments]]
+name = "color-d11-interior-w6-s0-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 0
+seed = 220
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-interior-w6-s1-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 1
+seed = 221
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-interior-w6-s2-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 2
+seed = 222
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-interior-w6-s5-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 5
+seed = 225
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-interior-w6-s9-base"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 9
+seed = 229
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.0
+
+# Matched numerical controls for split 0 of each generator.
+[[experiments]]
+name = "color-d11-boundary-w4-s0-clip10"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 0
+selection = "exhaustive"
+selection_index = 0
+seed = 230
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 10.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-boundary-w4-s0-damp50"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 0
+selection = "exhaustive"
+selection_index = 0
+seed = 231
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.5
+
+[[experiments]]
+name = "color-d11-interior-w6-s0-clip10"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 0
+seed = 240
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 10.0
+damping = 0.0
+
+[[experiments]]
+name = "color-d11-interior-w6-s0-damp50"
+code = "color"
+distance = 11
+sector = "x"
+stabilizer_index = 21
+selection = "exhaustive"
+selection_index = 0
+seed = 241
+error_rate = 0.05
+iterations = 60
+window = 20
+decoders = ["binary", "bp4"]
+clip = 50.0
+damping = 0.5

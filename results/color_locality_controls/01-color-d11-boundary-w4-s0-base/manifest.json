@@ -1,0 +1,372 @@
+{
+  "artifacts": {
+    "marginal_trace.png": "abfe29614610667002cd57a978f8736805195120d9cb950cc9c58d81d3e2d45e",
+    "summary.csv": "1de6c9718055395b63ca1305055ad2a73eee2f657f6cce16b5a5e64ebccb334b",
+    "temporal_mean.png": "905e7cfb0c98e2f2b158d8f4335a33530c069e2548c66f138a4373925a388b41",
+    "traces.npz": "2662e6a4924b009c6a00442d0f7db8ebf31146e65c6e981cd8bb25950c7d3f95"
+  },
+  "code": {
+    "all_checks_even": true,
+    "k": 1,
+    "logical_pairs": 1,
+    "matrix_hash": "5a612f1a7982c118023540481bb3df8b994fdd7f9701c09718c5933829ef6956",
+    "metadata": {
+      "distance": 11,
+      "family": "color",
+      "geometry": "triangular-6.6.6",
+      "recipe": "color-666-v1"
+    },
+    "n": 91,
+    "name": "color-triangular-d11",
+    "rank_x": 45,
+    "rank_z": 45,
+    "x_check_weights": [
+      4,
+      6
+    ],
+    "x_checks": 45,
+    "z_check_weights": [
+      4,
+      6
+    ],
+    "z_checks": 45
+  },
+  "decoders": {
+    "binary": {
+      "config_hash": "be7b87945b65899d292236070c561f91ce28d9d1317c8cf132acd355432baacf",
+      "graph_hash": "913d2dfd56ea9a693fff5bbe65b82d2f573c0d1ff5f0e06b4409fc55ca8c8599",
+      "llr_sign": "log(P(bit=0)/P(bit=1)); negative favors an error",
+      "representatives": {
+        "complement": {
+          "clipped_events": 2480,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 0.009655933343864609,
+                "mean_abs_averaged_llr": 0.9875124420472758,
+                "mean_lag_two_residual": 0.004247154872636599,
+                "mean_period_two_amplitude": 0.0002694598888238475,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.0032951910659947212,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.9750248840945517
+              },
+              "first": {
+                "max_deviation": 0.00883385166420847,
+                "mean_abs_averaged_llr": 0.6816779735692666,
+                "mean_lag_two_residual": 0.0037751010240022784,
+                "mean_period_two_amplitude": 0.00024635351187755894,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.002903325321307565,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.3633559471385333
+              },
+              "union": {
+                "max_deviation": 0.009655933343864609,
+                "mean_abs_averaged_llr": 0.8345952078082712,
+                "mean_lag_two_residual": 0.004011127948319438,
+                "mean_period_two_amplitude": 0.00025790670035070323,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.0031054453853478973,
+                "size": 4,
+                "sum_abs_averaged_llr": 3.338380831233085
+              }
+            },
+            "window_start": 41,
+            "window_stop": 60
+          },
+          "first_syndrome_match": null,
+          "iterations_completed": 60,
+          "outcome": {
+            "exact_match": false,
+            "residual_class": "syndrome_failure",
+            "residual_weight": 2,
+            "syndrome_match": false
+          },
+          "termination": "iteration_limit"
+        },
+        "first": {
+          "clipped_events": 2480,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 0.009655933343864609,
+                "mean_abs_averaged_llr": 0.9875124420472758,
+                "mean_lag_two_residual": 0.004247154872636599,
+                "mean_period_two_amplitude": 0.0002694598888238475,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.0032951910659947212,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.9750248840945517
+              },
+              "first": {
+                "max_deviation": 0.00883385166420847,
+                "mean_abs_averaged_llr": 0.6816779735692666,
+                "mean_lag_two_residual": 0.0037751010240022784,
+                "mean_period_two_amplitude": 0.00024635351187755894,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.002903325321307565,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.3633559471385333
+              },
+              "union": {
+                "max_deviation": 0.009655933343864609,
+                "mean_abs_averaged_llr": 0.8345952078082712,
+                "mean_lag_two_residual": 0.004011127948319438,
+                "mean_period_two_amplitude": 0.00025790670035070323,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.0031054453853478973,
+                "size": 4,
+                "sum_abs_averaged_llr": 3.338380831233085
+              }
+            },
+            "window_start": 41,
+            "window_stop": 60
+          },
+          "first_syndrome_match": null,
+          "iterations_completed": 60,
+          "outcome": {
+            "exact_match": false,
+            "residual_class": "syndrome_failure",
+            "residual_weight": 2,
+            "syndrome_match": false
+          },
+          "termination": "iteration_limit"
+        }
+      }
+    },
+    "bp4": {
+      "config_hash": "ba8657ee7c889a812ebbfc12ab291234827141a4f026d6a3ac6eb2e0f88d933d",
+      "graph_hash": "a6bfe73ebfe5712b6b68ea1add39fad863fea1aa0591bf2afd1e5ee829acee4e",
+      "representatives": {
+        "complement": {
+          "clipped_events": 4381,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 0.02096068191404954,
+                "mean_abs_averaged_llr": 0.9936705978196063,
+                "mean_lag_two_residual": 0.008981266476621976,
+                "mean_period_two_amplitude": 0.00046739823180541595,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.006661953637524665,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.9873411956392126
+              },
+              "first": {
+                "max_deviation": 0.019022360566789742,
+                "mean_abs_averaged_llr": 0.6840227641304062,
+                "mean_lag_two_residual": 0.00742216609111983,
+                "mean_period_two_amplitude": 0.00047708034929104526,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.005941925922191101,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.3680455282608124
+              },
+              "union": {
+                "max_deviation": 0.02096068191404954,
+                "mean_abs_averaged_llr": 0.8388466809750063,
+                "mean_lag_two_residual": 0.008201716283870904,
+                "mean_period_two_amplitude": 0.0004722392905482306,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.006312214743389783,
+                "size": 4,
+                "sum_abs_averaged_llr": 3.355386723900025
+              }
+            },
+            "window_start": 41,
+            "window_stop": 60
+          },
+          "first_syndrome_match": null,
+          "iterations_completed": 60,
+          "outcome": {
+            "exact_match": false,
+            "residual_class": "syndrome_failure",
+            "residual_weight": 2,
+            "syndrome_match": false
+          },
+          "projections": [
+            "identity_vs_stabilizer_pauli",
+            "identity_vs_any_error_llr",
+            "pauli_entropy"
+          ],
+          "termination": "iteration_limit"
+        },
+        "first": {
+          "clipped_events": 4381,
+          "diagnostics": {
+            "support_metrics": {
+              "complement": {
+                "max_deviation": 0.02096068191404954,
+                "mean_abs_averaged_llr": 0.9936705978196063,
+                "mean_lag_two_residual": 0.008981266476621976,
+                "mean_period_two_amplitude": 0.00046739823180541595,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.006661953637524665,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.9873411956392126
+              },
+              "first": {
+                "max_deviation": 0.019022360566789742,
+                "mean_abs_averaged_llr": 0.6840227641304062,
+                "mean_lag_two_residual": 0.00742216609111983,
+                "mean_period_two_amplitude": 0.00047708034929104526,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.005941925922191101,
+                "size": 2,
+                "sum_abs_averaged_llr": 1.3680455282608124
+              },
+              "union": {
+                "max_deviation": 0.02096068191404954,
+                "mean_abs_averaged_llr": 0.8388466809750063,
+                "mean_lag_two_residual": 0.008201716283870904,
+                "mean_period_two_amplitude": 0.0004722392905482306,
+                "mean_sign_flips": 0.0,
+                "rms_deviation": 0.006312214743389783,
+                "size": 4,
+                "sum_abs_averaged_llr": 3.355386723900025
+              }
+            },
+            "window_start": 41,
+            "window_stop": 60
+          },
+          "first_syndrome_match": null,
+          "iterations_completed": 60,
+          "outcome": {
+            "exact_match": false,
+            "residual_class": "syndrome_failure",
+            "residual_weight": 2,
+            "syndrome_match": false
+          },
+          "projections": [
+            "identity_vs_stabilizer_pauli",
+            "identity_vs_any_error_llr",
+            "pauli_entropy"
+          ],
+          "termination": "iteration_limit"
+        }
+      },
+      "state_order": [
+        "I",
+        "X",
+        "Z",
+        "Y"
+      ]
+    }
+  },
+  "pair": {
+    "complement_support": [
+      11,
+      12
+    ],
+    "equal_posterior": true,
+    "first_support": [
+      1,
+      2
+    ],
+    "pair_hash": "7b24e9ee619ebea6f291920d1fcd638be35ff4ad8b741243721a380a32b8ace5",
+    "prior_log_ratio": -0.0,
+    "proof": {
+      "difference_is_stabilizer": true,
+      "disjoint_halves": true,
+      "equal_weight": true,
+      "pauli_syndrome_agrees": true,
+      "same_syndrome": true,
+      "stabilizer_in_declared_row_space": true,
+      "support_partition": true
+    },
+    "sector": "x",
+    "seed": 210,
+    "selection": "exhaustive",
+    "selection_index": 0,
+    "stabilizer_index": 0,
+    "stabilizer_support": [
+      1,
+      2,
+      11,
+      12
+    ],
+    "syndrome": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "69de4a33f4300a35e99a895188310674938a5211",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "clip": 50.0,
+    "code": "color",
+    "damping": 0.0,
+    "decoders": [
+      "binary",
+      "bp4"
+    ],
+    "distance": 11,
+    "error_rate": 0.05,
+    "iterations": 60,
+    "max_trace_bytes": 536870912,
+    "name": "color-d11-boundary-w4-s0-base",
+    "sector": "x",
+    "seed": 210,
+    "selection": "exhaustive",
+    "selection_index": 0,
+    "stabilizer_index": 0,
+    "window": 20
+  },
+  "run_id": "54c95e847e9707ee",
+  "schema_version": 1
+}
