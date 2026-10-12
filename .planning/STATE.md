@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-12 - Completed quick task 261012-ikv: Validate binary RMS across all Gross half-splits and existing code traces
+Last activity: 2026-10-12 - Completed quick task 261012-jxo: Build and validate a multi-metric marginal-dynamics support vector
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -55,6 +55,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Average affine ensemble bit marginals in probability space, not by averaging LLRs.
 - Treat planted-error virtual syndromes as an explicitly oracle-conditioned diagnostic until an operational path-selection rule is implemented.
 - Treat scalar marginal diagnostics as code-, split-, and window-dependent; evaluate a diagnostic vector rather than assuming RMS is universal.
+- Use fixed-direction within-trace percentile ranks and equal semantic-group fusion for the first marginal-dynamics vector; do not fit weights on the evaluated adversarial examples.
 
 ### Pending Todos
 
@@ -76,6 +77,7 @@ None.
 | 261011-x1l | Implement a two-member affine binary BP ensemble and add its experiment results to the HTML report | 2026-10-11 | 56a2ded | [261011-x1l](./quick/261011-x1l-implement-a-two-member-affine-binary-bp-/) |
 | 261012-0c7 | Move affine results into a dedicated report tab with nested code tabs | 2026-10-12 | 58665cd | [261012-0c7](./quick/261012-0c7-move-affine-results-into-a-dedicated-rep/) |
 | 261012-ikv | Validate binary RMS as a support diagnostic across existing codes and all 720 Gross half-split configurations | 2026-10-12 | 23a9403 | [261012-ikv](./quick/261012-ikv-validate-binary-rms-as-a-degeneracy-supp/) |
+| 261012-jxo | Build and validate a six-component marginal-dynamics support vector | 2026-10-12 | fd81894 | [261012-jxo](./quick/261012-jxo-build-and-validate-a-multi-metric-margin/) |
 
 ## Deferred Items
 
@@ -87,5 +89,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-12
-Stopped at: Quick task 261012-ikv complete; formal Phase 1 remains ready to plan
+Stopped at: Quick task 261012-jxo complete; formal Phase 1 remains ready to plan
 Resume file: None
