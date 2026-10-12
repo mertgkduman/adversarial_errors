@@ -313,3 +313,30 @@ def bp4_projections(
     for array in projected.values():
         array.setflags(write=False)
     return projected
+
+
+def bp4_sector_llr(posterior_log_trace: object, sector: str) -> NDArray[np.float64]:
+    """Project BP4 beliefs to the binary X- or Z-error component LLR.
+
+    The BP4 state order is I/X/Z/Y.  X-component absence/presence therefore
+    compares (I,Z) with (X,Y), while Z compares (I,X) with (Z,Y).
+    """
+    trace = np.asarray(posterior_log_trace, dtype=np.float64)
+    if trace.ndim != 3 or trace.shape[2] != 4 or not np.all(np.isfinite(trace)):
+        raise ValueError("expected a finite (iterations, qubits, 4) BP4 trace")
+    normalized_sector = sector.lower()
+    if normalized_sector == "x":
+        absent, present = (0, 2), (1, 3)
+    elif normalized_sector == "z":
+        absent, present = (0, 1), (2, 3)
+    else:
+        raise ValueError("sector must be 'x' or 'z'")
+
+    def logsumexp_pair(indices: tuple[int, int]) -> NDArray[np.float64]:
+        values = trace[:, :, indices]
+        maximum = np.max(values, axis=2)
+        return maximum + np.log(np.exp(values - maximum[:, :, None]).sum(axis=2))
+
+    llr = logsumexp_pair(absent) - logsumexp_pair(present)
+    llr.setflags(write=False)
+    return llr

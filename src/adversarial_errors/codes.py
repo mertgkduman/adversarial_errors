@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 
 from .models import CSSCode
@@ -67,6 +69,125 @@ def color_code(distance: int = 3) -> CSSCode:
     )
 
 
+def four_dimensional_toric_code(size: int = 2) -> CSSCode:
+    """Periodic four-dimensional toric code with qubits on plaquettes.
+
+    X checks live on edges and Z checks live on elementary cubes.  The L=2
+    instance used by the exhaustive campaign has parameters [[96, 6, 4]].
+    """
+    length = int(size)
+    if length < 2:
+        raise ValueError("4D toric lattice size must be at least 2")
+    coordinates = tuple(itertools.product(range(length), repeat=4))
+    face_orientations = tuple(itertools.combinations(range(4), 2))
+    face_index = {
+        (coordinate, orientation): index
+        for index, (coordinate, orientation) in enumerate(itertools.product(coordinates, face_orientations))
+    }
+
+    def shifted(coordinate: tuple[int, ...], axis: int, amount: int) -> tuple[int, ...]:
+        result = list(coordinate)
+        result[axis] = (result[axis] + amount) % length
+        return tuple(result)
+
+    hx = np.zeros((4 * length**4, len(face_index)), dtype=np.uint8)
+    row = 0
+    for coordinate in coordinates:
+        for axis in range(4):
+            for other in range(4):
+                if other == axis:
+                    continue
+                orientation = tuple(sorted((axis, other)))
+                hx[row, face_index[(coordinate, orientation)]] = 1
+                hx[row, face_index[(shifted(coordinate, other, -1), orientation)]] = 1
+            row += 1
+
+    cube_orientations = tuple(itertools.combinations(range(4), 3))
+    hz = np.zeros((len(coordinates) * len(cube_orientations), len(face_index)), dtype=np.uint8)
+    row = 0
+    for coordinate in coordinates:
+        for cube_axes in cube_orientations:
+            for face_axes in itertools.combinations(cube_axes, 2):
+                normal = next(axis for axis in cube_axes if axis not in face_axes)
+                hz[row, face_index[(coordinate, face_axes)]] = 1
+                hz[row, face_index[(shifted(coordinate, normal, 1), face_axes)]] = 1
+            row += 1
+
+    code = CSSCode(
+        name=f"toric-4d-l{length}",
+        hx=hx,
+        hz=hz,
+        metadata={
+            "family": "toric",
+            "geometry": "periodic-4d-hypercubic",
+            "lattice_size": length,
+            "qubits": "plaquettes",
+            "recipe": "4d-toric-plaquette-v1",
+        },
+    )
+    if length == 2 and (code.n, code.k) != (96, 6):
+        raise AssertionError(f"4D toric L=2 recipe produced [[{code.n},{code.k}]], expected [[96,6]]")
+    return code
+
+
+def x_cube_code(size: int = 3) -> CSSCode:
+    """Periodic X-cube fracton code with qubits on cubic-lattice edges.
+
+    Cube X checks have weight 12.  For each vertex there are three weight-4
+    Z checks, one in each coordinate plane.  The encoded dimension is 6L-3.
+    """
+    length = int(size)
+    if length < 2:
+        raise ValueError("X-cube lattice size must be at least 2")
+    coordinates = tuple(itertools.product(range(length), repeat=3))
+    edge_index = {
+        (coordinate, axis): index
+        for index, (coordinate, axis) in enumerate(itertools.product(coordinates, range(3)))
+    }
+
+    def shifted(coordinate: tuple[int, ...], axis: int, amount: int) -> tuple[int, ...]:
+        result = list(coordinate)
+        result[axis] = (result[axis] + amount) % length
+        return tuple(result)
+
+    hx = np.zeros((length**3, len(edge_index)), dtype=np.uint8)
+    for row, coordinate in enumerate(coordinates):
+        for axis in range(3):
+            transverse = [candidate for candidate in range(3) if candidate != axis]
+            for offset_a in (0, 1):
+                for offset_b in (0, 1):
+                    base = shifted(shifted(coordinate, transverse[0], offset_a), transverse[1], offset_b)
+                    hx[row, edge_index[(base, axis)]] = 1
+
+    hz = np.zeros((3 * length**3, len(edge_index)), dtype=np.uint8)
+    row = 0
+    for coordinate in coordinates:
+        for plane_normal in range(3):
+            for axis in range(3):
+                if axis == plane_normal:
+                    continue
+                hz[row, edge_index[(coordinate, axis)]] = 1
+                hz[row, edge_index[(shifted(coordinate, axis, -1), axis)]] = 1
+            row += 1
+
+    code = CSSCode(
+        name=f"x-cube-l{length}",
+        hx=hx,
+        hz=hz,
+        metadata={
+            "family": "fracton",
+            "geometry": "periodic-x-cube",
+            "lattice_size": length,
+            "qubits": "edges",
+            "recipe": "x-cube-edge-v1",
+        },
+    )
+    expected_k = 6 * length - 3
+    if code.k != expected_k:
+        raise AssertionError(f"X-cube recipe produced k={code.k}, expected {expected_k}")
+    return code
+
+
 def _cyclic_shift(size: int) -> np.ndarray:
     shift = np.zeros((size, size), dtype=np.uint8)
     for row in range(size):
@@ -124,9 +245,12 @@ def named_code(name: str, distance: int | None = None) -> CSSCode:
         return bb_code(72)
     if normalized in {"bb144", "bb-144", "gross", "gross-144", "144", "144-12-12"}:
         return bb_code(144)
+    if normalized in {"4d-toric", "toric-4d", "t4"}:
+        return four_dimensional_toric_code(2 if distance is None else distance)
+    if normalized in {"x-cube", "xcube"}:
+        return x_cube_code(3 if distance is None else distance)
     raise ValueError(f"unknown code {name!r}")
 
 
 def standard_suite() -> tuple[CSSCode, ...]:
     return (surface_code(3), color_code(3), bb_code(72), bb_code(144))
-

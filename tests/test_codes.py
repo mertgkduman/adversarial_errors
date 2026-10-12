@@ -1,7 +1,14 @@
 import numpy as np
 import pytest
 
-from adversarial_errors.codes import bb_code, color_code, standard_suite, surface_code
+from adversarial_errors.codes import (
+    bb_code,
+    color_code,
+    four_dimensional_toric_code,
+    standard_suite,
+    surface_code,
+    x_cube_code,
+)
 
 
 @pytest.mark.parametrize(
@@ -12,6 +19,7 @@ from adversarial_errors.codes import bb_code, color_code, standard_suite, surfac
         (lambda: color_code(5), 19, 1, {4, 6}),
         (lambda: bb_code(72), 72, 12, {6}),
         (lambda: bb_code(144), 144, 12, {6}),
+        (lambda: four_dimensional_toric_code(2), 96, 6, {6}),
     ],
 )
 def test_code_parameters(factory, n: int, k: int, weights: set[int]) -> None:
@@ -31,3 +39,23 @@ def test_standard_suite_is_stable() -> None:
     assert [code.matrix_hash for code in first] == [code.matrix_hash for code in second]
     assert [code.n for code in first] == [18, 7, 72, 144]
 
+
+def test_candidate_code_check_sectors_have_expected_weights() -> None:
+    toric = four_dimensional_toric_code(2)
+    assert toric.hx.shape == (64, 96)
+    assert toric.hz.shape == (64, 96)
+    assert np.all(toric.hx.sum(axis=1) == 6)
+    assert np.all(toric.hz.sum(axis=1) == 6)
+
+    xcube = x_cube_code(3)
+    assert xcube.n == 81
+    assert xcube.k == 15
+    assert xcube.hx.shape == (27, 81)
+    assert xcube.hz.shape == (81, 81)
+    assert np.all(xcube.hx.sum(axis=1) == 12)
+    assert np.all(xcube.hz.sum(axis=1) == 4)
+
+
+def test_candidate_code_hashes_are_stable() -> None:
+    assert four_dimensional_toric_code(2).matrix_hash == four_dimensional_toric_code(2).matrix_hash
+    assert x_cube_code(3).matrix_hash == x_cube_code(3).matrix_hash

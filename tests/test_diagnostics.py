@@ -2,6 +2,7 @@ import numpy as np
 
 from adversarial_errors.diagnostics import (
     bp4_projections,
+    bp4_sector_llr,
     build_marginal_diagnostic_vector,
     diagnose_scalar_trace,
     marginal_dynamics_features,
@@ -27,6 +28,13 @@ def test_bp4_projections_have_named_meaning() -> None:
     assert np.allclose(projected["identity_vs_stabilizer_pauli"], [[np.log(7), np.log(4 / 3)]])
     assert np.allclose(projected["identity_vs_any_error_llr"], [[np.log(7 / 3), np.log(2 / 3)]])
     assert np.all(projected["pauli_entropy"] > 0)
+
+
+def test_bp4_sector_llr_marginalizes_the_binary_component() -> None:
+    probabilities = np.array([[[0.4, 0.3, 0.2, 0.1], [0.1, 0.2, 0.3, 0.4]]])
+    trace = np.log(probabilities)
+    assert np.allclose(bp4_sector_llr(trace, "x"), [[np.log(1.5), np.log(2 / 3)]])
+    assert np.allclose(bp4_sector_llr(trace, "z"), [[np.log(7 / 3), np.log(3 / 7)]])
 
 
 def test_tail_score_ranking_detects_exact_period_two_support() -> None:
