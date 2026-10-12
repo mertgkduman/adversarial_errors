@@ -72,6 +72,7 @@ def main() -> None:
         first_support = set(pair["first_support"])
         complement_support = set(pair["complement_support"])
         stabilizer_support = sorted(first_support | complement_support)
+        run_support_metrics: dict[tuple[str, str, str], dict] = {}
         source_files.extend(
             str(path.relative_to(ROOT)) for path in (manifest_path, summary_path, trace_path)
         )
@@ -154,24 +155,24 @@ def main() -> None:
 
         with summary_path.open(newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
-                support_metric_rows.append(
-                    {
-                        "codeId": code_id,
-                        "codeName": code_name,
-                        "decoder": row["decoder"],
-                        "representative": row["representative"],
-                        "support": row["support"],
-                        "residualClass": row["residual_class"],
-                        "size": int(row["size"]),
-                        "meanAbsAveraged": float(row["mean_abs_averaged_llr"]),
-                        "sumAbsAveraged": float(row["sum_abs_averaged_llr"]),
-                        "rmsDeviation": float(row["rms_deviation"]),
-                        "maxDeviation": float(row["max_deviation"]),
-                        "meanSignFlips": float(row["mean_sign_flips"]),
-                        "periodTwoAmplitude": float(row["mean_period_two_amplitude"]),
-                        "lagTwoResidual": float(row["mean_lag_two_residual"]),
-                    }
-                )
+                support_row = {
+                    "codeId": code_id,
+                    "codeName": code_name,
+                    "decoder": row["decoder"],
+                    "representative": row["representative"],
+                    "support": row["support"],
+                    "residualClass": row["residual_class"],
+                    "size": int(row["size"]),
+                    "meanAbsAveraged": float(row["mean_abs_averaged_llr"]),
+                    "sumAbsAveraged": float(row["sum_abs_averaged_llr"]),
+                    "rmsDeviation": float(row["rms_deviation"]),
+                    "maxDeviation": float(row["max_deviation"]),
+                    "meanSignFlips": float(row["mean_sign_flips"]),
+                    "periodTwoAmplitude": float(row["mean_period_two_amplitude"]),
+                    "lagTwoResidual": float(row["mean_lag_two_residual"]),
+                }
+                support_metric_rows.append(support_row)
+                run_support_metrics[(row["decoder"], row["representative"], row["support"])] = support_row
 
         with np.load(trace_path) as traces:
             code_row["binaryRepresentativeMaxDelta"] = float(
@@ -248,11 +249,15 @@ def main() -> None:
                             "supportRole": role,
                             "binaryAverage": float(binary_tail.mean()),
                             "binaryAbsAverage": float(abs(binary_tail.mean())),
+                            "binaryMeanAbsolute": float(np.abs(binary_tail).mean()),
                             "binaryRmsDeviation": float(np.sqrt(np.mean((binary_tail - binary_tail.mean()) ** 2))),
                             "bp4ContrastAverage": float(contrast_tail.mean()),
                             "bp4ContrastAbsAverage": float(abs(contrast_tail.mean())),
+                            "bp4ContrastMeanAbsolute": float(np.abs(contrast_tail).mean()),
                             "bp4ContrastRmsDeviation": float(np.sqrt(np.mean((contrast_tail - contrast_tail.mean()) ** 2))),
                             "bp4AnyErrorAverage": float(any_error_tail.mean()),
+                            "bp4AnyErrorAbsAverage": float(abs(any_error_tail.mean())),
+                            "bp4AnyErrorMeanAbsolute": float(np.abs(any_error_tail).mean()),
                             "bp4EntropyAverage": float(entropy_tail.mean()),
                         }
                     )
@@ -264,6 +269,11 @@ def main() -> None:
                         ("union", stabilizer_support),
                         ("all", list(range(code["n"]))),
                     ):
+                        metric_row = run_support_metrics.get((decoder, representative, support_name))
+                        if metric_row is not None:
+                            metric_row["meanAbsoluteValue"] = float(
+                                np.abs(values[tail_slice][:, indices]).mean()
+                            )
                         for iteration in range(values.shape[0]):
                             aggregate_rows.append(
                                 {
@@ -284,6 +294,11 @@ def main() -> None:
             "label": "Mean absolute time-averaged marginal",
             "definition": "For each variable, average its LLR or BP4 local contrast over the run's configured final diagnostic window, take the absolute value, then average over the named support.",
             "formula": "mean_q(abs(mean_t(value[t,q]))) over the configured final window",
+        },
+        {
+            "label": "Time average of absolute marginal",
+            "definition": "For each variable, take the absolute value at every iteration, average over the run's configured final diagnostic window, then average over the named support. This remains large when signed oscillations cancel in the temporal mean.",
+            "formula": "mean_q(mean_t(abs(value[t,q]))) over the configured final window",
         },
         {
             "label": "Period-two amplitude",
