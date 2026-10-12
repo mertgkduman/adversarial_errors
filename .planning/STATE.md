@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-12 - Completed quick task 261012-0c7: Move affine results into a dedicated report tab with nested code tabs
+Last activity: 2026-10-12 - Completed quick task 261012-ikv: Validate binary RMS across all Gross half-splits and existing code traces
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -54,6 +54,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Adapt the local `affine_decoder` BP4 architecture without a runtime sibling dependency.
 - Average affine ensemble bit marginals in probability space, not by averaging LLRs.
 - Treat planted-error virtual syndromes as an explicitly oracle-conditioned diagnostic until an operational path-selection rule is implemented.
+- Treat scalar marginal diagnostics as code-, split-, and window-dependent; evaluate a diagnostic vector rather than assuming RMS is universal.
 
 ### Pending Todos
 
@@ -74,6 +75,7 @@ None.
 | 261011-whb | Add mean absolute over time diagnostics as report columns for binary BP and BP4 | 2026-10-11 | 6b053d6 | [261011-whb](./quick/261011-whb-add-mean-absolute-over-time-diagnostics-/) |
 | 261011-x1l | Implement a two-member affine binary BP ensemble and add its experiment results to the HTML report | 2026-10-11 | 56a2ded | [261011-x1l](./quick/261011-x1l-implement-a-two-member-affine-binary-bp-/) |
 | 261012-0c7 | Move affine results into a dedicated report tab with nested code tabs | 2026-10-12 | 58665cd | [261012-0c7](./quick/261012-0c7-move-affine-results-into-a-dedicated-rep/) |
+| 261012-ikv | Validate binary RMS as a support diagnostic across existing codes and all 720 Gross half-split configurations | 2026-10-12 | 23a9403 | [261012-ikv](./quick/261012-ikv-validate-binary-rms-as-a-degeneracy-supp/) |
 
 ## Deferred Items
 
@@ -85,5 +87,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-12
-Stopped at: Quick task 261012-0c7 complete; formal Phase 1 remains ready to plan
+Stopped at: Quick task 261012-ikv complete; formal Phase 1 remains ready to plan
 Resume file: None
