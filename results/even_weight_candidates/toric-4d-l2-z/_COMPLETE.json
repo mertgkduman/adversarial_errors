@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "metrics.csv": {
+      "bytes": 5195849,
+      "sha256": "243fe798c8829fb1df7591576fbd0da44d1adebb876deddd1db71d30c0dbbdd2"
+    },
+    "pairs.csv": {
+      "bytes": 92611,
+      "sha256": "368fc36a74b6ee66ea1ceacb61c89afb629e7cd8140da7184b78345a22651455"
+    },
+    "summary.json": {
+      "bytes": 19782,
+      "sha256": "2473c9a44da25c246e4ca8e0bd3550b8a6f43c14e500e4f3b45f36406a858a89"
+    },
+    "trace_shards/shard-000.npz": {
+      "bytes": 1927238,
+      "sha256": "ef7acb34656468312ce810ebd3f83b894213bb3c6840bd7d19b19d542c5cabaf"
+    },
+    "trace_shards/shard-001.npz": {
+      "bytes": 1876432,
+      "sha256": "04c4c669b27554f89e9e724c73e2703b6ba61cbd3dbc3508301c82476be0f7ae"
+    },
+    "trace_shards/shard-002.npz": {
+      "bytes": 1852518,
+      "sha256": "5b871e30f7b3289b3453d6a3dc27a0ea2690c0826d1043aeaf5f3f83f7b07c6b"
+    },
+    "trace_shards/shard-003.npz": {
+      "bytes": 1831967,
+      "sha256": "1da95cce2e98724e9ae70526b085e16ff3519ab10866bac65f152ea76eed781f"
+    },
+    "trace_shards/shard-004.npz": {
+      "bytes": 1738485,
+      "sha256": "8700908870d69c16621fd86ba2ee3f6aa5589cc2778cc19df548c1adf67c4317"
+    }
+  }
+}

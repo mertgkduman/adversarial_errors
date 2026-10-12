@@ -12,3 +12,7 @@ build/
 
 # Generated local Data App authoring workspace and build products.
 results/html-report-app/
+
+# Large reproducible exhaustive-campaign products remain local.
+results/even_weight_candidates/*/metrics.csv
+results/even_weight_candidates/*/trace_shards/
