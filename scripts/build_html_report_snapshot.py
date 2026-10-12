@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "results" / "baseline"
 DISTANCE7 = ROOT / "results" / "distance7"
 DISTANCE11 = ROOT / "results" / "distance11"
+COLOR_CONTROLS = ROOT / "results" / "color_locality_controls"
 OUTPUT = ROOT / "results" / "html-report-snapshot.json"
-TAIL_WINDOW = 6
 
 
 def source_metadata(label: str, files: list[str], definitions: list[dict]) -> dict:
@@ -23,17 +23,17 @@ def source_metadata(label: str, files: list[str], definitions: list[dict]) -> di
         "label": label,
         "files": files,
         "filters": [
-            "Baseline plus distance-7 and color distance-11 campaigns: p=0.05, X-error sector, 20 fixed iterations, final six-iteration diagnostic window.",
+            "Baseline and distance campaigns use 20 fixed iterations with six-iteration tails; the color locality/control campaign uses 60 iterations with 20-iteration tails. All runs use p=0.05 in the X-error sector.",
             "One deterministic half-stabilizer pair from the first eligible generator per code.",
         ],
         "evidenceFlow": [
             {
                 "title": "Experiment execution",
-                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for seven runs spanning surface distances 3 and 7, color distances 3, 7, and 11, plus the two BB codes.",
+                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for 19 runs: the seven-code distance baseline plus 12 color d=11 boundary/interior split and numerical-control runs.",
             },
             {
                 "title": "Report transformation",
-                "detail": "This snapshot expands NPZ arrays into per-iteration/per-qubit rows and recomputes six-iteration tail means directly from the stored traces.",
+                "detail": "This snapshot expands NPZ arrays into per-iteration/per-qubit rows and recomputes each run's configured tail means directly from the stored traces.",
             },
         ],
         "metricDefinitions": definitions,
@@ -43,12 +43,12 @@ def source_metadata(label: str, files: list[str], definitions: list[dict]) -> di
 def main() -> None:
     run_dirs = [
         path
-        for campaign in (BASELINE, DISTANCE7, DISTANCE11)
-        for path in sorted(campaign.glob("0*"))
+        for campaign in (BASELINE, DISTANCE7, DISTANCE11, COLOR_CONTROLS)
+        for path in sorted(campaign.glob("[0-9][0-9]-*"))
         if path.is_dir()
     ]
-    if len(run_dirs) != 7:
-        raise RuntimeError(f"expected seven experiment runs, found {len(run_dirs)}")
+    if len(run_dirs) != 19:
+        raise RuntimeError(f"expected 19 experiment runs, found {len(run_dirs)}")
 
     code_rows: list[dict] = []
     outcome_rows: list[dict] = []
@@ -68,6 +68,7 @@ def main() -> None:
         config = manifest["resolved_config"]
         code_id = run_dir.name.split("-", 1)[1]
         code_name = code["name"]
+        is_control_study = run_dir.parent == COLOR_CONTROLS
         first_support = set(pair["first_support"])
         complement_support = set(pair["complement_support"])
         stabilizer_support = sorted(first_support | complement_support)
@@ -75,18 +76,30 @@ def main() -> None:
             str(path.relative_to(ROOT)) for path in (manifest_path, summary_path, trace_path)
         )
 
+        if is_control_study:
+            region = "boundary" if "-boundary-" in code_id else "interior"
+            condition = "damping 0.5" if config.get("damping", 0.0) else ("clip 10" if config["clip"] == 10.0 else "base")
+            display_name = (
+                f"Color d=11 · {region} w{len(stabilizer_support)} · "
+                f"split {config['selection_index']} · {condition}"
+            )
+        else:
+            region = None
+            condition = None
+            display_name = {
+                "surface-toric-d3": "Surface toric d=3",
+                "surface-toric-d7": "Surface toric d=7",
+                "color-triangular-d3": "Color d=3",
+                "color-triangular-d7": "Color d=7",
+                "color-triangular-d11": "Color d=11",
+                "bb-72": "[[72,12,6]] BB",
+                "gross-144": "[[144,12,12]] Gross",
+            }[code_name]
+
         code_row = {
                 "codeId": code_id,
                 "codeName": code_name,
-                "displayName": {
-                    "surface-toric-d3": "Surface toric d=3",
-                    "surface-toric-d7": "Surface toric d=7",
-                    "color-triangular-d3": "Color d=3",
-                    "color-triangular-d7": "Color d=7",
-                    "color-triangular-d11": "Color d=11",
-                    "bb-72": "[[72,12,6]] BB",
-                    "gross-144": "[[144,12,12]] Gross",
-                }[code_name],
+                "displayName": display_name,
                 "family": code["metadata"]["family"],
                 "distance": code["metadata"]["distance"],
                 "n": code["n"],
@@ -106,6 +119,12 @@ def main() -> None:
                 "errorRate": config["error_rate"],
                 "iterations": config["iterations"],
                 "window": config["window"],
+                "selectionIndex": config["selection_index"],
+                "clip": config["clip"],
+                "damping": config.get("damping", 0.0),
+                "studyRegion": region,
+                "studyCondition": condition,
+                "runGroup": "color-locality-controls" if is_control_study else "distance-baseline",
                 "runId": manifest["run_id"],
             }
         code_rows.append(code_row)
@@ -209,7 +228,7 @@ def main() -> None:
                             }
                         )
 
-                tail_slice = slice(-TAIL_WINDOW, None)
+                tail_slice = slice(-config["window"], None)
                 for qubit in range(binary.shape[1]):
                     if qubit in first_support:
                         role = "first"
@@ -263,12 +282,12 @@ def main() -> None:
     definitions = [
         {
             "label": "Mean absolute time-averaged marginal",
-            "definition": "For each variable, average its LLR or BP4 local contrast over iterations 15–20, take the absolute value, then average over the named support.",
-            "formula": "mean_q(abs(mean_t(value[t,q]))) for t=15..20",
+            "definition": "For each variable, average its LLR or BP4 local contrast over the run's configured final diagnostic window, take the absolute value, then average over the named support.",
+            "formula": "mean_q(abs(mean_t(value[t,q]))) over the configured final window",
         },
         {
             "label": "Period-two amplitude",
-            "definition": "Half the absolute difference between the even-iteration and odd-iteration means in the six-iteration tail window, averaged over the named support.",
+            "definition": "Half the absolute difference between the even-iteration and odd-iteration means in the run's configured final diagnostic window, averaged over the named support.",
         },
         {
             "label": "BP4 local contrast",
@@ -312,7 +331,7 @@ def main() -> None:
             },
             "tail_marginals": {
                 "rows": tail_rows,
-                "source": source_metadata("Per-qubit time-averaged marginals for iterations 15–20", source_files, definitions),
+                "source": source_metadata("Per-qubit time-averaged marginals for each run's configured final diagnostic window", source_files, definitions),
             },
         },
     }
