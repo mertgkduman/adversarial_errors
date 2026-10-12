@@ -2,7 +2,9 @@ import numpy as np
 
 from adversarial_errors.diagnostics import (
     bp4_projections,
+    build_marginal_diagnostic_vector,
     diagnose_scalar_trace,
+    marginal_dynamics_features,
     rank_support_score,
     tail_score_vectors,
 )
@@ -50,3 +52,43 @@ def test_support_ranking_ties_receive_half_credit() -> None:
     assert ranking.precision_at_support_size == 0.5
     assert ranking.auroc == 0.5
     assert not ranking.strict_separation
+
+
+def test_marginal_vector_encodes_period_two_support_without_labels() -> None:
+    trace = np.array(
+        [
+            [4.0, 3.0, 0.4, 0.2],
+            [-4.0, -3.0, 0.4, 0.2],
+            [4.0, 3.0, 0.4, 0.2],
+            [-4.0, -3.0, 0.4, 0.2],
+            [4.0, 3.0, 0.4, 0.2],
+            [-4.0, -3.0, 0.4, 0.2],
+        ]
+    )
+    features = marginal_dynamics_features(trace, window=6)
+    assert np.allclose(features["sign_flip_rate"], [1.0, 1.0, 0.0, 0.0])
+    assert np.allclose(features["lag_two_residual"], 0.0)
+
+    vector = build_marginal_diagnostic_vector(trace, window=6)
+    assert vector.feature_names == (
+        "abs_time_mean",
+        "mean_absolute",
+        "rms_deviation",
+        "period_two_amplitude",
+        "sign_flip_rate",
+        "lag_two_residual",
+    )
+    assert vector.raw.shape == (4, 6)
+    assert vector.directed_percentiles.shape == (4, 6)
+    assert vector.group_scores.shape == (4, 3)
+    assert rank_support_score(vector.composite, [0, 1]).strict_separation
+    assert not vector.raw.flags.writeable
+    assert not vector.composite.flags.writeable
+
+
+def test_marginal_vector_uses_tie_aware_unit_interval_ranks() -> None:
+    trace = np.ones((6, 3), dtype=np.float64)
+    vector = build_marginal_diagnostic_vector(trace, window=6)
+    assert np.allclose(vector.directed_percentiles, 0.5)
+    assert np.allclose(vector.group_scores, 0.5)
+    assert np.allclose(vector.composite, 0.5)

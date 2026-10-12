@@ -46,6 +46,18 @@ class SupportRanking:
     top_indices: tuple[int, ...]
 
 
+@dataclass(frozen=True)
+class MarginalDiagnosticVector:
+    """Per-qubit marginal dynamics in raw, directed, and fused forms."""
+
+    feature_names: tuple[str, ...]
+    raw: NDArray[np.float64]
+    directed_percentiles: NDArray[np.float64]
+    group_names: tuple[str, ...]
+    group_scores: NDArray[np.float64]
+    composite: NDArray[np.float64]
+
+
 def tail_score_vectors(trace: object, window: int) -> dict[str, NDArray[np.float64]]:
     """Return per-qubit tail diagnostics suitable for support ranking."""
     values = np.asarray(trace, dtype=np.float64)
@@ -73,6 +85,85 @@ def tail_score_vectors(trace: object, window: int) -> dict[str, NDArray[np.float
     for score in scores.values():
         score.setflags(write=False)
     return scores
+
+
+def marginal_dynamics_features(trace: object, window: int) -> dict[str, NDArray[np.float64]]:
+    """Return the six raw features used by the marginal diagnostic vector."""
+    values = np.asarray(trace, dtype=np.float64)
+    scores = tail_score_vectors(values, window)
+    tail = values[-int(window) :]
+    sign_flip_rate = (
+        np.mean(np.signbit(tail[1:]) != np.signbit(tail[:-1]), axis=0)
+        if tail.shape[0] > 1
+        else np.zeros(tail.shape[1], dtype=np.float64)
+    )
+    lag_two_residual = (
+        np.sqrt(np.mean(np.square(tail[2:] - tail[:-2]), axis=0))
+        if tail.shape[0] > 2
+        else np.zeros(tail.shape[1], dtype=np.float64)
+    )
+    features = {
+        "abs_time_mean": scores["abs_time_mean"],
+        "mean_absolute": scores["mean_absolute"],
+        "rms_deviation": scores["rms_deviation"],
+        "period_two_amplitude": scores["period_two_amplitude"],
+        "sign_flip_rate": sign_flip_rate,
+        "lag_two_residual": lag_two_residual,
+    }
+    for feature in features.values():
+        feature.setflags(write=False)
+    return features
+
+
+def _percentile_ranks(values: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Return tie-aware increasing ranks scaled to the closed unit interval."""
+    count = values.size
+    if count == 1:
+        return np.full(1, 0.5, dtype=np.float64)
+    order = np.argsort(values, kind="stable")
+    sorted_values = values[order]
+    ranks = np.empty(count, dtype=np.float64)
+    start = 0
+    while start < count:
+        stop = start + 1
+        while stop < count and sorted_values[stop] == sorted_values[start]:
+            stop += 1
+        ranks[order[start:stop]] = (start + stop - 1) / (2.0 * (count - 1))
+        start = stop
+    return ranks
+
+
+def build_marginal_diagnostic_vector(trace: object, window: int) -> MarginalDiagnosticVector:
+    """Build a fixed, unitless six-feature vector and equal-group rank fusion.
+
+    The directions encode the hypothesized half-stabilizer signature: low absolute
+    time mean, high oscillation magnitude, frequent sign flips, and small lag-two
+    residual. No support labels or fitted weights enter the construction.
+    """
+    features = marginal_dynamics_features(trace, window)
+    feature_names = tuple(features)
+    raw = np.column_stack([features[name] for name in feature_names])
+    directed = np.column_stack([_percentile_ranks(raw[:, index]) for index in range(raw.shape[1])])
+    directed[:, 0] = 1.0 - directed[:, 0]
+    directed[:, 5] = 1.0 - directed[:, 5]
+    groups = np.column_stack(
+        [
+            directed[:, 0],
+            directed[:, 1:4].mean(axis=1),
+            directed[:, 4:6].mean(axis=1),
+        ]
+    )
+    composite = groups.mean(axis=1)
+    for array in (raw, directed, groups, composite):
+        array.setflags(write=False)
+    return MarginalDiagnosticVector(
+        feature_names=feature_names,
+        raw=raw,
+        directed_percentiles=directed,
+        group_names=("ambiguity", "oscillation", "periodicity"),
+        group_scores=groups,
+        composite=composite,
+    )
 
 
 def rank_support_score(score: object, support: object, *, tolerance: float = 1e-12) -> SupportRanking:
