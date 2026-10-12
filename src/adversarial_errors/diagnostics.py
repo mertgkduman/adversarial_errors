@@ -30,6 +30,86 @@ class ScalarTraceDiagnostics:
         }
 
 
+@dataclass(frozen=True)
+class SupportRanking:
+    """How well a scalar qubit score ranks a known candidate support."""
+
+    support_size: int
+    precision_at_support_size: float
+    auroc: float
+    strict_separation: bool
+    separation_margin: float
+    support_mean: float
+    outside_mean: float
+    support_minimum: float
+    outside_maximum: float
+    top_indices: tuple[int, ...]
+
+
+def tail_score_vectors(trace: object, window: int) -> dict[str, NDArray[np.float64]]:
+    """Return per-qubit tail diagnostics suitable for support ranking."""
+    values = np.asarray(trace, dtype=np.float64)
+    width = int(window)
+    if values.ndim != 2 or not np.all(np.isfinite(values)):
+        raise ValueError("trace must be a finite (iterations, variables) array")
+    if not 1 <= width <= values.shape[0]:
+        raise ValueError("window must lie within the recorded iteration count")
+    tail = values[-width:]
+    temporal_mean = tail.mean(axis=0)
+    deviations = tail - temporal_mean
+    even = tail[::2]
+    odd = tail[1::2]
+    period_two = (
+        np.abs(even[: odd.shape[0]].mean(axis=0) - odd.mean(axis=0)) / 2.0
+        if odd.shape[0]
+        else np.zeros(values.shape[1], dtype=np.float64)
+    )
+    scores = {
+        "abs_time_mean": np.abs(temporal_mean),
+        "mean_absolute": np.abs(tail).mean(axis=0),
+        "rms_deviation": np.sqrt(np.mean(np.square(deviations), axis=0)),
+        "period_two_amplitude": period_two,
+    }
+    for score in scores.values():
+        score.setflags(write=False)
+    return scores
+
+
+def rank_support_score(score: object, support: object, *, tolerance: float = 1e-12) -> SupportRanking:
+    """Evaluate descending score order against a known qubit support."""
+    values = np.asarray(score, dtype=np.float64)
+    indices = np.asarray(support, dtype=np.int64)
+    if values.ndim != 1 or not np.all(np.isfinite(values)):
+        raise ValueError("score must be a finite one-dimensional array")
+    if indices.ndim != 1 or indices.size == 0 or np.unique(indices).size != indices.size:
+        raise ValueError("support must contain unique qubit indices")
+    if np.any(indices < 0) or np.any(indices >= values.size) or indices.size == values.size:
+        raise ValueError("support must be a nonempty proper subset of the score")
+    mask = np.zeros(values.size, dtype=bool)
+    mask[indices] = True
+    outside = np.flatnonzero(~mask)
+    order = np.lexsort((np.arange(values.size), -values))
+    top = order[: indices.size]
+    precision = float(mask[top].mean())
+    pairwise = values[indices, None] - values[outside]
+    auroc = float((np.count_nonzero(pairwise > tolerance) + 0.5 * np.count_nonzero(np.abs(pairwise) <= tolerance)) / pairwise.size)
+    support_minimum = float(values[indices].min())
+    outside_maximum = float(values[outside].max())
+    margin = support_minimum - outside_maximum
+    return SupportRanking(
+        support_size=int(indices.size),
+        precision_at_support_size=precision,
+        auroc=auroc,
+        strict_separation=bool(margin > tolerance),
+        separation_margin=float(margin),
+        support_mean=float(values[indices].mean()),
+        outside_mean=float(values[outside].mean()),
+        support_minimum=support_minimum,
+        outside_maximum=outside_maximum,
+        top_indices=tuple(int(index) for index in top),
+    )
+
+
 def _support_summary(
     indices: NDArray[np.int64],
     mean: NDArray[np.float64],

@@ -1,6 +1,11 @@
 import numpy as np
 
-from adversarial_errors.diagnostics import bp4_projections, diagnose_scalar_trace
+from adversarial_errors.diagnostics import (
+    bp4_projections,
+    diagnose_scalar_trace,
+    rank_support_score,
+    tail_score_vectors,
+)
 
 
 def test_scalar_diagnostics_detect_period_two_zero_average() -> None:
@@ -20,3 +25,28 @@ def test_bp4_projections_have_named_meaning() -> None:
     assert np.allclose(projected["identity_vs_stabilizer_pauli"], [[np.log(7), np.log(4 / 3)]])
     assert np.allclose(projected["identity_vs_any_error_llr"], [[np.log(7 / 3), np.log(2 / 3)]])
     assert np.all(projected["pauli_entropy"] > 0)
+
+
+def test_tail_score_ranking_detects_exact_period_two_support() -> None:
+    trace = np.array(
+        [
+            [3.0, 2.0, 0.1, 0.2],
+            [-3.0, -2.0, 0.1, 0.2],
+            [3.0, 2.0, 0.1, 0.2],
+            [-3.0, -2.0, 0.1, 0.2],
+        ]
+    )
+    scores = tail_score_vectors(trace, window=4)
+    ranking = rank_support_score(scores["rms_deviation"], [0, 1])
+    assert ranking.strict_separation
+    assert ranking.precision_at_support_size == 1.0
+    assert ranking.auroc == 1.0
+    assert ranking.top_indices == (0, 1)
+    assert np.allclose(scores["abs_time_mean"], [0.0, 0.0, 0.1, 0.2])
+
+
+def test_support_ranking_ties_receive_half_credit() -> None:
+    ranking = rank_support_score([1.0, 1.0, 0.0, 0.0], [0, 2])
+    assert ranking.precision_at_support_size == 0.5
+    assert ranking.auroc == 0.5
+    assert not ranking.strict_separation
