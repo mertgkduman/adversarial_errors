@@ -1,0 +1,48 @@
+{
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "75266d12773fc80949ab88262e6f895b7bbe904b",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "resolved_config": {
+    "experiments": [
+      {
+        "clip": 50.0,
+        "code": "color",
+        "decoders": [
+          "binary",
+          "bp4"
+        ],
+        "distance": 11,
+        "error_rate": 0.05,
+        "iterations": 20,
+        "max_trace_bytes": 536870912,
+        "name": "color-d11-x",
+        "sector": "x",
+        "seed": 111,
+        "selection": "deterministic",
+        "selection_index": 0,
+        "stabilizer_index": null,
+        "window": 6
+      }
+    ],
+    "schema_version": 1
+  },
+  "runs": [
+    {
+      "manifest_sha256": "1d8b54d091fa812e71ffd7c9d1ec024e1e93496184d6825241fe5ec28b1f1083",
+      "name": "color-d11-x",
+      "path": "01-color-d11-x",
+      "run_id": "df72b685b89504c4"
+    }
+  ],
+  "schema_version": 1
+}

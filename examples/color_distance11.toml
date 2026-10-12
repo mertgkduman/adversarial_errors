@@ -1,0 +1,12 @@
+schema_version = 1
+
+[[experiments]]
+name = "color-d11-x"
+code = "color"
+distance = 11
+sector = "x"
+error_rate = 0.05
+iterations = 20
+window = 6
+seed = 111
+decoders = ["binary", "bp4"]
