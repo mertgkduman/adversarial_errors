@@ -5,7 +5,11 @@ from adversarial_errors.codes import (
     bb_code,
     b1_lifted_product_code,
     color_code,
+    cyclic_hgp_code,
     four_dimensional_toric_code,
+    generalized_bicycle_code,
+    literature_candidate_suite,
+    lp_tanner_code,
     standard_suite,
     surface_code,
     x_cube_code,
@@ -74,3 +78,34 @@ def test_b1_lifted_product_parameters_and_regular_weights() -> None:
     assert np.all(code.hz.sum(axis=0) == 3)
     assert np.all((code.hx @ code.hz.T) % 2 == 0)
     assert code.metadata["source"].endswith("ghpc_3_3_N882_K24")
+
+
+@pytest.mark.parametrize(
+    ("factory", "n", "k", "weight"),
+    [
+        (lambda: bb_code(90), 90, 8, 6),
+        (lambda: bb_code(108), 108, 8, 6),
+        (lambda: bb_code(288), 288, 12, 6),
+        (cyclic_hgp_code, 450, 32, 6),
+        (lambda: generalized_bicycle_code("t1"), 126, 12, 6),
+        (lp_tanner_code, 1054, 140, 8),
+        (lambda: generalized_bicycle_code("coprime-bb-126"), 126, 12, 6),
+        (lambda: generalized_bicycle_code("coprime-bb-154"), 154, 6, 6),
+        (lambda: generalized_bicycle_code("gb-254"), 254, 28, 10),
+    ],
+)
+def test_literature_candidate_parameters(factory, n: int, k: int, weight: int) -> None:
+    code = factory()
+    assert (code.n, code.k) == (n, k)
+    assert np.all(code.hx.sum(axis=1) == weight)
+    assert np.all(code.hz.sum(axis=1) == weight)
+    assert np.all((code.hx @ code.hz.T) % 2 == 0)
+    assert code.validation_record()["all_checks_even"]
+
+
+def test_literature_suite_excludes_shyps_and_is_stable() -> None:
+    first = literature_candidate_suite()
+    second = literature_candidate_suite()
+    assert len(first) == 9
+    assert all("shyps" not in code.name for code in first)
+    assert [code.matrix_hash for code in first] == [code.matrix_hash for code in second]

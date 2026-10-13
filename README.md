@@ -10,6 +10,7 @@ If an even-weight stabilizer is split into two equal halves, the two errors diff
 - Triangular 6.6.6 color codes at configurable odd distance, including the `[[7,1,3]]` Steane code.
 - The canonical bivariate-bicycle `[[72,12,6]]` code.
 - The gross `[[144,12,12]]` code.
+- Source-locked literature candidates: BB `[[90,8,10]]`, `[[108,8,10]]`, and `[[288,12,18]]`; cyclic HGP `[[450,32,8]]`; T1 `[[126,12,d<11]]`; Tanner LP `[[1054,140,20]]`; coprime BB `[[126,12,10]]` and `[[154,6,16]]`; and GB `[[254,28,d=14–20]]`.
 
 Every constructor recomputes CSS commutation, GF(2) ranks, encoded dimension, paired logical bases, check weights, and a stable matrix hash. The bundled BB recipes use
 
@@ -56,6 +57,15 @@ To inspect a run without loading its arrays:
 uv run adversarial-errors summarize results/baseline/01-surface-d3-x/manifest.json
 ```
 
+To reproduce the exhaustive literature-code diagnostic campaign (SHYPS is intentionally excluded):
+
+```bash
+PYTHONPATH=src uv run python scripts/run_literature_diagnostics.py \
+  --suite new --output results/literature_code_diagnostics --batch-size 128
+```
+
+The campaign stores complete BP/BP4 traces for one deterministic representative pair per code and aggregate diagnostic rankings for every non-complementary half of every eligible X stabilizer.
+
 ## Configuration
 
 Campaigns are TOML files containing one or more `[[experiments]]` entries:
@@ -81,7 +91,7 @@ damping = 0.0 # fraction of each previous message retained; must be in [0, 1)
 max_trace_bytes = 536870912
 ```
 
-`code` accepts `surface`, `color`, `bb72`, or `gross`. A single experiment table without `[[experiments]]` is accepted as a one-run campaign.
+`code` accepts the original suite aliases plus `bb90`, `bb108`, `bb288`, `cyclic-hgp-450`, `t1`, `lp-tanner-1054`, `coprime-bb-126`, `coprime-bb-154`, and `gb-254`. A single experiment table without `[[experiments]]` is accepted as a one-run campaign.
 
 ## Artifacts
 

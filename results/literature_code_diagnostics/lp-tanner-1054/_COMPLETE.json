@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "metrics.csv.gz": {
+      "bytes": 6670294,
+      "sha256": "8de8754a04feb986cf06b9ec0fcb5df658ca2df5c522ede5740447a420c34a4b"
+    },
+    "pairs.csv.gz": {
+      "bytes": 929150,
+      "sha256": "f44576add861e1cffd286fa7237866584daaeb7cdc99d8d4f1c5c32acc9c4917"
+    },
+    "representative.npz": {
+      "bytes": 285063,
+      "sha256": "292663028bb6ffc305456bbf10aa4e87948f34bf3ed0917b7a1610879ce1866c"
+    },
+    "summary.json": {
+      "bytes": 7654,
+      "sha256": "36b620d4da7148df86177b56867b1941d7649466078f959bf275d0025478722e"
+    }
+  }
+}

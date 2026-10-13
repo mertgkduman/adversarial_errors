@@ -1,0 +1,230 @@
+{
+  "code": {
+    "all_checks_even": true,
+    "k": 140,
+    "logical_pairs": 140,
+    "matrix_hash": "189bf95dde52ce1f0b6eee14b976e58c68fa2a1c65f6aa6f255e02a1a2c14cb4",
+    "metadata": {
+      "base_exponents": [
+        [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        [
+          5,
+          10,
+          20,
+          9,
+          18
+        ],
+        [
+          25,
+          19,
+          7,
+          14,
+          28
+        ]
+      ],
+      "base_shape": [
+        3,
+        5
+      ],
+      "distance": 20,
+      "family": "lifted-product",
+      "lift": 31,
+      "parameter_correction": "published instance is [[1054,140,20]], not [[1054,124,20]]",
+      "recipe": "symmetric lifted product of the Tanner [155,64,20] QC base",
+      "source": "Tanner et al. QC base; LP parameters reported in EPJ Quantum Technology 10:45 (2023)"
+    },
+    "n": 1054,
+    "name": "lp-tanner-1054",
+    "rank_x": 457,
+    "rank_z": 457,
+    "x_check_weights": [
+      8
+    ],
+    "x_checks": 465,
+    "z_check_weights": [
+      8
+    ],
+    "z_checks": 465
+  },
+  "decode_reuse_count": 0,
+  "eligible_stabilizers": 465,
+  "metric_summaries": {
+    "binary/hard_decision_flip_count": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 1.0,
+      "mean_precision_at_weight": 1.0,
+      "mean_raw_auroc": 1.0,
+      "mean_retention_auroc": 1.0,
+      "median_directed_auroc": 1.0,
+      "median_separation_margin": 4.0,
+      "q10_directed_auroc": 1.0,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 1.0
+    },
+    "binary/message_sign_changes": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 1.0,
+      "mean_precision_at_weight": 1.0,
+      "mean_raw_auroc": 1.0,
+      "mean_retention_auroc": 1.0,
+      "median_directed_auroc": 1.0,
+      "median_separation_margin": 3.4666666666666677,
+      "q10_directed_auroc": 1.0,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 1.0
+    },
+    "binary/probability_variation_tail20": {
+      "direction_agreement_rate": 0.7428571428571429,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 0.6137633160338705,
+      "mean_precision_at_weight": 0.15714285714285714,
+      "mean_raw_auroc": 0.6137633160338705,
+      "mean_retention_auroc": 0.6612639989074024,
+      "median_directed_auroc": 0.5703871892925431,
+      "median_separation_margin": -0.7054475906483615,
+      "q10_directed_auroc": 0.40069311663479923,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 0.14285714285714285
+    },
+    "binary/rewinding_score": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 0.9981323408904671,
+      "mean_precision_at_weight": 0.7928571428571428,
+      "mean_raw_auroc": 0.9981323408904671,
+      "mean_retention_auroc": 0.9981323408904671,
+      "median_directed_auroc": 0.999282982791587,
+      "median_separation_margin": -0.42738752614257325,
+      "q10_directed_auroc": 0.9960564053537285,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 0.2857142857142857
+    },
+    "binary/signed_llr_accumulation": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "low",
+      "instances": 16275,
+      "mean_directed_auroc": 0.9935263589183283,
+      "mean_precision_at_weight": 0.6928571428571428,
+      "mean_raw_auroc": 0.006473641081671674,
+      "mean_retention_auroc": 0.9935263589183283,
+      "median_directed_auroc": 0.9940248565965584,
+      "median_separation_margin": -199.88544446617925,
+      "q10_directed_auroc": 0.9884082217973231,
+      "q90_directed_auroc": 0.9982074569789675,
+      "strict_recovery_rate": 0.02857142857142857
+    },
+    "binary/uncertainty_instability_tail20": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 0.8641184102704178,
+      "mean_precision_at_weight": 0.42857142857142855,
+      "mean_raw_auroc": 0.8641184102704178,
+      "mean_retention_auroc": 0.8641184102704178,
+      "median_directed_auroc": 0.8974665391969407,
+      "median_separation_margin": -0.0498438698194534,
+      "q10_directed_auroc": 0.7189292543021033,
+      "q90_directed_auroc": 0.9991634799235182,
+      "strict_recovery_rate": 0.05714285714285714
+    },
+    "bp4/hard_decision_flip_count": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 1.0,
+      "mean_precision_at_weight": 1.0,
+      "mean_raw_auroc": 1.0,
+      "mean_retention_auroc": 1.0,
+      "median_directed_auroc": 1.0,
+      "median_separation_margin": 1.0,
+      "q10_directed_auroc": 1.0,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 1.0
+    },
+    "bp4/message_sign_changes": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 1.0,
+      "mean_precision_at_weight": 1.0,
+      "mean_raw_auroc": 1.0,
+      "mean_retention_auroc": 1.0,
+      "median_directed_auroc": 1.0,
+      "median_separation_margin": 2.0,
+      "q10_directed_auroc": 1.0,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 1.0
+    },
+    "bp4/probability_variation_tail20": {
+      "direction_agreement_rate": 0.14285714285714285,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 0.5714285714285714,
+      "mean_precision_at_weight": 0.14838709677419354,
+      "mean_raw_auroc": 0.5714285714285714,
+      "mean_retention_auroc": 0.5714285714285714,
+      "median_directed_auroc": 0.5,
+      "median_separation_margin": 0.0,
+      "q10_directed_auroc": 0.5,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 0.14285714285714285
+    },
+    "bp4/rewinding_score": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 0.9999282982791587,
+      "mean_precision_at_weight": 0.9857142857142858,
+      "mean_raw_auroc": 0.9999282982791587,
+      "mean_retention_auroc": 0.9999282982791587,
+      "median_directed_auroc": 1.0,
+      "median_separation_margin": 0.0707287328301049,
+      "q10_directed_auroc": 1.0,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 0.9428571428571428
+    },
+    "bp4/signed_llr_accumulation": {
+      "direction_agreement_rate": 1.0,
+      "expected_direction": "low",
+      "instances": 16275,
+      "mean_directed_auroc": 0.7633843212237091,
+      "mean_precision_at_weight": 0.6785714285714286,
+      "mean_raw_auroc": 0.2366156787762906,
+      "mean_retention_auroc": 0.7633843212237091,
+      "median_directed_auroc": 0.7239483747609943,
+      "median_separation_margin": -764.5353229973698,
+      "q10_directed_auroc": 0.7239483747609943,
+      "q90_directed_auroc": 1.0,
+      "strict_recovery_rate": 0.14285714285714285
+    },
+    "bp4/uncertainty_instability_tail20": {
+      "direction_agreement_rate": 0.14285714285714285,
+      "expected_direction": "high",
+      "instances": 16275,
+      "mean_directed_auroc": 0.5375,
+      "mean_precision_at_weight": 0.1055299539170507,
+      "mean_raw_auroc": 0.5375,
+      "mean_retention_auroc": 0.5375,
+      "median_directed_auroc": 0.5,
+      "median_separation_margin": 0.0,
+      "q10_directed_auroc": 0.5,
+      "q90_directed_auroc": 0.8125,
+      "strict_recovery_rate": 0.0
+    }
+  },
+  "pairs": 16275,
+  "sector": "x",
+  "unique_syndromes": 16275
+}

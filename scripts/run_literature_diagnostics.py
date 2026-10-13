@@ -21,6 +21,7 @@ from adversarial_errors.codes import (
     bb_code,
     color_code,
     four_dimensional_toric_code,
+    literature_candidate_suite,
     surface_code,
     x_cube_code,
 )
@@ -58,6 +59,10 @@ def _suite() -> tuple[Any, ...]:
         x_cube_code(3),
         b1_lifted_product_code(),
     )
+
+
+def _new_literature_suite() -> tuple[Any, ...]:
+    return literature_candidate_suite()
 
 
 def _full_x_syndrome(code: Any, binary_syndrome: np.ndarray) -> np.ndarray:
@@ -277,18 +282,26 @@ def _run_code(output: Path, code: Any, batch_size: int, limit: int | None) -> di
     return summary
 
 
-def run(output: Path, *, batch_size: int = 128, limit: int | None = None) -> dict[str, Any]:
+def run(
+    output: Path,
+    *,
+    batch_size: int = 128,
+    limit: int | None = None,
+    suite: str = "baseline",
+) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=True)
-    codes = _suite()
+    codes = _suite() if suite == "baseline" else _new_literature_suite()
     cases = [_run_code(output, code, batch_size, limit) for code in codes]
     manifest = {
         "schema_version": 1,
-        "name": "literature-bp-dynamics-diagnostics",
+        "name": f"literature-bp-dynamics-diagnostics-{suite}",
         "population": {
             "selection": "all non-complementary halves of every eligible X stabilizer",
             "codes": len(cases),
             "pairs": int(sum(case["pairs"] for case in cases)),
             "unique_syndromes": int(sum(case["unique_syndromes"] for case in cases)),
+            "trace_retention": "complete 20-iteration binary/BP4 traces for the first pair of each code; aggregate diagnostics for every pair",
+            "excluded_codes": ["SHYPS"] if suite == "new" else [],
         },
         "decoder": {
             "binary": "exact scalar-LLR definitions",
@@ -328,8 +341,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=ROOT / "results/literature_diagnostics")
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--limit", type=int, help="development-only pair limit per code")
+    parser.add_argument("--suite", choices=("baseline", "new"), default="baseline")
     args = parser.parse_args()
-    manifest = run(args.output, batch_size=args.batch_size, limit=args.limit)
+    manifest = run(args.output, batch_size=args.batch_size, limit=args.limit, suite=args.suite)
     print(json.dumps({"manifest": str(args.output / "manifest.json"), **manifest["population"]}, indent=2))
 
 

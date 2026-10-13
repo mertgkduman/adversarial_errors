@@ -18,6 +18,7 @@ DISTANCE11 = ROOT / "results" / "distance11"
 COLOR_CONTROLS = ROOT / "results" / "color_locality_controls"
 AFFINE_ENSEMBLE = ROOT / "results" / "affine_ensemble"
 LITERATURE = ROOT / "results" / "literature_diagnostics"
+LITERATURE_NEW = ROOT / "results" / "literature_code_diagnostics"
 OUTPUT = ROOT / "results" / "html-report-snapshot.json"
 
 LITERATURE_LABELS = {
@@ -31,6 +32,15 @@ LITERATURE_LABELS = {
     "toric-4d-l2": "4D toric L=2",
     "x-cube-l3": "X-cube L=3",
     "b1-lifted-product-882": "B1 lifted product [[882,24]]",
+    "bb-90": "BB [[90,8,10]]",
+    "bb-108": "BB [[108,8,10]]",
+    "bb-288": "BB [[288,12,18]]",
+    "cyclic-hgp-450": "Cyclic HGP [[450,32,8]]",
+    "t1-126": "T1 [[126,12,d<11]]",
+    "lp-tanner-1054": "LP Tanner [[1054,140,20]]",
+    "coprime-bb-126": "Coprime BB [[126,12,10]]",
+    "coprime-bb-154": "Coprime BB [[154,6,16]]",
+    "gb-254": "GB [[254,28,d=14–20]]",
 }
 
 
@@ -40,12 +50,13 @@ def source_metadata(label: str, files: list[str], definitions: list[dict]) -> di
         "files": files,
         "filters": [
             "Baseline, distance, and affine-ensemble campaigns use 20 fixed iterations with six-iteration tails; the color locality/control campaign uses 60 iterations with 20-iteration tails. All runs use p=0.05 in the X-error sector.",
-            "One deterministic half-stabilizer pair from the first eligible generator per code.",
+            "Distance/affine pages use one deterministic pair; literature-diagnostic pages exhaust every non-complementary half of every eligible X generator.",
+            "SHYPS is intentionally excluded from the new literature-code campaign at the user's request.",
         ],
         "evidenceFlow": [
             {
                 "title": "Experiment execution",
-                "detail": "The adversarial-errors CLI generated validated manifests, complete NPZ traces, CSV summaries, and fixed figures for 26 runs: the seven-code distance baseline, 12 color d=11 boundary/interior split and numerical-control runs, and seven two-member affine-ensemble overlays.",
+                "detail": "The adversarial-errors CLI generated validated manifests, traces, and tabular summaries for 26 distance/locality/affine runs plus two exhaustive literature-diagnostic campaigns spanning 19 code instances.",
             },
             {
                 "title": "Report transformation",
@@ -413,15 +424,22 @@ def main() -> None:
                                 }
                             )
 
-    literature_manifest_path = LITERATURE / "manifest.json"
-    if not literature_manifest_path.exists():
-        raise RuntimeError("literature diagnostics campaign is incomplete")
-    literature_manifest = json.loads(literature_manifest_path.read_text(encoding="utf-8"))
+    literature_campaigns = (LITERATURE, LITERATURE_NEW)
+    literature_manifests = []
+    for campaign in literature_campaigns:
+        manifest_path = campaign / "manifest.json"
+        if not manifest_path.exists():
+            raise RuntimeError(f"literature diagnostics campaign is incomplete: {campaign}")
+        literature_manifests.append((campaign, json.loads(manifest_path.read_text(encoding="utf-8"))))
     literature_code_rows: list[dict] = []
     literature_summary_rows: list[dict] = []
     literature_pair_rows: list[dict] = []
     literature_score_rows: list[dict] = []
-    literature_source_files = [str(literature_manifest_path.relative_to(ROOT))]
+    literature_trace_rows: list[dict] = []
+    literature_tail_rows: list[dict] = []
+    literature_source_files = [
+        str((campaign / "manifest.json").relative_to(ROOT)) for campaign, _ in literature_manifests
+    ]
     metric_aliases = {
         "signed_llr_accumulation": "signedAccumulation",
         "probability_variation_tail20": "probabilityVariation",
@@ -430,9 +448,10 @@ def main() -> None:
         "message_sign_changes": "messageSignChanges",
         "hard_decision_flip_count": "hardDecisionFlips",
     }
-    for case in literature_manifest["cases"]:
+    for literature_root, literature_manifest in literature_manifests:
+      for case in literature_manifest["cases"]:
         name = case["code"]["name"]
-        case_dir = LITERATURE / name
+        case_dir = literature_root / name
         summary_path = case_dir / "summary.json"
         pairs_path = case_dir / "pairs.csv.gz"
         metrics_path = case_dir / "metrics.csv.gz"
@@ -480,6 +499,9 @@ def main() -> None:
         support = {int(value) for value in first_pair["stabilizer_support"].split()}
         first = {int(value) for value in first_pair["first_support"].split()}
         with np.load(representative_path) as representative:
+            binary_trace = representative["binary_trace"]
+            bp4_trace = representative["bp4_sector_trace"]
+            tail_window = min(6, binary_trace.shape[0])
             for qubit in range(case["code"]["n"]):
                 role = "first" if qubit in first else "complement" if qubit in support else "outside"
                 row = {"codeId": name, "qubit": qubit, "supportRole": role}
@@ -487,6 +509,35 @@ def main() -> None:
                     for metric, alias in metric_aliases.items():
                         row[f"{decoder}{alias[0].upper()}{alias[1:]}"] = float(representative[f"{decoder}_{metric}"][qubit])
                 literature_score_rows.append(row)
+                binary_tail = binary_trace[-tail_window:, qubit]
+                bp4_tail = bp4_trace[-tail_window:, qubit]
+                literature_tail_rows.append(
+                    {
+                        "codeId": name,
+                        "qubit": qubit,
+                        "supportRole": role,
+                        "window": tail_window,
+                        "binaryAverage": float(binary_tail.mean()),
+                        "binaryAbsAverage": float(abs(binary_tail.mean())),
+                        "binaryMeanAbsolute": float(np.abs(binary_tail).mean()),
+                        "binaryRmsDeviation": float(np.sqrt(np.mean((binary_tail - binary_tail.mean()) ** 2))),
+                        "bp4Average": float(bp4_tail.mean()),
+                        "bp4AbsAverage": float(abs(bp4_tail.mean())),
+                        "bp4MeanAbsolute": float(np.abs(bp4_tail).mean()),
+                        "bp4RmsDeviation": float(np.sqrt(np.mean((bp4_tail - bp4_tail.mean()) ** 2))),
+                    }
+                )
+                for iteration in range(binary_trace.shape[0]):
+                    literature_trace_rows.append(
+                        {
+                            "codeId": name,
+                            "iteration": iteration + 1,
+                            "qubit": qubit,
+                            "supportRole": role,
+                            "binaryLlr": float(binary_trace[iteration, qubit]),
+                            "bp4SectorLlr": float(bp4_trace[iteration, qubit]),
+                        }
+                    )
         pivot: dict[tuple[int, str], dict] = {}
         with gzip.open(metrics_path, "rt", encoding="utf-8") as handle:
             for metric_row in csv.DictReader(handle):
@@ -591,6 +642,14 @@ def main() -> None:
                 "rows": literature_score_rows,
                 "source": source_metadata("Per-qubit scores for the first exhaustive pair of each code", literature_source_files, definitions),
             },
+            "literature_representative_traces": {
+                "rows": literature_trace_rows,
+                "source": source_metadata("Complete representative binary-BP and BP4 X-sector traces", literature_source_files, definitions),
+            },
+            "literature_time_averaged_marginals": {
+                "rows": literature_tail_rows,
+                "source": source_metadata("Representative six-iteration time-averaged marginals", literature_source_files, definitions),
+            },
         },
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -609,6 +668,8 @@ def main() -> None:
                 "literature_metric_summary": len(literature_summary_rows),
                 "literature_pair_results": len(literature_pair_rows),
                 "literature_representative_scores": len(literature_score_rows),
+                "literature_representative_traces": len(literature_trace_rows),
+                "literature_time_averaged_marginals": len(literature_tail_rows),
             },
             indent=2,
         )
