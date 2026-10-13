@@ -1,0 +1,1631 @@
+{
+  "beam": {
+    "beam_width": 4,
+    "bp_update": "parallel sum-product",
+    "branch_selector": "varied",
+    "clip": 50.0,
+    "early_return": "first syndrome-valid solution",
+    "error_rate": 0.05,
+    "initial_iterations": 10,
+    "iterations_per_round": 4,
+    "max_rounds": 4,
+    "path_pruning": "paper signed-LLR accumulation sum, held fixed"
+  },
+  "cases": [
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 2,
+        "logical_pairs": 2,
+        "matrix_hash": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+        "metadata": {
+          "distance": 3,
+          "family": "surface",
+          "geometry": "periodic-toric",
+          "recipe": "surface-toric-v1"
+        },
+        "n": 18,
+        "name": "surface-toric-d3",
+        "rank_x": 8,
+        "rank_z": 8,
+        "x_check_weights": [
+          4
+        ],
+        "x_checks": 9,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 9
+      },
+      "elapsed_seconds": 0.8069207499502227,
+      "evaluated_pairs": 15,
+      "held_out_population": 15,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 12,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 12
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 0.7916666666666666,
+          "mean_precision_at_weight": 0.6458333333333334,
+          "strict_recovery_rate": 0.5833333333333334,
+          "training_pairs": 12
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 12
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 12
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 12
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 12
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 2,
+        "logical_pairs": 2,
+        "matrix_hash": "446667b87f60551fcff29a200db156d9f061768b1d211e5b318b1d2cf41829cd",
+        "metadata": {
+          "distance": 7,
+          "family": "surface",
+          "geometry": "periodic-toric",
+          "recipe": "surface-toric-v1"
+        },
+        "n": 98,
+        "name": "surface-toric-d7",
+        "rank_x": 48,
+        "rank_z": 48,
+        "x_check_weights": [
+          4
+        ],
+        "x_checks": 49,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 49
+      },
+      "elapsed_seconds": 5.27529224997852,
+      "evaluated_pairs": 16,
+      "held_out_population": 85,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 62,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 62
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 0.8165751544269045,
+          "mean_precision_at_weight": 0.34274193548387094,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 62
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 62
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 62
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 62
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 62
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 1,
+        "logical_pairs": 1,
+        "matrix_hash": "df6707f12b50ee601604f8717cc91a8c7adfda4ac9c32bb73abeadaf11ef0fe6",
+        "metadata": {
+          "distance": 3,
+          "family": "color",
+          "geometry": "triangular-6.6.6",
+          "recipe": "color-666-v1"
+        },
+        "n": 7,
+        "name": "color-triangular-d3",
+        "rank_x": 3,
+        "rank_z": 3,
+        "x_check_weights": [
+          4
+        ],
+        "x_checks": 3,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 3
+      },
+      "elapsed_seconds": 0.0144883330212906,
+      "evaluated_pairs": 4,
+      "held_out_population": 4,
+      "trained_leader": "message_sign_changes",
+      "training_pairs": 5,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 0.3333333333333333,
+          "mean_precision_at_weight": 0.6,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 5
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 0.55,
+          "mean_precision_at_weight": 0.75,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 5
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.25,
+          "mean_precision_at_weight": 0.4,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 5
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.30833333333333335,
+          "mean_precision_at_weight": 0.5,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 5
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.15,
+          "mean_precision_at_weight": 0.4,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 5
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.25,
+          "mean_precision_at_weight": 0.4,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 5
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 1,
+        "logical_pairs": 1,
+        "matrix_hash": "72b75abb7f0b8fe7eaa6f1117a1f2102eb4b166778d4f0cd213760ef53878faa",
+        "metadata": {
+          "distance": 7,
+          "family": "color",
+          "geometry": "triangular-6.6.6",
+          "recipe": "color-666-v1"
+        },
+        "n": 37,
+        "name": "color-triangular-d7",
+        "rank_x": 18,
+        "rank_z": 18,
+        "x_check_weights": [
+          4,
+          6
+        ],
+        "x_checks": 18,
+        "z_check_weights": [
+          4,
+          6
+        ],
+        "z_checks": 18
+      },
+      "elapsed_seconds": 3.0793930829968303,
+      "evaluated_pairs": 16,
+      "held_out_population": 57,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 60,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 0.7450533561420658,
+          "mean_precision_at_weight": 0.4805555555555555,
+          "strict_recovery_rate": 0.016666666666666666,
+          "training_pairs": 60
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 0.7787593678722711,
+          "mean_precision_at_weight": 0.5430555555555555,
+          "strict_recovery_rate": 0.03333333333333333,
+          "training_pairs": 60
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9198924731182795,
+          "mean_precision_at_weight": 0.55,
+          "strict_recovery_rate": 0.03333333333333333,
+          "training_pairs": 60
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.8645324209840339,
+          "mean_precision_at_weight": 0.6222222222222221,
+          "strict_recovery_rate": 0.13333333333333333,
+          "training_pairs": 60
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9537878787878787,
+          "mean_precision_at_weight": 0.6944444444444444,
+          "strict_recovery_rate": 0.13333333333333333,
+          "training_pairs": 60
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.9324942978168785,
+          "mean_precision_at_weight": 0.6208333333333333,
+          "strict_recovery_rate": 0.08333333333333333,
+          "training_pairs": 60
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 1,
+        "logical_pairs": 1,
+        "matrix_hash": "5a612f1a7982c118023540481bb3df8b994fdd7f9701c09718c5933829ef6956",
+        "metadata": {
+          "distance": 11,
+          "family": "color",
+          "geometry": "triangular-6.6.6",
+          "recipe": "color-666-v1"
+        },
+        "n": 91,
+        "name": "color-triangular-d11",
+        "rank_x": 45,
+        "rank_z": 45,
+        "x_check_weights": [
+          4,
+          6
+        ],
+        "x_checks": 45,
+        "z_check_weights": [
+          4,
+          6
+        ],
+        "z_checks": 45
+      },
+      "elapsed_seconds": 9.453699958976358,
+      "evaluated_pairs": 16,
+      "held_out_population": 174,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 171,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 0.8398760028310578,
+          "mean_precision_at_weight": 0.6091617933723197,
+          "strict_recovery_rate": 0.2046783625730994,
+          "training_pairs": 171
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 0.8613959961883523,
+          "mean_precision_at_weight": 0.6120857699805069,
+          "strict_recovery_rate": 0.1695906432748538,
+          "training_pairs": 171
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.974527992281809,
+          "mean_precision_at_weight": 0.6203703703703705,
+          "strict_recovery_rate": 0.1111111111111111,
+          "training_pairs": 171
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9355726763381293,
+          "mean_precision_at_weight": 0.6998050682261208,
+          "strict_recovery_rate": 0.28654970760233917,
+          "training_pairs": 171
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9894817898928074,
+          "mean_precision_at_weight": 0.8070175438596491,
+          "strict_recovery_rate": 0.4678362573099415,
+          "training_pairs": 171
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.9838507131023412,
+          "mean_precision_at_weight": 0.7636452241715399,
+          "strict_recovery_rate": 0.3742690058479532,
+          "training_pairs": 171
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 6,
+          "ell": 6,
+          "family": "bivariate-bicycle",
+          "m": 6,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 72,
+        "name": "bb-72",
+        "rank_x": 30,
+        "rank_z": 30,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 36,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 36
+      },
+      "elapsed_seconds": 7.504491040948778,
+      "evaluated_pairs": 16,
+      "held_out_population": 187,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 173,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 173
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 173
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9747766684182868,
+          "mean_precision_at_weight": 0.5838150289017341,
+          "strict_recovery_rate": 0.08670520231213873,
+          "training_pairs": 173
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9806154025807204,
+          "mean_precision_at_weight": 0.5838150289017341,
+          "strict_recovery_rate": 0.08670520231213873,
+          "training_pairs": 173
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 173
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.9514217317685525,
+          "mean_precision_at_weight": 0.5838150289017341,
+          "strict_recovery_rate": 0.08670520231213873,
+          "training_pairs": 173
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "96c83f72c43aad7ad1e24782375e7a8e804ce7141ada3c2d7f43a3a7a8883fd8",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 12,
+          "ell": 12,
+          "family": "bivariate-bicycle",
+          "m": 6,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 144,
+        "name": "gross-144",
+        "rank_x": 66,
+        "rank_z": 66,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 72,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 72
+      },
+      "elapsed_seconds": 16.8913890409749,
+      "evaluated_pairs": 16,
+      "held_out_population": 403,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 317,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 317
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 317
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9891342446547493,
+          "mean_precision_at_weight": 0.9022082018927445,
+          "strict_recovery_rate": 0.9022082018927445,
+          "training_pairs": 317
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9617031652417743,
+          "mean_precision_at_weight": 0.804416403785489,
+          "strict_recovery_rate": 0.6088328075709779,
+          "training_pairs": 317
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 317
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.9057513829835871,
+          "mean_precision_at_weight": 0.8359621451104101,
+          "strict_recovery_rate": 0.6088328075709779,
+          "training_pairs": 317
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 6,
+        "logical_pairs": 6,
+        "matrix_hash": "b8a8ea3efda7417a8cc9f7c4b5da9b7988b99a7606f06e44f6933b4f4b48c0e8",
+        "metadata": {
+          "family": "toric",
+          "geometry": "periodic-4d-hypercubic",
+          "lattice_size": 2,
+          "qubits": "plaquettes",
+          "recipe": "4d-toric-plaquette-v1"
+        },
+        "n": 96,
+        "name": "toric-4d-l2",
+        "rank_x": 45,
+        "rank_z": 45,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 64,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 64
+      },
+      "elapsed_seconds": 37.181026875041425,
+      "evaluated_pairs": 16,
+      "held_out_population": 339,
+      "trained_leader": "message_sign_changes",
+      "training_pairs": 301,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 0.9916328288421311,
+          "mean_precision_at_weight": 0.8117386489479514,
+          "strict_recovery_rate": 0.43521594684385384,
+          "training_pairs": 301
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 301
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9581641442106558,
+          "mean_precision_at_weight": 0.43521594684385384,
+          "strict_recovery_rate": 0.43521594684385384,
+          "training_pairs": 301
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9497969730527871,
+          "mean_precision_at_weight": 0.43521594684385384,
+          "strict_recovery_rate": 0.43521594684385384,
+          "training_pairs": 301
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9874492432631967,
+          "mean_precision_at_weight": 0.8117386489479514,
+          "strict_recovery_rate": 0.43521594684385384,
+          "training_pairs": 301
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.6736803248431156,
+          "mean_precision_at_weight": 0.43521594684385384,
+          "strict_recovery_rate": 0.43521594684385384,
+          "training_pairs": 301
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 15,
+        "logical_pairs": 15,
+        "matrix_hash": "fdbaf8f27e2d2c89db08cebafb22a5c81cb9aa40c050d6ad4d455812902786a7",
+        "metadata": {
+          "family": "fracton",
+          "geometry": "periodic-x-cube",
+          "lattice_size": 3,
+          "qubits": "edges",
+          "recipe": "x-cube-edge-v1"
+        },
+        "n": 81,
+        "name": "x-cube-l3",
+        "rank_x": 20,
+        "rank_z": 46,
+        "x_check_weights": [
+          12
+        ],
+        "x_checks": 27,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 81
+      },
+      "elapsed_seconds": 35.5618859580718,
+      "evaluated_pairs": 16,
+      "held_out_population": 6202,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 6272,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 0.9351442343241645,
+          "mean_precision_at_weight": 0.6212266156462585,
+          "strict_recovery_rate": 0.035076530612244895,
+          "training_pairs": 6272
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 0.938386637490141,
+          "mean_precision_at_weight": 0.6070498511904763,
+          "strict_recovery_rate": 0.0272640306122449,
+          "training_pairs": 6272
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.6028686270703933,
+          "mean_precision_at_weight": 0.23727147108843538,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 6272
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.7840646335526964,
+          "mean_precision_at_weight": 0.40205144557823136,
+          "strict_recovery_rate": 0.035076530612244895,
+          "training_pairs": 6272
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9387895670043379,
+          "mean_precision_at_weight": 0.6017883715986395,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 6272
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.5837345298173617,
+          "mean_precision_at_weight": 0.2429315476190476,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 6272
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 24,
+        "logical_pairs": 24,
+        "matrix_hash": "a9e058b9e9696d74cc5456af7fc1bae212d4d6ba240f27b4006675a5f55334ea",
+        "metadata": {
+          "a_recipe": "7x7: A[r,r]=x^27; A[r,r-1]=x^54; A[r,r-2]=1 (indices mod 7)",
+          "b_recipe": "B=(1+x+x^6)I_7",
+          "construction_name": "B1",
+          "distance_bounds": [
+            18,
+            24
+          ],
+          "family": "lifted-product",
+          "lift": 63,
+          "recipe": "panteleev-kalachev-b1-v1",
+          "source": "arXiv:1904.02703v3 Appendix B, ghpc_3_3_N882_K24"
+        },
+        "n": 882,
+        "name": "b1-lifted-product-882",
+        "rank_x": 429,
+        "rank_z": 429,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 441,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 441
+      },
+      "elapsed_seconds": 215.79730262502562,
+      "evaluated_pairs": 16,
+      "held_out_population": 2211,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 2199,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 2199
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 2199
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.67185539227392,
+          "mean_precision_at_weight": 0.0,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 2199
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.8613916108262853,
+          "mean_precision_at_weight": 0.0,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 2199
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 2199
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.7500638521868596,
+          "mean_precision_at_weight": 0.030695770804911322,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 2199
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 8,
+        "logical_pairs": 8,
+        "matrix_hash": "df1bbfe8b45ba193b62bb1f9f3b6712844a0407193c675e7df5b3a170b1d3010",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              9
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "1",
+              0
+            ],
+            [
+              "x",
+              2
+            ],
+            [
+              "x",
+              7
+            ]
+          ],
+          "distance": 10,
+          "ell": 15,
+          "family": "bivariate-bicycle",
+          "m": 3,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 90,
+        "name": "bb-90",
+        "rank_x": 41,
+        "rank_z": 41,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 45,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 45
+      },
+      "elapsed_seconds": 5.977406249963678,
+      "evaluated_pairs": 16,
+      "held_out_population": 220,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 230,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 230
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 230
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9856452726017944,
+          "mean_precision_at_weight": 0.8869565217391304,
+          "strict_recovery_rate": 0.8869565217391304,
+          "training_pairs": 230
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.761844375431332,
+          "mean_precision_at_weight": 0.3130434782608695,
+          "strict_recovery_rate": 0.11304347826086956,
+          "training_pairs": 230
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 230
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.646092132505176,
+          "mean_precision_at_weight": 0.3130434782608695,
+          "strict_recovery_rate": 0.11304347826086956,
+          "training_pairs": 230
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 8,
+        "logical_pairs": 8,
+        "matrix_hash": "836fdca61795e7ae52607512b12346ce3fbdfc5d8f53ab2700c4bf2919042140",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 10,
+          "ell": 9,
+          "family": "bivariate-bicycle",
+          "m": 6,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 108,
+        "name": "bb-108",
+        "rank_x": 50,
+        "rank_z": 50,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 54,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 54
+      },
+      "elapsed_seconds": 9.227641667006537,
+      "evaluated_pairs": 16,
+      "held_out_population": 261,
+      "trained_leader": "probability_variation_tail20",
+      "training_pairs": 279,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 279
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 279
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 279
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.7458769648839225,
+          "mean_precision_at_weight": 0.23237753882915171,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 279
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9985007145032445,
+          "mean_precision_at_weight": 0.9808841099163681,
+          "strict_recovery_rate": 0.8853046594982079,
+          "training_pairs": 279
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.5734825590929323,
+          "mean_precision_at_weight": 0.2968936678614098,
+          "strict_recovery_rate": 0.0,
+          "training_pairs": 279
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "db52e21230a4491b29e35efcd94984336c57a3e8acfcc68d131b9c69180761f7",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              2
+            ],
+            [
+              "y",
+              7
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 18,
+          "ell": 12,
+          "family": "bivariate-bicycle",
+          "m": 12,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 288,
+        "name": "bb-288",
+        "rank_x": 138,
+        "rank_z": 138,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 144,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 144
+      },
+      "elapsed_seconds": 43.23097866610624,
+      "evaluated_pairs": 16,
+      "held_out_population": 690,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 750,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 750
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 750
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9843971631205674,
+          "mean_precision_at_weight": 0.8,
+          "strict_recovery_rate": 0.7,
+          "training_pairs": 750
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9978156028368794,
+          "mean_precision_at_weight": 0.8973333333333333,
+          "strict_recovery_rate": 0.8973333333333333,
+          "training_pairs": 750
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 750
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 750
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 32,
+        "logical_pairs": 32,
+        "matrix_hash": "2ded87ac7ac6b7bbabbcbeb88fb526696995809c8d7c862dc7a165f0d80f2851",
+        "metadata": {
+          "constituent": "cyclic [15,4,?], h=1+x+x^4",
+          "distance": 8,
+          "family": "hypergraph-product",
+          "recipe": "symmetric HGP of the 15x15 circulant h=1+x+x^4",
+          "source": "arXiv:2511.09683 C2"
+        },
+        "n": 450,
+        "name": "cyclic-hgp-450",
+        "rank_x": 209,
+        "rank_z": 209,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 225,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 225
+      },
+      "elapsed_seconds": 69.02075699996203,
+      "evaluated_pairs": 16,
+      "held_out_population": 1116,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 1134,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 1134
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 1134
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.7028913834469389,
+          "mean_precision_at_weight": 0.13815402704291593,
+          "strict_recovery_rate": 0.10317460317460317,
+          "training_pairs": 1134
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9882921943107128,
+          "mean_precision_at_weight": 0.70326278659612,
+          "strict_recovery_rate": 0.5097001763668431,
+          "training_pairs": 1134
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 1134
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.8960190349079238,
+          "mean_precision_at_weight": 0.3747795414462081,
+          "strict_recovery_rate": 0.10493827160493827,
+          "training_pairs": 1134
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "11f59cc30434ed64371cebf33dd5b5c9d03925ce0fb92e1ca5c268678ff21699",
+        "metadata": {
+          "a_exponents": [
+            0,
+            43,
+            37
+          ],
+          "b_exponents": [
+            0,
+            59,
+            31
+          ],
+          "distance_bounds": [
+            null,
+            10
+          ],
+          "family": "generalized-bicycle",
+          "lift": 63,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "qldpc-codes T1"
+        },
+        "n": 126,
+        "name": "t1-126",
+        "rank_x": 57,
+        "rank_z": 57,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 63,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 63
+      },
+      "elapsed_seconds": 11.881347959046252,
+      "evaluated_pairs": 16,
+      "held_out_population": 332,
+      "trained_leader": "message_sign_changes",
+      "training_pairs": 298,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 298
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 298
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9998788217747948,
+          "mean_precision_at_weight": 0.9854586129753916,
+          "strict_recovery_rate": 0.912751677852349,
+          "training_pairs": 298
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.873084451901566,
+          "mean_precision_at_weight": 0.6521252796420582,
+          "strict_recovery_rate": 0.43288590604026844,
+          "training_pairs": 298
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.999869500372856,
+          "mean_precision_at_weight": 0.9843400447427294,
+          "strict_recovery_rate": 0.9060402684563759,
+          "training_pairs": 298
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.8088832960477256,
+          "mean_precision_at_weight": 0.7024608501118569,
+          "strict_recovery_rate": 0.6375838926174496,
+          "training_pairs": 298
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 140,
+        "logical_pairs": 140,
+        "matrix_hash": "189bf95dde52ce1f0b6eee14b976e58c68fa2a1c65f6aa6f255e02a1a2c14cb4",
+        "metadata": {
+          "base_exponents": [
+            [
+              1,
+              2,
+              4,
+              8,
+              16
+            ],
+            [
+              5,
+              10,
+              20,
+              9,
+              18
+            ],
+            [
+              25,
+              19,
+              7,
+              14,
+              28
+            ]
+          ],
+          "base_shape": [
+            3,
+            5
+          ],
+          "distance": 20,
+          "family": "lifted-product",
+          "lift": 31,
+          "parameter_correction": "published instance is [[1054,140,20]], not [[1054,124,20]]",
+          "recipe": "symmetric lifted product of the Tanner [155,64,20] QC base",
+          "source": "Tanner et al. QC base; LP parameters reported in EPJ Quantum Technology 10:45 (2023)"
+        },
+        "n": 1054,
+        "name": "lp-tanner-1054",
+        "rank_x": 457,
+        "rank_z": 457,
+        "x_check_weights": [
+          8
+        ],
+        "x_checks": 465,
+        "z_check_weights": [
+          8
+        ],
+        "z_checks": 465
+      },
+      "elapsed_seconds": 39.676281708991155,
+      "evaluated_pairs": 16,
+      "held_out_population": 8169,
+      "trained_leader": "message_sign_changes",
+      "training_pairs": 8106,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 8106
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 8106
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.6116370112028999,
+          "mean_precision_at_weight": 0.1547773254379472,
+          "strict_recovery_rate": 0.14026646928201333,
+          "training_pairs": 8106
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9981045099609902,
+          "mean_precision_at_weight": 0.7910035775968418,
+          "strict_recovery_rate": 0.27979274611398963,
+          "training_pairs": 8106
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9935290509025018,
+          "mean_precision_at_weight": 0.6924037749814952,
+          "strict_recovery_rate": 0.02775721687638786,
+          "training_pairs": 8106
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.8626414928110754,
+          "mean_precision_at_weight": 0.42406859116703677,
+          "strict_recovery_rate": 0.05292376017764619,
+          "training_pairs": 8106
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "fda9cc75be234df2b7e3a67536c9856a829faedc5779b5331344f89f982e109c",
+        "metadata": {
+          "a_exponents": [
+            0,
+            1,
+            58
+          ],
+          "b_exponents": [
+            0,
+            13,
+            41
+          ],
+          "distance_bounds": [
+            10,
+            10
+          ],
+          "family": "generalized-bicycle",
+          "lift": 63,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 126,
+        "name": "coprime-bb-126",
+        "rank_x": 57,
+        "rank_z": 57,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 63,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 63
+      },
+      "elapsed_seconds": 10.534943250007927,
+      "evaluated_pairs": 16,
+      "held_out_population": 297,
+      "trained_leader": "message_sign_changes",
+      "training_pairs": 333,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 333
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 333
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.9657657657657658,
+          "mean_precision_at_weight": 0.9054054054054054,
+          "strict_recovery_rate": 0.7927927927927928,
+          "training_pairs": 333
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9840632298965634,
+          "mean_precision_at_weight": 0.8923923923923923,
+          "strict_recovery_rate": 0.6246246246246246,
+          "training_pairs": 333
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.9998373373373373,
+          "mean_precision_at_weight": 0.9804804804804805,
+          "strict_recovery_rate": 0.8828828828828829,
+          "training_pairs": 333
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.861861861861862,
+          "mean_precision_at_weight": 0.7927927927927928,
+          "strict_recovery_rate": 0.6846846846846847,
+          "training_pairs": 333
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 6,
+        "logical_pairs": 6,
+        "matrix_hash": "464a69b84c4f233c6c36c3160207c4c40b3501128b5dbe15dbe57124a6f9b943",
+        "metadata": {
+          "a_exponents": [
+            0,
+            1,
+            31
+          ],
+          "b_exponents": [
+            0,
+            19,
+            53
+          ],
+          "distance_bounds": [
+            16,
+            16
+          ],
+          "family": "generalized-bicycle",
+          "lift": 77,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 154,
+        "name": "coprime-bb-154",
+        "rank_x": 74,
+        "rank_z": 74,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 77,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 77
+      },
+      "elapsed_seconds": 12.844229375012219,
+      "evaluated_pairs": 16,
+      "held_out_population": 396,
+      "trained_leader": "signed_llr_accumulation",
+      "training_pairs": 374,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 374
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 374
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 374
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.9346485522956112,
+          "mean_precision_at_weight": 0.8770053475935828,
+          "strict_recovery_rate": 0.7165775401069518,
+          "training_pairs": 374
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 374
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.9065495977260682,
+          "mean_precision_at_weight": 0.8770053475935828,
+          "strict_recovery_rate": 0.7165775401069518,
+          "training_pairs": 374
+        }
+      }
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 28,
+        "logical_pairs": 28,
+        "matrix_hash": "ab998282a57ed9f84c1f3b663c141df0218698d0e7a021b37f26f421718ad850",
+        "metadata": {
+          "a_exponents": [
+            0,
+            15,
+            20,
+            28,
+            66
+          ],
+          "b_exponents": [
+            0,
+            58,
+            59,
+            100,
+            121
+          ],
+          "distance_bounds": [
+            14,
+            20
+          ],
+          "family": "generalized-bicycle",
+          "lift": 127,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 254,
+        "name": "gb-254",
+        "rank_x": 113,
+        "rank_z": 113,
+        "x_check_weights": [
+          10
+        ],
+        "x_checks": 127,
+        "z_check_weights": [
+          10
+        ],
+        "z_checks": 127
+      },
+      "elapsed_seconds": 31.88583137502428,
+      "evaluated_pairs": 16,
+      "held_out_population": 7982,
+      "trained_leader": "message_sign_changes",
+      "training_pairs": 8020,
+      "training_scores": {
+        "hard_decision_flip_count": {
+          "mean_directed_auroc": 0.9999618269899023,
+          "mean_precision_at_weight": 0.9978927680798005,
+          "strict_recovery_rate": 0.9783042394014962,
+          "training_pairs": 8020
+        },
+        "message_sign_changes": {
+          "mean_directed_auroc": 1.0,
+          "mean_precision_at_weight": 1.0,
+          "strict_recovery_rate": 1.0,
+          "training_pairs": 8020
+        },
+        "probability_variation_tail20": {
+          "mean_directed_auroc": 0.8866556201708843,
+          "mean_precision_at_weight": 0.7734912718204489,
+          "strict_recovery_rate": 0.6665835411471321,
+          "training_pairs": 8020
+        },
+        "rewinding_score": {
+          "mean_directed_auroc": 0.7894087271575161,
+          "mean_precision_at_weight": 0.41274314214463836,
+          "strict_recovery_rate": 0.19339152119700748,
+          "training_pairs": 8020
+        },
+        "signed_llr_accumulation": {
+          "mean_directed_auroc": 0.996513378439148,
+          "mean_precision_at_weight": 0.8880922693266833,
+          "strict_recovery_rate": 0.4302992518703242,
+          "training_pairs": 8020
+        },
+        "uncertainty_instability_tail20": {
+          "mean_directed_auroc": 0.5430594875516128,
+          "mean_precision_at_weight": 0.22498753117206985,
+          "strict_recovery_rate": 0.00798004987531172,
+          "training_pairs": 8020
+        }
+      }
+    }
+  ],
+  "name": "beam-branch-diagnostic-comparison",
+  "paper": "https://arxiv.org/html/2512.07057v2",
+  "policies": [
+    "signed_llr_accumulation",
+    "probability_variation_tail20",
+    "uncertainty_instability_tail20",
+    "rewinding_score",
+    "message_sign_changes",
+    "hard_decision_flip_count",
+    "trained_leader",
+    "support_oracle"
+  ],
+  "population": {
+    "codes": 19,
+    "excluded_codes": [
+      "SHYPS"
+    ],
+    "held_out_pairs_evaluated": 291,
+    "policies_per_pair": 8,
+    "run_rows": 2328,
+    "selection": "deterministic stabilizer-stratified sample from pair-hash held-out partition"
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "781d581f4050a731894756768c23715efa9d13a3",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "question": "Does the held-out code-level half-stabilizer AUROC leader also maximize beam decoding success?",
+  "schema_version": 1,
+  "training": {
+    "leader_primary": "mean directed AUROC",
+    "leader_tiebreakers": [
+      "strict recovery rate",
+      "precision at weight",
+      "stable metric order"
+    ],
+    "partition": "pair_hash first 32 bits parity: even=train, odd=held-out"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "artifacts": {
+    "beam_runs.csv.gz": {
+      "bytes": 33918,
+      "sha256": "df37fda430e0a0520d7f19a96c99358c1c09aaa9bb01dfba1bb9721a932cebc4"
+    },
+    "beam_summary.json": {
+      "bytes": 63361,
+      "sha256": "c44d0ddcecc057aa4655adda148f0396ce876b8c17d578cf10fc9cea072b4d47"
+    },
+    "manifest.json": {
+      "bytes": 48533,
+      "sha256": "2ce442dbca000664d9c487d56ac8c800ac3cde729781754fc567cad49489d3af"
+    }
+  }
+}
