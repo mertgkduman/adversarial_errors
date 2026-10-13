@@ -1,0 +1,16 @@
+{
+  "artifacts": {
+    "general_runs.csv.gz": {
+      "bytes": 118903169,
+      "sha256": "4ecb714f89b33c649a36e7d6ce52f7195c7e54501a1c4360825a48724f9b374e"
+    },
+    "general_summary.json": {
+      "bytes": 383802,
+      "sha256": "3a09d4298bde58a97a513ff979be8e2833c98b8e850f6643616584139d20299f"
+    },
+    "manifest.json": {
+      "bytes": 298765,
+      "sha256": "50d180688c4f9bef6465a919974d9f993c16a667157dff9d56dab677b1ee9336"
+    }
+  }
+}
