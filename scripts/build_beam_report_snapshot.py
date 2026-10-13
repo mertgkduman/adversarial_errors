@@ -7,7 +7,8 @@ import argparse
 import csv
 import gzip
 import json
-from collections import defaultdict
+import math
+from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -24,6 +25,7 @@ METRICS = (
 )
 
 METRIC_LABELS = {
+    "bp30": "BP30 baseline",
     "signed_llr_accumulation": "Signed LLR accumulation",
     "probability_variation_tail20": "Mean probability change",
     "uncertainty_instability_tail20": "Uncertainty × instability",
@@ -33,6 +35,8 @@ METRIC_LABELS = {
     "trained_leader": "Per-code trained leader",
     "support_oracle": "Known-support oracle",
 }
+
+GENERAL_POLICIES = ("bp30", *METRICS, "trained_leader")
 
 CODE_LABELS = {
     "surface-toric-d3": "Surface toric d=3",
@@ -95,6 +99,14 @@ def _corr(x: list[float], y: list[float]) -> tuple[float, float]:
     return pearson, spearman
 
 
+def _two_sided_binomial(successes: int, trials: int) -> float:
+    """Exact two-sided p-value for a symmetric paired sign test."""
+    if trials == 0:
+        return 1.0
+    tail = min(successes, trials - successes)
+    return min(1.0, 2.0 * sum(math.comb(trials, index) for index in range(tail + 1)) / 2**trials)
+
+
 def _source(label: str, files: list[str], metric_definitions: list[dict] | None = None) -> dict:
     source = {
         "label": label,
@@ -126,11 +138,18 @@ def _source(label: str, files: list[str], metric_definitions: list[dict] | None 
     return source
 
 
-def build(input_dir: Path, output: Path) -> None:
+def build(input_dir: Path, general_dir: Path, output: Path) -> None:
     manifest = json.loads((input_dir / "manifest.json").read_text())
     summaries = json.loads((input_dir / "beam_summary.json").read_text())
     with gzip.open(input_dir / "beam_runs.csv.gz", "rt", newline="") as handle:
         runs = [{key: _parse(value) for key, value in row.items()} for row in csv.DictReader(handle)]
+    general_manifest = json.loads((general_dir / "manifest.json").read_text())
+    general_summaries = json.loads((general_dir / "general_summary.json").read_text())
+    with gzip.open(general_dir / "general_runs.csv.gz", "rt", newline="") as handle:
+        general_runs = [
+            {key: _parse(value) for key, value in row.items()}
+            for row in csv.DictReader(handle)
+        ]
 
     files = [
         str(input_dir / "manifest.json"),
@@ -138,6 +157,9 @@ def build(input_dir: Path, output: Path) -> None:
         str(input_dir / "beam_summary.json"),
         "results/literature_diagnostics/manifest.json",
         "results/literature_code_diagnostics/manifest.json",
+        str(general_dir / "manifest.json"),
+        str(general_dir / "general_runs.csv.gz"),
+        str(general_dir / "general_summary.json"),
     ]
     metric_definitions = [
         {
@@ -328,11 +350,220 @@ def build(input_dir: Path, output: Path) -> None:
         }
     ]
 
+    general_grouped: dict[tuple[str, int, int], dict[str, dict]] = defaultdict(dict)
+    for row in general_runs:
+        general_grouped[(row["code_id"], row["rate_index"], row["trial"])][row["policy"]] = row
+
+    paired_rescues = 0
+    paired_regressions = 0
+    paired_ties = 0
+    paired_by_code: dict[str, Counter] = defaultdict(Counter)
+    for (code_id, _, _), policy_rows in general_grouped.items():
+        leader_failure = policy_rows["trained_leader"]["logical_failure"]
+        paper_failure = policy_rows["signed_llr_accumulation"]["logical_failure"]
+        if not leader_failure and paper_failure:
+            paired_rescues += 1
+            paired_by_code[code_id]["rescues"] += 1
+        elif leader_failure and not paper_failure:
+            paired_regressions += 1
+            paired_by_code[code_id]["regressions"] += 1
+        else:
+            paired_ties += 1
+
+    point_groups: dict[tuple[str, int], list[dict]] = defaultdict(list)
+    for row in general_summaries:
+        point_groups[(row["code_id"], row["rate_index"])].append(row)
+    saturated_points = 0
+    general_rate_audit = []
+    for case in general_manifest["cases"]:
+        code_id = case["code"]["name"]
+        for rate in case["rates"]:
+            point = point_groups[(code_id, rate["rate_index"])]
+            operational = [row for row in point if row["policy"] in general_manifest["population"]["operational_decoders"]]
+            best_failures = min(row["logical_failures"] for row in operational)
+            winners = [METRIC_LABELS[row["policy"]] for row in operational if row["logical_failures"] == best_failures]
+            best_rate = best_failures / rate["trials"]
+            saturated = best_rate >= 0.98
+            saturated_points += int(saturated)
+            paper = next(row for row in point if row["policy"] == "signed_llr_accumulation")
+            leader = next(row for row in point if row["policy"] == "trained_leader")
+            general_rate_audit.append(
+                {
+                    "codeId": code_id,
+                    "displayName": CODE_LABELS.get(code_id, code_id),
+                    "rateIndex": rate["rate_index"],
+                    "errorRate": rate["error_rate"],
+                    "trials": rate["trials"],
+                    "bestFailureCount": best_failures,
+                    "bestLogicalErrorRate": best_rate,
+                    "bestPolicies": ", ".join(winners),
+                    "paperLogicalErrorRate": paper["logical_error_rate"],
+                    "trainedLeaderLogicalErrorRate": leader["logical_error_rate"],
+                    "saturated": saturated,
+                    "stoppingPassed": best_failures >= general_manifest["population"]["failure_target_for_best_decoder"],
+                }
+            )
+
+    general_policy_rows = []
+    for policy in GENERAL_POLICIES:
+        policy_runs = [row for row in general_runs if row["policy"] == policy]
+        policy_points = [row for row in general_summaries if row["policy"] == policy]
+        failures = sum(row["logical_failure"] for row in policy_runs)
+        trials = len(policy_runs)
+        unique_wins = 0
+        tied_best = 0
+        for point in point_groups.values():
+            operational = [row for row in point if row["policy"] in general_manifest["population"]["operational_decoders"]]
+            best = min(row["logical_error_rate"] for row in operational)
+            winners = [row["policy"] for row in operational if row["logical_error_rate"] == best]
+            if policy in winners:
+                if len(winners) == 1:
+                    unique_wins += 1
+                else:
+                    tied_best += 1
+        general_policy_rows.append(
+            {
+                "policy": policy,
+                "metric": METRIC_LABELS[policy] if policy != "trained_leader" else "Per-code half-stabilizer leader",
+                "kind": "BP baseline" if policy == "bp30" else "Adaptive policy" if policy == "trained_leader" else "Beam selector",
+                "trials": trials,
+                "logicalFailures": failures,
+                "pooledLogicalErrorRate": failures / trials,
+                "macroLogicalErrorRate": float(np.mean([row["logical_error_rate"] for row in policy_points])),
+                "meanBranches": _mean(policy_runs, "branches_evaluated"),
+                "meanRuntimeSeconds": _mean(policy_runs, "runtime_seconds"),
+                "uniqueBestPoints": unique_wins,
+                "tiedBestPoints": tied_best,
+            }
+        )
+
+    general_rate_rows = []
+    for row in general_summaries:
+        general_rate_rows.append(
+            {
+                "codeId": row["code_id"],
+                "displayName": CODE_LABELS.get(row["code_id"], row["code_id"]),
+                "rateIndex": row["rate_index"],
+                "errorRate": row["error_rate"],
+                "policy": row["policy"],
+                "metric": METRIC_LABELS[row["policy"]] if row["policy"] != "trained_leader" else "Per-code half-stabilizer leader",
+                "selector": row["selector"],
+                "selectorLabel": METRIC_LABELS[row["selector"]],
+                "trials": row["trials"],
+                "logicalFailures": row["logical_failures"],
+                "logicalErrorRate": row["logical_error_rate"],
+                "ci95Low": row["logical_error_ci95_low"],
+                "ci95High": row["logical_error_ci95_high"],
+                "syndromeFailures": row["syndrome_failures"],
+                "meanBranches": row["mean_branches"],
+                "p99Branches": row["p99_branches"],
+                "meanRuntimeSeconds": row["mean_runtime_seconds"],
+                "rescuesVsPaper": row["rescues_vs_paper"],
+                "regressionsVsPaper": row["regressions_vs_paper"],
+                "netRescuesVsPaper": row["paired_net_rescues_vs_paper"],
+                "bestOperational": row["is_best_operational"],
+            }
+        )
+
+    general_code_rows = []
+    for code_id in sorted({row["code_id"] for row in general_runs}):
+        leader_rows = [row for row in general_runs if row["code_id"] == code_id and row["policy"] == "trained_leader"]
+        paper_rows = [row for row in general_runs if row["code_id"] == code_id and row["policy"] == "signed_llr_accumulation"]
+        leader_failures = sum(row["logical_failure"] for row in leader_rows)
+        paper_failures = sum(row["logical_failure"] for row in paper_rows)
+        selector = leader_rows[0]["selector"]
+        audit = [row for row in general_rate_audit if row["codeId"] == code_id]
+        general_code_rows.append(
+            {
+                "codeId": code_id,
+                "displayName": CODE_LABELS.get(code_id, code_id),
+                "n": leader_rows[0]["n"],
+                "k": leader_rows[0]["k"],
+                "rates": ", ".join(f"{100 * row['errorRate']:.0f}%" for row in audit),
+                "trials": len(leader_rows),
+                "trainedSelector": selector,
+                "trainedSelectorLabel": METRIC_LABELS[selector],
+                "paperFailures": paper_failures,
+                "paperLogicalErrorRate": paper_failures / len(paper_rows),
+                "trainedFailures": leader_failures,
+                "trainedLogicalErrorRate": leader_failures / len(leader_rows),
+                "failureDifference": leader_failures - paper_failures,
+                "pairedRescues": paired_by_code[code_id]["rescues"],
+                "pairedRegressions": paired_by_code[code_id]["regressions"],
+                "verdict": "Leader better" if leader_failures < paper_failures else "Paper better" if leader_failures > paper_failures else "Tie",
+            }
+        )
+
+    general_trial_rows = []
+    for row in general_runs:
+        general_trial_rows.append(
+            {
+                **row,
+                "trialSeed": str(row["trial_seed"]),
+                "displayName": CODE_LABELS.get(row["code_id"], row["code_id"]),
+                "metric": METRIC_LABELS[row["policy"]] if row["policy"] != "trained_leader" else "Per-code half-stabilizer leader",
+                "selectorLabel": METRIC_LABELS[row["selector"]] if row["selector"] != "bp30" else "BP30 baseline",
+            }
+        )
+
+    paper_policy = next(row for row in general_policy_rows if row["policy"] == "signed_llr_accumulation")
+    trained_policy = next(row for row in general_policy_rows if row["policy"] == "trained_leader")
+    fixed_beam = [row for row in general_policy_rows if row["policy"] in METRICS]
+    best_fixed = min(fixed_beam, key=lambda row: row["macroLogicalErrorRate"])
+    total_general_trials = len(general_grouped)
+    general_global_rows = [
+        {
+            "codes": len(general_manifest["cases"]),
+            "codeRatePoints": len(general_rate_audit),
+            "pairedErrors": total_general_trials,
+            "policyResults": len(general_runs),
+            "minimumBestFailures": min(row["bestFailureCount"] for row in general_rate_audit),
+            "maximumTrialsAtPoint": max(row["trials"] for row in general_rate_audit),
+            "saturatedPoints": saturated_points,
+            "informativePoints": len(general_rate_audit) - saturated_points,
+            "paperMacroLogicalErrorRate": paper_policy["macroLogicalErrorRate"],
+            "trainedMacroLogicalErrorRate": trained_policy["macroLogicalErrorRate"],
+            "trainedMinusPaperMacro": trained_policy["macroLogicalErrorRate"] - paper_policy["macroLogicalErrorRate"],
+            "pairedRescues": paired_rescues,
+            "pairedRegressions": paired_regressions,
+            "pairedTies": paired_ties,
+            "discordantTrials": paired_rescues + paired_regressions,
+            "pairedExactPValue": _two_sided_binomial(paired_rescues, paired_rescues + paired_regressions),
+            "bestFixedMetric": best_fixed["metric"],
+            "bestFixedMacroLogicalErrorRate": best_fixed["macroLogicalErrorRate"],
+        }
+    ]
+
     generated = datetime.now(UTC).isoformat()
     common_source = _source("Held-out beam-selector comparison", files, metric_definitions)
+    general_source = {
+        "label": "General random-error beam-decoding comparison",
+        "files": [
+            str(general_dir / "manifest.json"),
+            str(general_dir / "general_runs.csv.gz"),
+            str(general_dir / "general_summary.json"),
+        ],
+        "filters": [
+            "Independent binary X errors with perfect syndrome information (code-capacity noise).",
+            "Nineteen codes; three deterministic pilot-selected physical error rates per code.",
+            "Pilot samples are excluded from evaluation; all policies use identical paired errors.",
+            "Each code-rate stream stops at the first common trial where every operational decoder has at least 50 logical failures.",
+            "Paper beam8_230iters settings: min-sum BP, 30 initial iterations, 20 iterations per round, beam width 8, at most 10 rounds, first result.",
+        ],
+        "evidenceFlow": [
+            {"title": "Rate pilot", "detail": "Six excluded paper-policy trials at each candidate rate select three distinct code-specific operating points."},
+            {"title": "Paired adaptive evaluation", "detail": "Every policy sees the same deterministic error and syndrome; the common stopping rule is based on the best operational decoder."},
+            {"title": "Reviewed report", "detail": "All policy, code-rate, stopping-audit, and trial-level rows are recomputed from the stored result archive."},
+        ],
+        "metricDefinitions": [
+            *metric_definitions,
+            {"label": "Logical error rate", "definition": "Fraction of injected errors whose returned correction differs by a nontrivial logical operator, or for which no syndrome-valid correction is returned."},
+            {"label": "Saturated point", "definition": "A code-rate point where even the best operational decoder has logical error rate at least 98%; retained but flagged as weak for policy discrimination."},
+        ],
+    }
     snapshot = {
         "surface": "report",
-        "title": "Diagnostic leaders usually preserve beam success—but rarely minimize search",
+        "title": "From half-stabilizer diagnosis to general beam decoding",
         "generatedAt": generated,
         "status": "reviewed",
         "buildStatus": "complete",
@@ -345,12 +576,24 @@ def build(input_dir: Path, output: Path) -> None:
             "beam_policy_code_results": {"rows": policy_code_rows, "source": common_source},
             "beam_instance_results": {"rows": instance_rows, "source": common_source},
             "beam_correlations": {"rows": corr_rows, "source": common_source},
+            "general_global_summary": {"rows": general_global_rows, "source": general_source},
+            "general_policy_summary": {"rows": general_policy_rows, "source": general_source},
+            "general_code_summary": {"rows": general_code_rows, "source": general_source},
+            "general_rate_results": {"rows": general_rate_rows, "source": general_source},
+            "general_stopping_audit": {"rows": general_rate_audit, "source": general_source},
+            "general_trial_results": {"rows": general_trial_rows, "source": general_source},
         },
         "metadata": {
             "question": manifest["question"],
             "paper": manifest["paper"],
             "beam": manifest["beam"],
             "training": manifest["training"],
+            "general": {
+                "question": general_manifest["question"],
+                "beam": general_manifest["beam"],
+                "rateSelection": general_manifest["rate_selection"],
+                "sampling": general_manifest["sampling"],
+            },
         },
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -360,9 +603,10 @@ def build(input_dir: Path, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, default=Path("results/beam_metric_comparison"))
+    parser.add_argument("--general-input", type=Path, default=Path("results/general_beam_performance"))
     parser.add_argument("--output", type=Path, default=Path("results/beam-metric-report-snapshot.json"))
     args = parser.parse_args()
-    build(args.input, args.output)
+    build(args.input, args.general_input, args.output)
 
 
 if __name__ == "__main__":

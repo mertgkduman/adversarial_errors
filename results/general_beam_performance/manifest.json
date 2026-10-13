@@ -1,0 +1,3713 @@
+{
+  "beam": {
+    "beam_width": 8,
+    "branch_selector": "varied across six policies; paper baseline is signed_llr_accumulation",
+    "clip": null,
+    "configuration_name": "beam8_230iters",
+    "error_rate": "code/rate specific",
+    "hard_decision": "1 when posterior LLR <= 0",
+    "initial_iterations": 30,
+    "iterations_per_round": 20,
+    "max_rounds": 10,
+    "num_results": 1,
+    "path_pruning": "sum of absolute signed-LLR accumulation over unmasked nodes divided by iterations",
+    "update_rule": "min_sum",
+    "warm_start": "final error-to-detector messages from parent path"
+  },
+  "cases": [
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 24,
+        "logical_pairs": 24,
+        "matrix_hash": "a9e058b9e9696d74cc5456af7fc1bae212d4d6ba240f27b4006675a5f55334ea",
+        "metadata": {
+          "a_recipe": "7x7: A[r,r]=x^27; A[r,r-1]=x^54; A[r,r-2]=1 (indices mod 7)",
+          "b_recipe": "B=(1+x+x^6)I_7",
+          "construction_name": "B1",
+          "distance_bounds": [
+            18,
+            24
+          ],
+          "family": "lifted-product",
+          "lift": 63,
+          "recipe": "panteleev-kalachev-b1-v1",
+          "source": "arXiv:1904.02703v3 Appendix B, ghpc_3_3_N882_K24"
+        },
+        "n": 882,
+        "name": "b1-lifted-product-882",
+        "rank_x": 429,
+        "rank_z": 429,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 441,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 441
+      },
+      "elapsed_seconds": 839.6214013750432,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 1.1666666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 66.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 76.66666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.05,
+          "failure_counts": {
+            "bp30": 74,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 0,
+          "trials": 75
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 50
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1400,
+      "shard": "shards/b1-lifted-product-882.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/b1-lifted-product-882.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 8,
+        "logical_pairs": 8,
+        "matrix_hash": "836fdca61795e7ae52607512b12346ce3fbdfc5d8f53ab2700c4bf2919042140",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 10,
+          "ell": 9,
+          "family": "bivariate-bicycle",
+          "m": 6,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 108,
+        "name": "bb-108",
+        "rank_x": 50,
+        "rank_z": 50,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 54,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 54
+      },
+      "elapsed_seconds": 123.35452420904767,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 1.8333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 63.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 14.166666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 22.833333333333332,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 45.166666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 56.333333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 57.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 82.16666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 94.83333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 43.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 65,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 52,
+            "probability_variation_tail20": 54,
+            "rewinding_score": 56,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 54
+          },
+          "rate_index": 0,
+          "trials": 66
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 54,
+            "hard_decision_flip_count": 51,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 53,
+            "signed_llr_accumulation": 52,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 54
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.18,
+          "failure_counts": {
+            "bp30": 53,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 51,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 52,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 2,
+          "trials": 53
+        }
+      ],
+      "run_rows": 1384,
+      "shard": "shards/bb-108.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/bb-108.summary.json",
+      "trained_leader": "probability_variation_tail20"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "db52e21230a4491b29e35efcd94984336c57a3e8acfcc68d131b9c69180761f7",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              2
+            ],
+            [
+              "y",
+              7
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 18,
+          "ell": 12,
+          "family": "bivariate-bicycle",
+          "m": 12,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 288,
+        "name": "bb-288",
+        "rank_x": 138,
+        "rank_z": 138,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 144,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 144
+      },
+      "elapsed_seconds": 452.9389088329626,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 2.3333333333333335,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 85.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 38.666666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 107.33333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 95.16666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 123.66666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 123.66666666666667,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.11,
+          "failure_counts": {
+            "bp30": 61,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 54,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 54,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 54
+          },
+          "rate_index": 0,
+          "trials": 61
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 55,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 53,
+            "rewinding_score": 53,
+            "signed_llr_accumulation": 52,
+            "uncertainty_instability_tail20": 53
+          },
+          "rate_index": 1,
+          "trials": 55
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1328,
+      "shard": "shards/bb-288.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/bb-288.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 6,
+          "ell": 6,
+          "family": "bivariate-bicycle",
+          "m": 6,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 72,
+        "name": "bb-72",
+        "rank_x": 30,
+        "rank_z": 30,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 36,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 36
+      },
+      "elapsed_seconds": 80.43770466698334,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 62.333333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 2.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 96.33333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 7.833333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 10.666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 9.333333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 5.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 7.166666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 7.833333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 8.833333333333334,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.09,
+          "failure_counts": {
+            "bp30": 54,
+            "hard_decision_flip_count": 52,
+            "message_sign_changes": 52,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 53,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 0,
+          "trials": 60
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 61,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 52,
+            "probability_variation_tail20": 54,
+            "rewinding_score": 53,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 53
+          },
+          "rate_index": 1,
+          "trials": 61
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 56,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 53,
+            "rewinding_score": 51,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 2,
+          "trials": 56
+        }
+      ],
+      "run_rows": 1416,
+      "shard": "shards/bb-72.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/bb-72.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 8,
+        "logical_pairs": 8,
+        "matrix_hash": "df1bbfe8b45ba193b62bb1f9f3b6712844a0407193c675e7df5b3a170b1d3010",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              9
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "1",
+              0
+            ],
+            [
+              "x",
+              2
+            ],
+            [
+              "x",
+              7
+            ]
+          ],
+          "distance": 10,
+          "ell": 15,
+          "family": "bivariate-bicycle",
+          "m": 3,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 90,
+        "name": "bb-90",
+        "rank_x": 41,
+        "rank_z": 41,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 45,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 45
+      },
+      "elapsed_seconds": 74.85133624996524,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 63.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 12.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 15.833333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 36.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 39.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 37.833333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 42.166666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 52.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 45.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.11,
+          "failure_counts": {
+            "bp30": 80,
+            "hard_decision_flip_count": 55,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 56
+          },
+          "rate_index": 0,
+          "trials": 82
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 67,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 53,
+            "probability_variation_tail20": 58,
+            "rewinding_score": 58,
+            "signed_llr_accumulation": 54,
+            "uncertainty_instability_tail20": 54
+          },
+          "rate_index": 1,
+          "trials": 68
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 56,
+            "hard_decision_flip_count": 51,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 51,
+            "signed_llr_accumulation": 52,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 2,
+          "trials": 56
+        }
+      ],
+      "run_rows": 1648,
+      "shard": "shards/bb-90.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/bb-90.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 1,
+        "logical_pairs": 1,
+        "matrix_hash": "5a612f1a7982c118023540481bb3df8b994fdd7f9701c09718c5933829ef6956",
+        "metadata": {
+          "distance": 11,
+          "family": "color",
+          "geometry": "triangular-6.6.6",
+          "recipe": "color-666-v1"
+        },
+        "n": 91,
+        "name": "color-triangular-d11",
+        "rank_x": 45,
+        "rank_z": 45,
+        "x_check_weights": [
+          4,
+          6
+        ],
+        "x_checks": 45,
+        "z_check_weights": [
+          4,
+          6
+        ],
+        "z_checks": 45
+      },
+      "elapsed_seconds": 369.3440671249991,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.8333333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 10.333333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 14.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 35.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 64.16666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 53.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 69.66666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 62.166666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 70.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 71.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 87.16666666666667,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 151,
+            "hard_decision_flip_count": 86,
+            "message_sign_changes": 110,
+            "probability_variation_tail20": 113,
+            "rewinding_score": 55,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 114
+          },
+          "rate_index": 0,
+          "trials": 153
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 95,
+            "hard_decision_flip_count": 85,
+            "message_sign_changes": 91,
+            "probability_variation_tail20": 92,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 93
+          },
+          "rate_index": 1,
+          "trials": 96
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.25,
+          "failure_counts": {
+            "bp30": 92,
+            "hard_decision_flip_count": 79,
+            "message_sign_changes": 86,
+            "probability_variation_tail20": 85,
+            "rewinding_score": 51,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 86
+          },
+          "rate_index": 2,
+          "trials": 92
+        }
+      ],
+      "run_rows": 2728,
+      "shard": "shards/color-triangular-d11.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/color-triangular-d11.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 1,
+        "logical_pairs": 1,
+        "matrix_hash": "df6707f12b50ee601604f8717cc91a8c7adfda4ac9c32bb73abeadaf11ef0fe6",
+        "metadata": {
+          "distance": 3,
+          "family": "color",
+          "geometry": "triangular-6.6.6",
+          "recipe": "color-666-v1"
+        },
+        "n": 7,
+        "name": "color-triangular-d3",
+        "rank_x": 3,
+        "rank_z": 3,
+        "x_check_weights": [
+          4
+        ],
+        "x_checks": 3,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 3
+      },
+      "elapsed_seconds": 0.43671154195908457,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 0.3333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.3333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 0.3333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.3333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 55,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 0,
+          "trials": 182
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.25,
+          "failure_counts": {
+            "bp30": 56,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 143
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.3,
+          "failure_counts": {
+            "bp30": 53,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 128
+        }
+      ],
+      "run_rows": 3624,
+      "shard": "shards/color-triangular-d3.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/color-triangular-d3.summary.json",
+      "trained_leader": "message_sign_changes"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 1,
+        "logical_pairs": 1,
+        "matrix_hash": "72b75abb7f0b8fe7eaa6f1117a1f2102eb4b166778d4f0cd213760ef53878faa",
+        "metadata": {
+          "distance": 7,
+          "family": "color",
+          "geometry": "triangular-6.6.6",
+          "recipe": "color-666-v1"
+        },
+        "n": 37,
+        "name": "color-triangular-d7",
+        "rank_x": 18,
+        "rank_z": 18,
+        "x_check_weights": [
+          4,
+          6
+        ],
+        "x_checks": 18,
+        "z_check_weights": [
+          4,
+          6
+        ],
+        "z_checks": 18
+      },
+      "elapsed_seconds": 194.78383924998343,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 3.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 7.833333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 13.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 2.1666666666666665,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 7.333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 14.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 6.333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 10.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 8.333333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 18.833333333333332,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.18,
+          "failure_counts": {
+            "bp30": 125,
+            "hard_decision_flip_count": 58,
+            "message_sign_changes": 90,
+            "probability_variation_tail20": 95,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 58,
+            "uncertainty_instability_tail20": 92
+          },
+          "rate_index": 0,
+          "trials": 135
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.21,
+          "failure_counts": {
+            "bp30": 117,
+            "hard_decision_flip_count": 52,
+            "message_sign_changes": 89,
+            "probability_variation_tail20": 88,
+            "rewinding_score": 53,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 90
+          },
+          "rate_index": 1,
+          "trials": 119
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.3,
+          "failure_counts": {
+            "bp30": 117,
+            "hard_decision_flip_count": 61,
+            "message_sign_changes": 110,
+            "probability_variation_tail20": 111,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 111
+          },
+          "rate_index": 2,
+          "trials": 118
+        }
+      ],
+      "run_rows": 2976,
+      "shard": "shards/color-triangular-d7.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/color-triangular-d7.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "fda9cc75be234df2b7e3a67536c9856a829faedc5779b5331344f89f982e109c",
+        "metadata": {
+          "a_exponents": [
+            0,
+            1,
+            58
+          ],
+          "b_exponents": [
+            0,
+            13,
+            41
+          ],
+          "distance_bounds": [
+            10,
+            10
+          ],
+          "family": "generalized-bicycle",
+          "lift": 63,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 126,
+        "name": "coprime-bb-126",
+        "rank_x": 57,
+        "rank_z": 57,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 63,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 63
+      },
+      "elapsed_seconds": 146.48776533303317,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.8333333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 84.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 10.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 105.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 25.833333333333332,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 10.166666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 26.333333333333332,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 39.166666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 49.666666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 55.833333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 33.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.09,
+          "failure_counts": {
+            "bp30": 54,
+            "hard_decision_flip_count": 51,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 51,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 0,
+          "trials": 56
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 55,
+            "hard_decision_flip_count": 53,
+            "message_sign_changes": 53,
+            "probability_variation_tail20": 53,
+            "rewinding_score": 53,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 1,
+          "trials": 55
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 54,
+            "hard_decision_flip_count": 52,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 52,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 54
+        }
+      ],
+      "run_rows": 1320,
+      "shard": "shards/coprime-bb-126.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/coprime-bb-126.summary.json",
+      "trained_leader": "message_sign_changes"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 6,
+        "logical_pairs": 6,
+        "matrix_hash": "464a69b84c4f233c6c36c3160207c4c40b3501128b5dbe15dbe57124a6f9b943",
+        "metadata": {
+          "a_exponents": [
+            0,
+            1,
+            31
+          ],
+          "b_exponents": [
+            0,
+            19,
+            53
+          ],
+          "distance_bounds": [
+            16,
+            16
+          ],
+          "family": "generalized-bicycle",
+          "lift": 77,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 154,
+        "name": "coprime-bb-154",
+        "rank_x": 74,
+        "rank_z": 74,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 77,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 77
+      },
+      "elapsed_seconds": 293.59286608407274,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.8333333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 3.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 83.33333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 102.66666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 111.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 112.33333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 121.16666666666667,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.11,
+          "failure_counts": {
+            "bp30": 70,
+            "hard_decision_flip_count": 53,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 55,
+            "signed_llr_accumulation": 52,
+            "uncertainty_instability_tail20": 53
+          },
+          "rate_index": 0,
+          "trials": 70
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 65,
+            "hard_decision_flip_count": 52,
+            "message_sign_changes": 52,
+            "probability_variation_tail20": 56,
+            "rewinding_score": 57,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 1,
+          "trials": 65
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 55,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 53,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 2,
+          "trials": 55
+        }
+      ],
+      "run_rows": 1520,
+      "shard": "shards/coprime-bb-154.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/coprime-bb-154.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 32,
+        "logical_pairs": 32,
+        "matrix_hash": "2ded87ac7ac6b7bbabbcbeb88fb526696995809c8d7c862dc7a165f0d80f2851",
+        "metadata": {
+          "constituent": "cyclic [15,4,?], h=1+x+x^4",
+          "distance": 8,
+          "family": "hypergraph-product",
+          "recipe": "symmetric HGP of the 15x15 circulant h=1+x+x^4",
+          "source": "arXiv:2511.09683 C2"
+        },
+        "n": 450,
+        "name": "cyclic-hgp-450",
+        "rank_x": 209,
+        "rank_z": 209,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 225,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 225
+      },
+      "elapsed_seconds": 534.5374188750284,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 1.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 105.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 31.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 108.16666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 124.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.05,
+          "failure_counts": {
+            "bp30": 65,
+            "hard_decision_flip_count": 51,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 0,
+          "trials": 72
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 50
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1376,
+      "shard": "shards/cyclic-hgp-450.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/cyclic-hgp-450.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 28,
+        "logical_pairs": 28,
+        "matrix_hash": "ab998282a57ed9f84c1f3b663c141df0218698d0e7a021b37f26f421718ad850",
+        "metadata": {
+          "a_exponents": [
+            0,
+            15,
+            20,
+            28,
+            66
+          ],
+          "b_exponents": [
+            0,
+            58,
+            59,
+            100,
+            121
+          ],
+          "distance_bounds": [
+            14,
+            20
+          ],
+          "family": "generalized-bicycle",
+          "lift": 127,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 254,
+        "name": "gb-254",
+        "rank_x": 113,
+        "rank_z": 113,
+        "x_check_weights": [
+          10
+        ],
+        "x_checks": 127,
+        "z_check_weights": [
+          10
+        ],
+        "z_checks": 127
+      },
+      "elapsed_seconds": 442.50796325004194,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 5.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 105.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 91.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.05,
+          "failure_counts": {
+            "bp30": 55,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 0,
+          "trials": 56
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 50
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1248,
+      "shard": "shards/gb-254.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/gb-254.summary.json",
+      "trained_leader": "message_sign_changes"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "96c83f72c43aad7ad1e24782375e7a8e804ce7141ada3c2d7f43a3a7a8883fd8",
+        "metadata": {
+          "a_terms": [
+            [
+              "x",
+              3
+            ],
+            [
+              "y",
+              1
+            ],
+            [
+              "y",
+              2
+            ]
+          ],
+          "b_terms": [
+            [
+              "y",
+              3
+            ],
+            [
+              "x",
+              1
+            ],
+            [
+              "x",
+              2
+            ]
+          ],
+          "distance": 12,
+          "ell": 12,
+          "family": "bivariate-bicycle",
+          "m": 6,
+          "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+          "recipe_version": 1,
+          "source": "arXiv:2308.07915v2 Table 3"
+        },
+        "n": 144,
+        "name": "gross-144",
+        "rank_x": 66,
+        "rank_z": 66,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 72,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 72
+      },
+      "elapsed_seconds": 184.92154725000728,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 2.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 84.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 4.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 39.833333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 63.333333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 51.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 59.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 71.16666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 55.666666666666664,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 58.333333333333336,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.05,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 0,
+          "trials": 72
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 56,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 53,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 1,
+          "trials": 56
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 54,
+            "hard_decision_flip_count": 51,
+            "message_sign_changes": 51,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 51,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 2,
+          "trials": 54
+        }
+      ],
+      "run_rows": 1456,
+      "shard": "shards/gross-144.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/gross-144.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 140,
+        "logical_pairs": 140,
+        "matrix_hash": "189bf95dde52ce1f0b6eee14b976e58c68fa2a1c65f6aa6f255e02a1a2c14cb4",
+        "metadata": {
+          "base_exponents": [
+            [
+              1,
+              2,
+              4,
+              8,
+              16
+            ],
+            [
+              5,
+              10,
+              20,
+              9,
+              18
+            ],
+            [
+              25,
+              19,
+              7,
+              14,
+              28
+            ]
+          ],
+          "base_shape": [
+            3,
+            5
+          ],
+          "distance": 20,
+          "family": "lifted-product",
+          "lift": 31,
+          "parameter_correction": "published instance is [[1054,140,20]], not [[1054,124,20]]",
+          "recipe": "symmetric lifted product of the Tanner [155,64,20] QC base",
+          "source": "Tanner et al. QC base; LP parameters reported in EPJ Quantum Technology 10:45 (2023)"
+        },
+        "n": 1054,
+        "name": "lp-tanner-1054",
+        "rank_x": 457,
+        "rank_z": 457,
+        "x_check_weights": [
+          8
+        ],
+        "x_checks": 465,
+        "z_check_weights": [
+          8
+        ],
+        "z_checks": 465
+      },
+      "elapsed_seconds": 1169.8412617499707,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 1.6666666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 105.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.07,
+          "failure_counts": {
+            "bp30": 64,
+            "hard_decision_flip_count": 55,
+            "message_sign_changes": 53,
+            "probability_variation_tail20": 53,
+            "rewinding_score": 55,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 54
+          },
+          "rate_index": 0,
+          "trials": 64
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 50
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1312,
+      "shard": "shards/lp-tanner-1054.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/lp-tanner-1054.summary.json",
+      "trained_leader": "message_sign_changes"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 2,
+        "logical_pairs": 2,
+        "matrix_hash": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+        "metadata": {
+          "distance": 3,
+          "family": "surface",
+          "geometry": "periodic-toric",
+          "recipe": "surface-toric-v1"
+        },
+        "n": 18,
+        "name": "surface-toric-d3",
+        "rank_x": 8,
+        "rank_z": 8,
+        "x_check_weights": [
+          4
+        ],
+        "x_checks": 9,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 9
+      },
+      "elapsed_seconds": 1.5960996249923483,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 0.3333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 0.6666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.6666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.6666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 1.8333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 1.6666666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 0.5,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 70,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 54,
+            "probability_variation_tail20": 51,
+            "rewinding_score": 54,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 0,
+          "trials": 135
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 69,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 56,
+            "probability_variation_tail20": 51,
+            "rewinding_score": 57,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 115
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.25,
+          "failure_counts": {
+            "bp30": 72,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 53,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 51,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 83
+        }
+      ],
+      "run_rows": 2664,
+      "shard": "shards/surface-toric-d3.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/surface-toric-d3.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 2,
+        "logical_pairs": 2,
+        "matrix_hash": "446667b87f60551fcff29a200db156d9f061768b1d211e5b318b1d2cf41829cd",
+        "metadata": {
+          "distance": 7,
+          "family": "surface",
+          "geometry": "periodic-toric",
+          "recipe": "surface-toric-v1"
+        },
+        "n": 98,
+        "name": "surface-toric-d7",
+        "rank_x": 48,
+        "rank_z": 48,
+        "x_check_weights": [
+          4
+        ],
+        "x_checks": 49,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 49
+      },
+      "elapsed_seconds": 57.50545845797751,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.6666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 2.1666666666666665,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 6.666666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 8.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 4.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 12.166666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.3333333333333333,
+          "paper_logical_failures": 2,
+          "paper_mean_branches": 18.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 9.166666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 16.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 25.666666666666668,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.21,
+          "failure_counts": {
+            "bp30": 81,
+            "hard_decision_flip_count": 54,
+            "message_sign_changes": 58,
+            "probability_variation_tail20": 57,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 56,
+            "uncertainty_instability_tail20": 58
+          },
+          "rate_index": 0,
+          "trials": 83
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.25,
+          "failure_counts": {
+            "bp30": 72,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 57,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 54,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 1,
+          "trials": 74
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.3,
+          "failure_counts": {
+            "bp30": 71,
+            "hard_decision_flip_count": 56,
+            "message_sign_changes": 54,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 56,
+            "signed_llr_accumulation": 53,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 2,
+          "trials": 72
+        }
+      ],
+      "run_rows": 1832,
+      "shard": "shards/surface-toric-d7.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/surface-toric-d7.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 12,
+        "logical_pairs": 12,
+        "matrix_hash": "11f59cc30434ed64371cebf33dd5b5c9d03925ce0fb92e1ca5c268678ff21699",
+        "metadata": {
+          "a_exponents": [
+            0,
+            43,
+            37
+          ],
+          "b_exponents": [
+            0,
+            59,
+            31
+          ],
+          "distance_bounds": [
+            null,
+            10
+          ],
+          "family": "generalized-bicycle",
+          "lift": 63,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "qldpc-codes T1"
+        },
+        "n": 126,
+        "name": "t1-126",
+        "rank_x": 57,
+        "rank_z": 57,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 63,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 63
+      },
+      "elapsed_seconds": 82.08979549992364,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 1.8333333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 105.83333333333333,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 15.666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 126.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 20.166666666666668,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 39.833333333333336,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 21.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 42.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 23.166666666666668,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 25.166666666666668,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 32.833333333333336,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.11,
+          "failure_counts": {
+            "bp30": 71,
+            "hard_decision_flip_count": 55,
+            "message_sign_changes": 52,
+            "probability_variation_tail20": 52,
+            "rewinding_score": 54,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 52
+          },
+          "rate_index": 0,
+          "trials": 71
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 53,
+            "hard_decision_flip_count": 51,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 51,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 51,
+            "uncertainty_instability_tail20": 51
+          },
+          "rate_index": 1,
+          "trials": 53
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.18,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1392,
+      "shard": "shards/t1-126.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/t1-126.summary.json",
+      "trained_leader": "message_sign_changes"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 6,
+        "logical_pairs": 6,
+        "matrix_hash": "b8a8ea3efda7417a8cc9f7c4b5da9b7988b99a7606f06e44f6933b4f4b48c0e8",
+        "metadata": {
+          "family": "toric",
+          "geometry": "periodic-4d-hypercubic",
+          "lattice_size": 2,
+          "qubits": "plaquettes",
+          "recipe": "4d-toric-plaquette-v1"
+        },
+        "n": 96,
+        "name": "toric-4d-l2",
+        "rank_x": 45,
+        "rank_z": 45,
+        "x_check_weights": [
+          6
+        ],
+        "x_checks": 64,
+        "z_check_weights": [
+          6
+        ],
+        "z_checks": 64
+      },
+      "elapsed_seconds": 45.001533999922685,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.6666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 6.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 2.8333333333333335,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.5,
+          "paper_logical_failures": 3,
+          "paper_mean_branches": 27.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 13.833333333333334,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 9.666666666666666,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 16.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 24.166666666666668,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 23.666666666666668,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 17.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 24.666666666666668,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.09,
+          "failure_counts": {
+            "bp30": 74,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 56,
+            "rewinding_score": 57,
+            "signed_llr_accumulation": 59,
+            "uncertainty_instability_tail20": 56
+          },
+          "rate_index": 0,
+          "trials": 82
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 57,
+            "hard_decision_flip_count": 54,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 54,
+            "rewinding_score": 52,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 57
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.18,
+          "failure_counts": {
+            "bp30": 59,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 57,
+            "probability_variation_tail20": 55,
+            "rewinding_score": 54,
+            "signed_llr_accumulation": 57,
+            "uncertainty_instability_tail20": 55
+          },
+          "rate_index": 2,
+          "trials": 59
+        }
+      ],
+      "run_rows": 1584,
+      "shard": "shards/toric-4d-l2.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/toric-4d-l2.summary.json",
+      "trained_leader": "message_sign_changes"
+    },
+    {
+      "code": {
+        "all_checks_even": true,
+        "k": 15,
+        "logical_pairs": 15,
+        "matrix_hash": "fdbaf8f27e2d2c89db08cebafb22a5c81cb9aa40c050d6ad4d455812902786a7",
+        "metadata": {
+          "family": "fracton",
+          "geometry": "periodic-x-cube",
+          "lattice_size": 3,
+          "qubits": "edges",
+          "recipe": "x-cube-edge-v1"
+        },
+        "n": 81,
+        "name": "x-cube-l3",
+        "rank_x": 20,
+        "rank_z": 46,
+        "x_check_weights": [
+          12
+        ],
+        "x_checks": 27,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 81
+      },
+      "elapsed_seconds": 3.211664458969608,
+      "pilot": [
+        {
+          "error_rate": 0.03,
+          "paper_logical_error_rate": 0.0,
+          "paper_logical_failures": 0,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.05,
+          "paper_logical_error_rate": 0.16666666666666666,
+          "paper_logical_failures": 1,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.07,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.09,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.11,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 0.0,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.13,
+          "paper_logical_error_rate": 0.6666666666666666,
+          "paper_logical_failures": 4,
+          "paper_mean_branches": 1.1666666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.15,
+          "paper_logical_error_rate": 0.8333333333333334,
+          "paper_logical_failures": 5,
+          "paper_mean_branches": 0.5,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.18,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 5.166666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.21,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 2.8333333333333335,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.25,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 7.666666666666667,
+          "trials": 6
+        },
+        {
+          "error_rate": 0.3,
+          "paper_logical_error_rate": 1.0,
+          "paper_logical_failures": 6,
+          "paper_mean_branches": 7.833333333333333,
+          "trials": 6
+        }
+      ],
+      "pilot_candidates": [
+        0.03,
+        0.05,
+        0.07,
+        0.09,
+        0.11,
+        0.13,
+        0.15,
+        0.18,
+        0.21,
+        0.25,
+        0.3
+      ],
+      "pilot_targets": [
+        0.65,
+        0.82,
+        0.95
+      ],
+      "pilot_trials_per_candidate": 6,
+      "rates": [
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.13,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 0,
+          "trials": 58
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.15,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 1,
+          "trials": 52
+        },
+        {
+          "best_failure_count": 50,
+          "error_rate": 0.18,
+          "failure_counts": {
+            "bp30": 50,
+            "hard_decision_flip_count": 50,
+            "message_sign_changes": 50,
+            "probability_variation_tail20": 50,
+            "rewinding_score": 50,
+            "signed_llr_accumulation": 50,
+            "uncertainty_instability_tail20": 50
+          },
+          "rate_index": 2,
+          "trials": 50
+        }
+      ],
+      "run_rows": 1280,
+      "shard": "shards/x-cube-l3.csv.gz",
+      "summary_rows": 24,
+      "summary_shard": "shards/x-cube-l3.summary.json",
+      "trained_leader": "signed_llr_accumulation"
+    }
+  ],
+  "name": "general-random-error-paper-beam-policy-comparison",
+  "paper": "https://arxiv.org/html/2512.07057v2",
+  "population": {
+    "code_rate_points": 57,
+    "codes": 19,
+    "failure_target_for_best_decoder": 50,
+    "noise_model": "independent binary X errors; perfect syndrome (code capacity)",
+    "operational_decoders": [
+      "bp30",
+      "signed_llr_accumulation",
+      "probability_variation_tail20",
+      "uncertainty_instability_tail20",
+      "rewinding_score",
+      "message_sign_changes",
+      "hard_decision_flip_count"
+    ],
+    "rates_per_code": 3,
+    "reported_policies": [
+      "bp30",
+      "signed_llr_accumulation",
+      "probability_variation_tail20",
+      "uncertainty_instability_tail20",
+      "rewinding_score",
+      "message_sign_changes",
+      "hard_decision_flip_count",
+      "trained_leader"
+    ],
+    "run_rows": 33488
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "bbaa59b4cc3a138328cda8afa79dd5705707bc2c",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "question": "Does the half-stabilizer diagnostic leader outperform the paper signed-LLR selector on ordinary random errors?",
+  "rate_selection": {
+    "candidate_rates": [
+      0.03,
+      0.05,
+      0.07,
+      0.09,
+      0.11,
+      0.13,
+      0.15,
+      0.18,
+      0.21,
+      0.25,
+      0.3
+    ],
+    "paper_failure_targets": [
+      0.65,
+      0.82,
+      0.95
+    ],
+    "pilot_samples_excluded_from_evaluation": true,
+    "pilot_trials_per_candidate": 6,
+    "selection": "three distinct candidates nearest the deterministic pilot paper-policy failure targets"
+  },
+  "sampling": {
+    "maximum_trials_per_code_rate": 2000,
+    "paired": true,
+    "seed": 20261013,
+    "stopping": "first common trial where the minimum logical-failure count across operational decoders reaches target"
+  },
+  "schema_version": 1
+}

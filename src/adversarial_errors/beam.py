@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 
 import numpy as np
@@ -22,15 +23,33 @@ class BeamSearchConfig:
     max_rounds: int = 6
     beam_width: int = 8
     error_rate: float = 0.05
-    clip: float = 50.0
+    clip: float | None = 50.0
+    update_rule: str = "sum_product"
 
     def __post_init__(self) -> None:
         if self.initial_iterations < 2 or self.iterations_per_round < 2:
             raise ValueError("beam diagnostic windows require at least two iterations")
         if self.max_rounds < 1 or self.beam_width < 1:
             raise ValueError("max_rounds and beam_width must be positive")
-        if not 0.0 < self.error_rate < 1.0 or self.clip <= 0.0:
-            raise ValueError("invalid error_rate or clip")
+        if not 0.0 < self.error_rate < 1.0:
+            raise ValueError("invalid error_rate")
+        if self.clip is not None and self.clip <= 0.0:
+            raise ValueError("clip must be positive or None")
+        if self.update_rule not in {"sum_product", "min_sum"}:
+            raise ValueError("update_rule must be 'sum_product' or 'min_sum'")
+
+    @classmethod
+    def paper_beam8(cls, error_rate: float) -> BeamSearchConfig:
+        """Return the paper's beam8_230iters min-sum configuration."""
+        return cls(
+            initial_iterations=30,
+            iterations_per_round=20,
+            max_rounds=10,
+            beam_width=8,
+            error_rate=error_rate,
+            clip=None,
+            update_rule="min_sum",
+        )
 
 
 @dataclass(frozen=True)
@@ -84,7 +103,8 @@ def _masked_bp(
     fixed: tuple[tuple[int, int], ...],
     initial_messages: NDArray[np.float64] | None,
     iterations: int,
-    clip: float,
+    clip: float | None,
+    update_rule: str,
 ) -> _MaskedRun:
     masked = np.zeros(graph.variable_count, dtype=bool)
     fixed_values = np.zeros(graph.variable_count, dtype=np.uint8)
@@ -119,33 +139,86 @@ def _masked_bp(
 
     for _ in range(iterations):
         check_messages.fill(0.0)
-        for check in range(graph.check_count):
-            edges = graph.check_edges(check)
-            active = edges[~masked[graph.edge_var[edges]]]
-            if not active.size:
-                continue
-            tanh_values = np.tanh(np.clip(incoming[active], -clip, clip) / 2.0)
-            for local_index, edge in enumerate(active):
-                others = np.delete(tanh_values, local_index)
-                product = float(np.prod(others)) if others.size else 1.0
-                if adjusted[check]:
-                    product *= -1.0
-                bounded = float(np.clip(product, -1.0 + epsilon, 1.0 - epsilon))
-                check_messages[edge] = float(np.clip(2.0 * np.arctanh(bounded), -clip, clip))
+        active_edges = ~masked[graph.edge_var]
+        if update_rule == "min_sum":
+            magnitudes = np.where(active_edges, np.abs(incoming), np.inf)
+            minimum = np.full(graph.check_count, np.inf, dtype=np.float64)
+            np.minimum.at(minimum, graph.edge_check, magnitudes)
+            is_unique_minimum = active_edges & (magnitudes == minimum[graph.edge_check])
+            minimum_counts = np.bincount(
+                graph.edge_check,
+                weights=is_unique_minimum,
+                minlength=graph.check_count,
+            )
+            second_candidates = np.where(
+                is_unique_minimum & (minimum_counts[graph.edge_check] == 1.0),
+                np.inf,
+                magnitudes,
+            )
+            second_minimum = np.full(graph.check_count, np.inf, dtype=np.float64)
+            np.minimum.at(second_minimum, graph.edge_check, second_candidates)
+            active_degrees = np.bincount(
+                graph.edge_check,
+                weights=active_edges,
+                minlength=graph.check_count,
+            )
+            use_second = is_unique_minimum & (minimum_counts[graph.edge_check] == 1.0)
+            outgoing_magnitude = np.where(
+                use_second,
+                second_minimum[graph.edge_check],
+                minimum[graph.edge_check],
+            )
+            outgoing_magnitude[active_degrees[graph.edge_check] <= 1.0] = 0.0
+            negative_counts = np.bincount(
+                graph.edge_check,
+                weights=active_edges & (incoming < 0.0),
+                minlength=graph.check_count,
+            ).astype(np.int64)
+            outgoing_negative = (
+                adjusted[graph.edge_check].astype(bool)
+                ^ ((negative_counts[graph.edge_check] & 1) != 0)
+                ^ (incoming < 0.0)
+            )
+            check_messages[active_edges] = np.where(
+                outgoing_negative[active_edges],
+                -outgoing_magnitude[active_edges],
+                outgoing_magnitude[active_edges],
+            )
+        else:
+            for check in range(graph.check_count):
+                edges = graph.check_edges(check)
+                active = edges[active_edges[edges]]
+                if not active.size:
+                    continue
+                if clip is None:
+                    raise ValueError("sum-product BP requires a finite clip")
+                tanh_values = np.tanh(np.clip(incoming[active], -clip, clip) / 2.0)
+                for local_index, edge in enumerate(active):
+                    others = np.delete(tanh_values, local_index)
+                    product = float(np.prod(others)) if others.size else 1.0
+                    if adjusted[check]:
+                        product *= -1.0
+                    bounded = float(np.clip(product, -1.0 + epsilon, 1.0 - epsilon))
+                    check_messages[edge] = float(np.clip(2.0 * np.arctanh(bounded), -clip, clip))
 
-        posterior = prior.copy()
+        posterior = prior + np.bincount(
+            graph.edge_var,
+            weights=check_messages,
+            minlength=graph.variable_count,
+        )
         posterior[masked] = 0.0
-        for variable in np.flatnonzero(~masked):
-            posterior[variable] += float(check_messages[graph.variable_edges(int(variable))].sum())
         traces.append(posterior.copy())
-        hard = (posterior < 0.0) & ~masked
+        hard = ((posterior <= 0.0) if update_rule == "min_sum" else (posterior < 0.0)) & ~masked
         hard_flips += hard != previous_hard
         previous_hard = hard
-        observed.fill(0)
-        for check in range(graph.check_count):
-            edges = graph.check_edges(check)
-            active_variables = graph.edge_var[edges]
-            observed[check] = int(hard[active_variables].sum()) & 1
+        observed[:] = (
+            np.bincount(
+                graph.edge_check,
+                weights=hard[graph.edge_var],
+                minlength=graph.check_count,
+            ).astype(np.int64)
+            & 1
+        ).astype(np.uint8)
         if np.array_equal(observed, adjusted):
             correction = hard.astype(np.uint8)
             correction[masked] = fixed_values[masked]
@@ -166,9 +239,8 @@ def _masked_bp(
             )
 
         raw_next = posterior[graph.edge_var] - check_messages
-        next_messages = np.clip(raw_next, -clip, clip)
+        next_messages = raw_next if clip is None else np.clip(raw_next, -clip, clip)
         next_messages[masked[graph.edge_var]] = 0.0
-        active_edges = ~masked[graph.edge_var]
         message_flips[active_edges] += (
             np.signbit(next_messages[active_edges]) != np.signbit(incoming[active_edges])
         )
@@ -177,31 +249,43 @@ def _masked_bp(
     trace = np.stack(traces)
     scores = literature_marginal_scores(trace)
     residual = observed != adjusted
-    unsatisfied = np.zeros(graph.variable_count, dtype=np.float64)
-    disagreement = np.zeros(graph.variable_count, dtype=np.float64)
     posterior_sign = np.sign(trace[-1])
-    for check in range(graph.check_count):
-        if not residual[check]:
-            continue
-        edges = graph.check_edges(check)
-        active = edges[~masked[graph.edge_var[edges]]]
-        variables = graph.edge_var[active]
-        unsatisfied[variables] += 1.0
-        disagreement[variables] += np.maximum(
-            0.0, -posterior_sign[variables] * check_messages[active]
-        )
+    residual_edges = active_edges & residual[graph.edge_check]
+    unsatisfied = np.bincount(
+        graph.edge_var,
+        weights=residual_edges,
+        minlength=graph.variable_count,
+    )
+    disagreement = np.bincount(
+        graph.edge_var,
+        weights=residual_edges * np.maximum(
+            0.0,
+            -posterior_sign[graph.edge_var] * check_messages,
+        ),
+        minlength=graph.variable_count,
+    )
     numerator = (
         0.5 * _normalized(unsatisfied)
         + 0.3 * _normalized(disagreement)
         + 0.2 * _normalized(hard_flips.astype(np.float64))
     )
     reliability = _normalized(np.abs(trace[-1]))
-    variable_message_flips = np.zeros(graph.variable_count, dtype=np.float64)
-    for variable in np.flatnonzero(~masked):
-        edges = graph.variable_edges(int(variable))
-        active = edges[~masked[graph.edge_var[edges]]]
-        if active.size:
-            variable_message_flips[variable] = float(message_flips[active].mean())
+    flip_sum = np.bincount(
+        graph.edge_var,
+        weights=message_flips * active_edges,
+        minlength=graph.variable_count,
+    )
+    active_degree = np.bincount(
+        graph.edge_var,
+        weights=active_edges,
+        minlength=graph.variable_count,
+    )
+    variable_message_flips = np.divide(
+        flip_sum,
+        active_degree,
+        out=np.zeros(graph.variable_count, dtype=np.float64),
+        where=active_degree > 0.0,
+    )
     scores = {
         **scores,
         "rewinding_score": numerator / (reliability + 1e-12),
@@ -240,39 +324,16 @@ def _select_position(
     return int(available[np.flatnonzero(values == target)[0]])
 
 
-def run_binary_beam_search(
-    check_matrix: object,
-    syndrome: object,
+def _continue_binary_beam_search(
+    graph: PreparedGraph,
+    target: NDArray[np.uint8],
+    prior: NDArray[np.float64],
+    seed: _MaskedRun,
     *,
     selector: str,
-    oracle_support: object = (),
-    config: BeamSearchConfig | None = None,
+    support_mask: NDArray[np.bool_],
+    config: BeamSearchConfig,
 ) -> BeamSearchResult:
-    """Run the paper's masked-BP beam loop with one configurable branch score.
-
-    Path pruning deliberately remains the paper's signed-LLR reliability sum so
-    experiments isolate the causal effect of changing the branching diagnostic.
-    """
-    resolved = config or BeamSearchConfig()
-    graph = prepare_binary_graph(check_matrix)
-    target = binary_matrix(syndrome, ndim=1)
-    if target.shape != (graph.check_count,):
-        raise ValueError("syndrome does not match the check matrix")
-    support_indices = np.asarray(oracle_support, dtype=np.int64)
-    if support_indices.ndim != 1 or np.any(support_indices < 0) or np.any(support_indices >= graph.variable_count):
-        raise ValueError("oracle_support contains an invalid variable")
-    support_mask = np.zeros(graph.variable_count, dtype=bool)
-    support_mask[support_indices] = True
-    prior = binary_channel_llr(resolved.error_rate, graph.variable_count)
-    seed = _masked_bp(
-        graph,
-        target,
-        prior,
-        fixed=(),
-        initial_messages=None,
-        iterations=resolved.initial_iterations,
-        clip=resolved.clip,
-    )
     if seed.success:
         return BeamSearchResult(selector, True, seed.correction, 0, 0, 0, 0, ())
     root_position = _select_position(
@@ -284,7 +345,7 @@ def run_binary_beam_search(
     selected_support_events = 0
     terminal_fixed: tuple[tuple[int, int], ...] = ()
 
-    for round_index in range(1, resolved.max_rounds + 1):
+    for round_index in range(1, config.max_rounds + 1):
         next_paths: list[_Path] = []
         for path in sorted(paths, key=lambda item: (-item.score, item.fixed)):
             selected_events += 1
@@ -297,8 +358,9 @@ def run_binary_beam_search(
                     prior,
                     fixed=fixed,
                     initial_messages=path.edge_messages,
-                    iterations=resolved.iterations_per_round,
-                    clip=resolved.clip,
+                    iterations=config.iterations_per_round,
+                    clip=config.clip,
+                    update_rule=config.update_rule,
                 )
                 branches_evaluated += 1
                 terminal_fixed = fixed
@@ -322,16 +384,165 @@ def run_binary_beam_search(
         if not next_paths:
             break
         next_paths.sort(key=lambda item: (-item.score, item.fixed, item.next_position))
-        paths = next_paths[: resolved.beam_width]
+        paths = next_paths[: config.beam_width]
         terminal_fixed = paths[0].fixed
 
     return BeamSearchResult(
         selector,
         False,
         None,
-        resolved.max_rounds,
+        config.max_rounds,
         branches_evaluated,
         selected_events,
         selected_support_events,
         terminal_fixed,
+    )
+
+
+def _root_run(
+    graph: PreparedGraph,
+    target: NDArray[np.uint8],
+    config: BeamSearchConfig,
+) -> tuple[NDArray[np.float64], _MaskedRun]:
+    prior = binary_channel_llr(config.error_rate, graph.variable_count)
+    return prior, _masked_bp(
+        graph,
+        target,
+        prior,
+        fixed=(),
+        initial_messages=None,
+        iterations=config.initial_iterations,
+        clip=config.clip,
+        update_rule=config.update_rule,
+    )
+
+
+def run_prepared_binary_beam_search(
+    graph: PreparedGraph,
+    syndrome: object,
+    *,
+    selector: str,
+    oracle_support: object = (),
+    config: BeamSearchConfig | None = None,
+) -> BeamSearchResult:
+    """Run the paper's masked-BP beam loop with one configurable branch score.
+
+    Path pruning deliberately remains the paper's signed-LLR reliability sum so
+    experiments isolate the causal effect of changing the branching diagnostic.
+    """
+    resolved = config or BeamSearchConfig()
+    target = binary_matrix(syndrome, ndim=1)
+    if target.shape != (graph.check_count,):
+        raise ValueError("syndrome does not match the check matrix")
+    support_indices = np.asarray(oracle_support, dtype=np.int64)
+    if support_indices.ndim != 1 or np.any(support_indices < 0) or np.any(support_indices >= graph.variable_count):
+        raise ValueError("oracle_support contains an invalid variable")
+    support_mask = np.zeros(graph.variable_count, dtype=bool)
+    support_mask[support_indices] = True
+    prior, seed = _root_run(graph, target, resolved)
+    return _continue_binary_beam_search(
+        graph,
+        target,
+        prior,
+        seed,
+        selector=selector,
+        support_mask=support_mask,
+        config=resolved,
+    )
+
+
+def run_prepared_binary_beam_search_many(
+    graph: PreparedGraph,
+    syndrome: object,
+    *,
+    selectors: tuple[str, ...],
+    config: BeamSearchConfig,
+) -> tuple[BeamSearchResult, dict[str, BeamSearchResult], dict[str, float]]:
+    """Run BP once, then compare selectors from the identical root state."""
+    if not selectors or len(set(selectors)) != len(selectors):
+        raise ValueError("selectors must be nonempty and unique")
+    if any(selector == "support_oracle" for selector in selectors):
+        raise ValueError("shared-root comparisons do not support oracle branching")
+    target = binary_matrix(syndrome, ndim=1)
+    if target.shape != (graph.check_count,):
+        raise ValueError("syndrome does not match the prepared graph")
+    root_started = time.perf_counter()
+    prior, seed = _root_run(graph, target, config)
+    root_seconds = time.perf_counter() - root_started
+    bp = BeamSearchResult(
+        selector="bp30",
+        syndrome_success=seed.success,
+        correction=seed.correction,
+        rounds_completed=0,
+        branches_evaluated=0,
+        selected_event_count=0,
+        selected_support_events=0,
+        terminal_fixed=(),
+    )
+    support_mask = np.zeros(graph.variable_count, dtype=bool)
+    results: dict[str, BeamSearchResult] = {}
+    timings = {"bp30": root_seconds}
+    for selector in selectors:
+        started = time.perf_counter()
+        results[selector] = _continue_binary_beam_search(
+            graph,
+            target,
+            prior,
+            seed,
+            selector=selector,
+            support_mask=support_mask,
+            config=config,
+        )
+        timings[selector] = root_seconds + (time.perf_counter() - started)
+    return bp, results, timings
+
+
+def run_binary_beam_search(
+    check_matrix: object,
+    syndrome: object,
+    *,
+    selector: str,
+    oracle_support: object = (),
+    config: BeamSearchConfig | None = None,
+) -> BeamSearchResult:
+    """Prepare a binary Tanner graph and run configurable masked-BP beam search."""
+    return run_prepared_binary_beam_search(
+        prepare_binary_graph(check_matrix),
+        syndrome,
+        selector=selector,
+        oracle_support=oracle_support,
+        config=config,
+    )
+
+
+def run_prepared_binary_bp(
+    graph: PreparedGraph,
+    syndrome: object,
+    *,
+    config: BeamSearchConfig,
+) -> BeamSearchResult:
+    """Run only the initial BP stage of a beam configuration."""
+    target = binary_matrix(syndrome, ndim=1)
+    if target.shape != (graph.check_count,):
+        raise ValueError("syndrome does not match the prepared graph")
+    prior = binary_channel_llr(config.error_rate, graph.variable_count)
+    run = _masked_bp(
+        graph,
+        target,
+        prior,
+        fixed=(),
+        initial_messages=None,
+        iterations=config.initial_iterations,
+        clip=config.clip,
+        update_rule=config.update_rule,
+    )
+    return BeamSearchResult(
+        selector="bp30",
+        syndrome_success=run.success,
+        correction=run.correction,
+        rounds_completed=0,
+        branches_evaluated=0,
+        selected_event_count=0,
+        selected_support_events=0,
+        terminal_fixed=(),
     )
