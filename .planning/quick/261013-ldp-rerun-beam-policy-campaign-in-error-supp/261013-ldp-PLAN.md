@@ -1,7 +1,7 @@
 ---
 quick_id: 261013-ldp
 title: Rerun general beam decoding in the error-suppression regime
-status: active
+status: complete
 date: 2026-10-13
 ---
 

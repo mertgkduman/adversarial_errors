@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-13 - Completed quick task 261013-2xf: Compare paper-faithful beam policies on random errors
+Last activity: 2026-10-13 - Completed quick task 261013-ldp: Rerun beam policies in the error-suppression regime
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -69,6 +69,10 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Treat the half-stabilizer-trained and paper signed-LLR branch policies as effectively tied on general random X errors: 33 paired rescues versus 30 regressions (p=0.801).
 - Flag code-rate points with at least 98% best-decoder logical error as saturated; retain them for stopping-rule transparency but not as strong selector-discrimination evidence.
 - Use the paper's exact min-sum `beam8_230iters` mechanics while labeling code-capacity X-noise results separately from circuit-level paper reproductions.
+- Normalize uniform min-sum prior magnitude: below p=0.5 the common positive scale is mathematically decision-invariant, and normalization prevents floating-point cancellation from creating spurious rate dependence.
+- Select suppression-regime rates on excluded paired errors using a 95% Wilson upper bound below 0.8 times physical error, then evaluate fresh errors at 0.8, 0.9, and 1.0 times the qualified maximum.
+- Retire the saturated general-decoding campaign. In the 1,173,445-error suppression campaign, the paper signed-LLR selector beats the half-stabilizer-trained policy (35 rescues versus 73 regressions, p=0.00032584).
+- Preserve color d=3 as a labeled structural exception: its lowest point does not suppress because every operational policy has one exhaustive single-error failure, while its largest requested point does suppress.
 
 ### Pending Todos
 
@@ -98,6 +102,7 @@ None.
 | 261013-090 | Add all verified even-weight literature codes except SHYPS | 2026-10-13 | 2965f6a | [261013-090](./quick/261013-090-add-all-verified-even-weight-literature-/) |
 | 261013-1mh | Compare diagnostic leaders as beam branch selectors and build a separate report | 2026-10-13 | 4a6fdb6 | [261013-1mh](./quick/261013-1mh-compare-beam-search-performance-when-bra/) |
 | 261013-2xf | Compare paper-faithful beam policies on general random errors and extend the report | 2026-10-13 | d24a088 | [261013-2xf](./quick/261013-2xf-general-beam-decoding-performance/) |
+| 261013-ldp | Rerun general beam decoding in the error-suppression regime and retire the saturated report | 2026-10-13 | 0f65085 | [261013-ldp](./quick/261013-ldp-rerun-beam-policy-campaign-in-error-supp/) |
 
 ## Deferred Items
 
@@ -109,5 +114,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-13
-Stopped at: Quick task 261013-2xf complete; formal Phase 1 remains ready to plan
+Stopped at: Quick task 261013-ldp complete; formal Phase 1 remains ready to plan
 Resume file: None
