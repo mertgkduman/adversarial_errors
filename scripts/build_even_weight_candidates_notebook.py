@@ -24,9 +24,9 @@ def code(text: str):
 def build() -> None:
     cells = [
         markdown(
-            r"""# Exhaustive half-stabilizer enumeration: 4D toric and X-cube
+            r"""# Exhaustive half-stabilizer enumeration: 4D toric, X-cube, and B1
 
-**Summary first; complete aggregate results and trace access follow.** This report enumerates every non-complementary half-split of every X- and Z-generator in periodic 4D toric \(L=2\) and X-cube \(L=3\), validates the half/complement posterior equivalence, and compares binary BP with BP4 for 20 fixed iterations at \(p=0.05\).
+**Summary first; complete aggregate results and trace access follow.** This report enumerates every non-complementary half-split of every X- and Z-generator in periodic 4D toric \(L=2\), X-cube \(L=3\), and the B1 \([[882,24]]\) lifted-product code, validates the half/complement posterior equivalence, and compares binary BP with BP4 for 20 fixed iterations at \(p=0.05\).
 
 The support target is the full degeneracy support: selected half **union** complementary half. Larger directed score means “more likely on that support.” Identical syndromes are decoded once, but every pair remains independently validated and scored."""
         ),
@@ -101,7 +101,8 @@ display(table(['Code','Sector','Decoder','Window','Best fixed-direction componen
 - **4D toric is the clean success case.** At tail window 6, BP4's low absolute time-mean ranks every support qubit ahead of every non-support qubit for all 1,280 X/Z pairs. The composite is nearly as strong: 99.4% strict recovery in X and 97.2% in Z.
 - **X-cube cube checks are qualitatively harder.** For all 12,474 weight-12 X-sector pairs, no tested metric or the composite achieves strict full-support recovery. The best mean AUROC is the low absolute time-mean: 0.758/0.817 at window 6 and 0.939/0.945 at window 20 for binary/BP4.
 - **X-cube weight-4 Z checks are highly rank-informative but tie-heavy.** Low absolute time-mean reaches mean AUROC 0.987, yet strict recovery is usually zero because many qubits tie at the boundary.
-- **The vector is not universally better than a single metric.** It helps 4D toric at window 6, but loses to low absolute time-mean in both X-cube sectors and loses badly for BP4 with a 20-iteration window. The direction of `mean_absolute` and sometimes lag-two behavior reverses by code; fixed fusion weights therefore dilute the strongest signal.
+- **B1 becomes perfectly separable with the full trajectory.** At window 20, low absolute time-mean has AUROC 1.000 and strict support recovery for all 8,820 B1 pairs under both binary BP and BP4. At window 6 the best AUROC is 0.965 for binary and 0.968 for BP4, but strict separation is not yet consistent.
+- **The vector is not universally better than a single metric.** It helps 4D toric at window 6, but loses to low absolute time-mean in X-cube and B1. For B1, `mean_absolute` is almost perfectly informative in the *low* direction—the opposite of the original vector hypothesis—so fixed fusion actively dilutes the strongest signal.
 
 These are support-localization diagnostics, not claims that BP successfully decoded the injected representative."""
         ),
@@ -212,7 +213,9 @@ Each case directory below contains:
 - `trace_shards/*.npz`: complete binary LLR and four-state BP4 traces, BP4 sector projections, syndromes, operational outcomes, and both requested time-average marginal definitions;
 - `summary.json`: the aggregates rendered above; `_COMPLETE.json`: sizes and SHA-256 hashes.
 
-Direct directories: [4D toric X](../results/even_weight_candidates/toric-4d-l2-x/) · [4D toric Z](../results/even_weight_candidates/toric-4d-l2-z/) · [X-cube X](../results/even_weight_candidates/x-cube-l3-x/) · [X-cube Z](../results/even_weight_candidates/x-cube-l3-z/) · [top-level manifest](../results/even_weight_candidates/manifest.json)
+Direct directories: [4D toric X](../results/even_weight_candidates/toric-4d-l2-x/) · [4D toric Z](../results/even_weight_candidates/toric-4d-l2-z/) · [X-cube X](../results/even_weight_candidates/x-cube-l3-x/) · [X-cube Z](../results/even_weight_candidates/x-cube-l3-z/) · [B1 X](../results/even_weight_candidates/b1-lifted-product-882-x/) · [B1 Z](../results/even_weight_candidates/b1-lifted-product-882-z/) · [top-level manifest](../results/even_weight_candidates/manifest.json)
+
+The B1 constructor is source-locked to Appendix B of [Panteleev and Kalachev, *Degenerate Quantum LDPC Codes With Good Finite Length Performance*](https://arxiv.org/abs/1904.02703): lift 63, the published `ghpc_3_3_N882_K24` polynomial matrices, and resulting `[[882,24,d]]` CSS checks. The local constructor tests independently verify dimensions, rank, commutation, and row/column weights before the campaign runs.
 
 Reproduce with:
 
