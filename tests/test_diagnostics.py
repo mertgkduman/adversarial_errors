@@ -5,10 +5,27 @@ from adversarial_errors.diagnostics import (
     bp4_sector_llr,
     build_marginal_diagnostic_vector,
     diagnose_scalar_trace,
+    literature_marginal_scores,
     marginal_dynamics_features,
     rank_support_score,
     tail_score_vectors,
 )
+
+
+def test_literature_marginal_scores_follow_source_definitions() -> None:
+    trace = np.zeros((10, 2), dtype=np.float64)
+    trace[:, 0] = 2.0
+    trace[-2:, 1] = [np.log(3.0), -np.log(3.0)]
+    scores = literature_marginal_scores(trace)
+    assert np.allclose(scores["signed_llr_accumulation"], [20.0, 0.0])
+    assert np.allclose(scores["probability_variation_tail20"], [0.0, 0.5])
+    assert np.allclose(scores["uncertainty_instability_tail20"], [0.0, 0.125])
+    assert not scores["probability_variation_tail20"].flags.writeable
+
+
+def test_literature_marginal_scores_require_two_iterations() -> None:
+    with np.testing.assert_raises(ValueError):
+        literature_marginal_scores(np.zeros((1, 3)))
 
 
 def test_scalar_diagnostics_detect_period_two_zero_average() -> None:

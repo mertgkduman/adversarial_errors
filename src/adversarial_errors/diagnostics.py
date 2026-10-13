@@ -58,6 +58,44 @@ class MarginalDiagnosticVector:
     composite: NDArray[np.float64]
 
 
+LITERATURE_SCORE_DIRECTIONS = {
+    "signed_llr_accumulation": "low",
+    "probability_variation_tail20": "high",
+    "uncertainty_instability_tail20": "high",
+    "rewinding_score": "high",
+    "message_sign_changes": "high",
+    "hard_decision_flip_count": "high",
+}
+
+
+def literature_marginal_scores(trace: object) -> dict[str, NDArray[np.float64]]:
+    """Compute the three literature scores defined only from posterior LLRs.
+
+    BP--Tesseract measures variation over the final 20 percent of iterations;
+    at least two posterior samples are retained so the step mean is defined.
+    """
+    values = np.asarray(trace, dtype=np.float64)
+    if values.ndim != 2 or values.shape[0] < 2 or not np.all(np.isfinite(values)):
+        raise ValueError("trace must be a finite (iterations, variables) array with at least two iterations")
+    positive = values >= 0.0
+    probabilities = np.empty_like(values)
+    exp_negative = np.exp(-np.abs(values))
+    probabilities[positive] = exp_negative[positive] / (1.0 + exp_negative[positive])
+    probabilities[~positive] = 1.0 / (1.0 + exp_negative[~positive])
+    width = max(2, int(np.ceil(values.shape[0] * 0.2)))
+    variation = np.mean(np.abs(np.diff(probabilities[-width:], axis=0)), axis=0)
+    final_probability = probabilities[-1]
+    uncertainty = np.minimum(final_probability, 1.0 - final_probability)
+    scores = {
+        "signed_llr_accumulation": np.abs(values.sum(axis=0)),
+        "probability_variation_tail20": variation,
+        "uncertainty_instability_tail20": uncertainty * variation,
+    }
+    for score in scores.values():
+        score.setflags(write=False)
+    return scores
+
+
 def tail_score_vectors(trace: object, window: int) -> dict[str, NDArray[np.float64]]:
     """Return per-qubit tail diagnostics suitable for support ranking."""
     values = np.asarray(trace, dtype=np.float64)
