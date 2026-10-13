@@ -14,9 +14,8 @@ from typing import Any
 
 import numpy as np
 
-from adversarial_errors.algebra import pauli_syndrome
 from adversarial_errors.batch import batched_binary_traces, batched_bp4_traces
-from adversarial_errors.codes import four_dimensional_toric_code, x_cube_code
+from adversarial_errors.codes import b1_lifted_product_code, four_dimensional_toric_code, x_cube_code
 from adversarial_errors.diagnostics import bp4_sector_llr, build_marginal_diagnostic_vector, rank_support_score
 from adversarial_errors.experiments import environment_provenance
 from adversarial_errors.pairs import eligible_stabilizers, make_adversarial_pair
@@ -52,6 +51,12 @@ def _score_vectors(trace: np.ndarray, window: int) -> dict[str, np.ndarray]:
     scores.update({name: vector.group_scores[:, index] for index, name in enumerate(vector.group_names)})
     scores["composite"] = vector.composite
     return scores
+
+
+def _full_css_syndrome(code: Any, sector: str, binary_syndrome: np.ndarray) -> np.ndarray:
+    if sector == "x":
+        return np.concatenate([np.zeros(code.hx.shape[0], dtype=np.uint8), binary_syndrome])
+    return np.concatenate([binary_syndrome, np.zeros(code.hz.shape[0], dtype=np.uint8)])
 
 
 def _aggregate_summary(aggregate: dict[tuple[str, int, str], dict[str, Any]]) -> dict[str, Any]:
@@ -115,7 +120,7 @@ def _run_case(
             if key not in syndrome_indices:
                 syndrome_indices[key] = len(unique_binary)
                 unique_binary.append(np.asarray(pair.syndrome))
-                unique_full.append(pauli_syndrome(code.pauli_checks, pair.first))
+                unique_full.append(_full_css_syndrome(code, sector, pair.syndrome))
             trace_index = syndrome_indices[key]
             shard_index, trace_offset = divmod(trace_index, batch_size)
             support = tuple(sorted(pair.first_support + pair.complement_support))
@@ -291,7 +296,7 @@ def _run_case(
 
 def run(output: Path, *, batch_size: int = 128, limit: int | None = None) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=True)
-    codes = (four_dimensional_toric_code(2), x_cube_code(3))
+    codes = (four_dimensional_toric_code(2), x_cube_code(3), b1_lifted_product_code())
     case_summaries = [
         _run_case(output, code=code, sector=sector, batch_size=batch_size, limit=limit)
         for code in codes

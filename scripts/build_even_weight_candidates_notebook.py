@@ -116,7 +116,7 @@ for case in cases:
         labels.append(f"{case['code']} {case['sector'].upper()}\\n{decoder}")
         best_values.append(best['mean_directed_auroc']); composite_values.append(comp['mean_directed_auroc'])
 x=np.arange(len(labels)); width=.36
-fig,ax=plt.subplots(figsize=(12,4.8))
+fig,ax=plt.subplots(figsize=(max(12,1.25*len(labels)),4.8))
 ax.bar(x-width/2,best_values,width,label='best component',color='#2a9d8f')
 ax.bar(x+width/2,composite_values,width,label='composite vector',color='#6c5ce7')
 ax.axhline(.5,color='#888',lw=1,ls='--'); ax.set_ylim(.45,1.03); ax.set_ylabel('Mean directed AUROC')
@@ -132,7 +132,7 @@ for case in cases:
         rows.append(f"{case['code']} {case['sector'].upper()} / {decoder}")
         matrix.append([next(r['mean_directed_auroc'] for r in records if r['code']==case['code'] and r['sector']==case['sector'] and r['decoder']==decoder and r['window']==6 and r['score']==score) for score in all_scores])
 matrix=np.asarray(matrix)
-fig,ax=plt.subplots(figsize=(12,5.5)); im=ax.imshow(matrix,vmin=0,vmax=1,cmap='RdYlGn',aspect='auto')
+fig,ax=plt.subplots(figsize=(12,max(5.5,.6*len(rows)))); im=ax.imshow(matrix,vmin=0,vmax=1,cmap='RdYlGn',aspect='auto')
 ax.set_xticks(range(len(all_scores)),[s.replace('_','\\n') for s in all_scores],fontsize=8)
 ax.set_yticks(range(len(rows)),rows,fontsize=8)
 for i in range(matrix.shape[0]):
@@ -153,7 +153,7 @@ plt.tight_layout(); fig.savefig(FIGURES/'metric-map-window6.png',bbox_inches='ti
     support=np.fromstring(pair['stabilizer_support'],sep=' ',dtype=int)
     return pair, shard, offset, support
 
-fig,axes=plt.subplots(len(cases),2,figsize=(12,11),sharex=True)
+fig,axes=plt.subplots(len(cases),2,figsize=(12,2.75*len(cases)),sharex=True)
 for row,case in enumerate(cases):
     pair,shard,offset,support=first_pair_and_trace(case)
     n=shard['binary_llr'].shape[2]; outside=np.setdiff1d(np.arange(n),support)
@@ -170,7 +170,7 @@ plt.tight_layout(); fig.savefig(FIGURES/'representative-traces.png',bbox_inches=
         ),
         code(
             """# The requested |time-average| marginal, by physical qubit, for the same representative pairs.
-fig,axes=plt.subplots(len(cases),2,figsize=(12,10),sharey=False)
+fig,axes=plt.subplots(len(cases),2,figsize=(12,2.5*len(cases)),sharey=False)
 for row,case in enumerate(cases):
     pair,shard,offset,support=first_pair_and_trace(case)
     for col,decoder in enumerate(('binary','bp4')):

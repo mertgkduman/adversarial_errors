@@ -188,6 +188,60 @@ def x_cube_code(size: int = 3) -> CSSCode:
     return code
 
 
+def _circulant_polynomial(size: int, exponents: tuple[int, ...]) -> np.ndarray:
+    """Binary circulant representation of a polynomial modulo x**size - 1."""
+    result = np.zeros((size, size), dtype=np.uint8)
+    shift = _cyclic_shift(size)
+    for exponent in exponents:
+        result ^= np.linalg.matrix_power(shift, int(exponent) % size).astype(np.uint8)
+    return result
+
+
+def b1_lifted_product_code() -> CSSCode:
+    """Published B1 [[882,24,18<=d<=24]] quasi-cyclic GHP/LP code.
+
+    This is Appendix-B code B1 from Panteleev and Kalachev, Quantum 5,
+    585 (2021), with lift size 63, the published 7x7 monomial matrix A,
+    and B=(1+x+x^6)I_7.  Each X/Z generator has weight six.
+    """
+    lift = 63
+    block_count = 7
+    zero = np.zeros((lift, lift), dtype=np.uint8)
+    one = _circulant_polynomial(lift, (0,))
+    x27 = _circulant_polynomial(lift, (27,))
+    x54 = _circulant_polynomial(lift, (54,))
+    blocks: list[list[np.ndarray]] = []
+    for row in range(block_count):
+        block_row = [zero] * block_count
+        block_row[row] = x27
+        block_row[(row - 1) % block_count] = x54
+        block_row[(row - 2) % block_count] = one
+        blocks.append(block_row)
+    a = np.block(blocks).astype(np.uint8)
+    b = _circulant_polynomial(lift, (0, 1, 6))
+    diagonal_b = np.kron(np.eye(block_count, dtype=np.uint8), b)
+    hx = np.concatenate([a, diagonal_b], axis=1)
+    hz = np.concatenate([np.kron(np.eye(block_count, dtype=np.uint8), b.T), a.T], axis=1)
+    code = CSSCode(
+        name="b1-lifted-product-882",
+        hx=hx,
+        hz=hz,
+        metadata={
+            "family": "lifted-product",
+            "construction_name": "B1",
+            "lift": lift,
+            "distance_bounds": [18, 24],
+            "a_recipe": "7x7: A[r,r]=x^27; A[r,r-1]=x^54; A[r,r-2]=1 (indices mod 7)",
+            "b_recipe": "B=(1+x+x^6)I_7",
+            "recipe": "panteleev-kalachev-b1-v1",
+            "source": "arXiv:1904.02703v3 Appendix B, ghpc_3_3_N882_K24",
+        },
+    )
+    if (code.n, code.k) != (882, 24):
+        raise AssertionError(f"B1 recipe produced [[{code.n},{code.k}]], expected [[882,24]]")
+    return code
+
+
 def _cyclic_shift(size: int) -> np.ndarray:
     shift = np.zeros((size, size), dtype=np.uint8)
     for row in range(size):
@@ -249,6 +303,8 @@ def named_code(name: str, distance: int | None = None) -> CSSCode:
         return four_dimensional_toric_code(2 if distance is None else distance)
     if normalized in {"x-cube", "xcube"}:
         return x_cube_code(3 if distance is None else distance)
+    if normalized in {"b1", "b1-lifted-product", "lp-b1"}:
+        return b1_lifted_product_code()
     raise ValueError(f"unknown code {name!r}")
 
 

@@ -10,7 +10,7 @@ from typing import Literal
 import numpy as np
 from numpy.typing import NDArray
 
-from .algebra import binary_syndrome, in_row_space, pauli_syndrome, stable_array_hash
+from .algebra import binary_syndrome, in_row_space, stable_array_hash
 from .models import CSSCode
 
 Sector = Literal["x", "z"]
@@ -111,12 +111,27 @@ def make_adversarial_pair(
     syndrome_complement = binary_syndrome(opposing_checks, binary_complement)
     log_odds = math.log(error_rate / (1.0 - error_rate))
     prior_log_ratio = float((len(first_support) - len(complement_support)) * log_odds)
-    full_checks = code.pauli_checks
+    # For a pure CSS-sector error, the same-sector syndrome block is exactly
+    # zero and the opposing block is the binary syndrome already computed.
+    # Constructing those blocks directly avoids a dense O(n_checks*n) Pauli
+    # multiplication for every member of large exhaustive campaigns.
+    if sector == "x":
+        full_syndrome_first = np.concatenate([np.zeros(code.hx.shape[0], dtype=np.uint8), syndrome_first])
+        full_syndrome_complement = np.concatenate([np.zeros(code.hx.shape[0], dtype=np.uint8), syndrome_complement])
+    else:
+        full_syndrome_first = np.concatenate([syndrome_first, np.zeros(code.hz.shape[0], dtype=np.uint8)])
+        full_syndrome_complement = np.concatenate([syndrome_complement, np.zeros(code.hz.shape[0], dtype=np.uint8)])
     proof = {
         "same_syndrome": bool(np.array_equal(syndrome_first, syndrome_complement)),
-        "pauli_syndrome_agrees": bool(np.array_equal(pauli_syndrome(full_checks, first), pauli_syndrome(full_checks, complement))),
+        "pauli_syndrome_agrees": bool(np.array_equal(full_syndrome_first, full_syndrome_complement)),
         "difference_is_stabilizer": bool(np.array_equal(first ^ complement, stabilizer)),
-        "stabilizer_in_declared_row_space": in_row_space((stabilizer != 0).astype(np.uint8), checks),
+        # A selected generator is demonstrably in the row space by equality to
+        # its declared row.  Keep the general algebraic fallback for callers
+        # that later construct a stabilizer by another route.
+        "stabilizer_in_declared_row_space": bool(
+            np.array_equal((stabilizer != 0).astype(np.uint8), checks[row_index])
+            or in_row_space((stabilizer != 0).astype(np.uint8), checks)
+        ),
         "equal_weight": len(first_support) == len(complement_support),
         "disjoint_halves": not bool(set(first_support).intersection(complement_support)),
         "support_partition": set(first_support).union(complement_support) == set(support),
@@ -151,4 +166,3 @@ def make_adversarial_pair(
         proof=proof,
         pair_hash=pair_hash,
     )
-

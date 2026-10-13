@@ -3,6 +3,7 @@ import pytest
 
 from adversarial_errors.codes import (
     bb_code,
+    b1_lifted_product_code,
     color_code,
     four_dimensional_toric_code,
     standard_suite,
@@ -59,3 +60,17 @@ def test_candidate_code_check_sectors_have_expected_weights() -> None:
 def test_candidate_code_hashes_are_stable() -> None:
     assert four_dimensional_toric_code(2).matrix_hash == four_dimensional_toric_code(2).matrix_hash
     assert x_cube_code(3).matrix_hash == x_cube_code(3).matrix_hash
+
+
+def test_b1_lifted_product_parameters_and_regular_weights() -> None:
+    code = b1_lifted_product_code()
+    assert code.n == 882
+    assert code.k == 24
+    assert code.hx.shape == (441, 882)
+    assert code.hz.shape == (441, 882)
+    assert np.all(code.hx.sum(axis=1) == 6)
+    assert np.all(code.hz.sum(axis=1) == 6)
+    assert np.all(code.hx.sum(axis=0) == 3)
+    assert np.all(code.hz.sum(axis=0) == 3)
+    assert np.all((code.hx @ code.hz.T) % 2 == 0)
+    assert code.metadata["source"].endswith("ghpc_3_3_N882_K24")
