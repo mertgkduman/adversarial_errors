@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +17,21 @@ DISTANCE7 = ROOT / "results" / "distance7"
 DISTANCE11 = ROOT / "results" / "distance11"
 COLOR_CONTROLS = ROOT / "results" / "color_locality_controls"
 AFFINE_ENSEMBLE = ROOT / "results" / "affine_ensemble"
+LITERATURE = ROOT / "results" / "literature_diagnostics"
 OUTPUT = ROOT / "results" / "html-report-snapshot.json"
+
+LITERATURE_LABELS = {
+    "surface-toric-d3": "Surface toric d=3",
+    "surface-toric-d7": "Surface toric d=7",
+    "color-triangular-d3": "Color 6.6.6 d=3",
+    "color-triangular-d7": "Color 6.6.6 d=7",
+    "color-triangular-d11": "Color 6.6.6 d=11",
+    "bb-72": "BB [[72,12,6]]",
+    "gross-144": "Gross [[144,12,12]]",
+    "toric-4d-l2": "4D toric L=2",
+    "x-cube-l3": "X-cube L=3",
+    "b1-lifted-product-882": "B1 lifted product [[882,24]]",
+}
 
 
 def source_metadata(label: str, files: list[str], definitions: list[dict]) -> dict:
@@ -398,6 +413,100 @@ def main() -> None:
                                 }
                             )
 
+    literature_manifest_path = LITERATURE / "manifest.json"
+    if not literature_manifest_path.exists():
+        raise RuntimeError("literature diagnostics campaign is incomplete")
+    literature_manifest = json.loads(literature_manifest_path.read_text(encoding="utf-8"))
+    literature_code_rows: list[dict] = []
+    literature_summary_rows: list[dict] = []
+    literature_pair_rows: list[dict] = []
+    literature_score_rows: list[dict] = []
+    literature_source_files = [str(literature_manifest_path.relative_to(ROOT))]
+    metric_aliases = {
+        "signed_llr_accumulation": "signedAccumulation",
+        "probability_variation_tail20": "probabilityVariation",
+        "uncertainty_instability_tail20": "uncertaintyInstability",
+        "rewinding_score": "rewindingScore",
+        "message_sign_changes": "messageSignChanges",
+        "hard_decision_flip_count": "hardDecisionFlips",
+    }
+    for case in literature_manifest["cases"]:
+        name = case["code"]["name"]
+        case_dir = LITERATURE / name
+        summary_path = case_dir / "summary.json"
+        pairs_path = case_dir / "pairs.csv.gz"
+        metrics_path = case_dir / "metrics.csv.gz"
+        representative_path = case_dir / "representative.npz"
+        literature_source_files.extend(str(path.relative_to(ROOT)) for path in (summary_path, pairs_path, metrics_path, representative_path))
+        literature_code_rows.append(
+            {
+                "codeId": name,
+                "displayName": LITERATURE_LABELS[name],
+                "n": case["code"]["n"],
+                "k": case["code"]["k"],
+                "xChecks": case["code"]["x_checks"],
+                "zChecks": case["code"]["z_checks"],
+                "checkWeights": ", ".join(map(str, case["code"]["x_check_weights"])),
+                "eligibleStabilizers": case["eligible_stabilizers"],
+                "pairs": case["pairs"],
+                "uniqueSyndromes": case["unique_syndromes"],
+                "matrixHash": case["code"]["matrix_hash"],
+            }
+        )
+        for key, values in case["metric_summaries"].items():
+            decoder, metric = key.split("/", 1)
+            literature_summary_rows.append(
+                {
+                    "codeId": name,
+                    "displayName": LITERATURE_LABELS[name],
+                    "decoder": decoder,
+                    "metric": metric,
+                    "expectedDirection": values["expected_direction"],
+                    "instances": values["instances"],
+                    "meanRawAuroc": values["mean_raw_auroc"],
+                    "meanDirectedAuroc": values["mean_directed_auroc"],
+                    "medianDirectedAuroc": values["median_directed_auroc"],
+                    "q10DirectedAuroc": values["q10_directed_auroc"],
+                    "q90DirectedAuroc": values["q90_directed_auroc"],
+                    "meanRetentionAuroc": values["mean_retention_auroc"],
+                    "directionAgreementRate": values["direction_agreement_rate"],
+                    "meanPrecisionAtWeight": values["mean_precision_at_weight"],
+                    "strictRecoveryRate": values["strict_recovery_rate"],
+                    "medianSeparationMargin": values["median_separation_margin"],
+                }
+            )
+        with gzip.open(pairs_path, "rt", encoding="utf-8") as handle:
+            first_pair = next(csv.DictReader(handle))
+        support = {int(value) for value in first_pair["stabilizer_support"].split()}
+        first = {int(value) for value in first_pair["first_support"].split()}
+        with np.load(representative_path) as representative:
+            for qubit in range(case["code"]["n"]):
+                role = "first" if qubit in first else "complement" if qubit in support else "outside"
+                row = {"codeId": name, "qubit": qubit, "supportRole": role}
+                for decoder in ("binary", "bp4"):
+                    for metric, alias in metric_aliases.items():
+                        row[f"{decoder}{alias[0].upper()}{alias[1:]}"] = float(representative[f"{decoder}_{metric}"][qubit])
+                literature_score_rows.append(row)
+        pivot: dict[tuple[int, str], dict] = {}
+        with gzip.open(metrics_path, "rt", encoding="utf-8") as handle:
+            for metric_row in csv.DictReader(handle):
+                key = (int(metric_row["pair_index"]), metric_row["decoder"])
+                row = pivot.setdefault(
+                    key,
+                    {
+                        "codeId": name,
+                        "pairIndex": key[0],
+                        "decoder": key[1],
+                        "stabilizerIndex": int(metric_row["stabilizer_index"]),
+                        "splitIndex": int(metric_row["split_index"]),
+                        "checkWeight": int(metric_row["check_weight"]),
+                    },
+                )
+                alias = metric_aliases[metric_row["metric"]]
+                row[f"{alias}Auroc"] = float(metric_row["directed_auroc"])
+                row[f"{alias}Precision"] = float(metric_row["precision_at_weight"])
+            literature_pair_rows.extend(pivot.values())
+
     definitions = [
         {
             "label": "Mean absolute time-averaged marginal",
@@ -427,6 +536,10 @@ def main() -> None:
             "label": "Affine binary ensemble marginal",
             "definition": "Two distinct H matrices each append one validated weight-one splitter row with odd overlap on the selected stabilizer. BP runs on both using the injected representative's added syndrome bit; P(error=1) is averaged per qubit and iteration, then converted back to an LLR.",
             "formula": "LLR_ens = log((1 - mean_m P_m(error=1)) / mean_m P_m(error=1))",
+        },
+        {
+            "label": "Literature diagnostic ranking",
+            "definition": "Directed AUROC ranks the known full stabilizer support against all outside qubits. Signed accumulation is negated because low values are the published ambiguity signal; the other five scores rank high values first. Retention AUROC ignores direction and measures max(AUROC, 1-AUROC).",
         },
     ]
 
@@ -462,6 +575,22 @@ def main() -> None:
                 "rows": tail_rows,
                 "source": source_metadata("Per-qubit time-averaged marginals for each run's configured final diagnostic window", source_files, definitions),
             },
+            "literature_code_metadata": {
+                "rows": literature_code_rows,
+                "source": source_metadata("Validated exhaustive literature-diagnostic populations", literature_source_files, definitions),
+            },
+            "literature_metric_summary": {
+                "rows": literature_summary_rows,
+                "source": source_metadata("Cross-code exhaustive diagnostic ranking summaries", literature_source_files, definitions),
+            },
+            "literature_pair_results": {
+                "rows": literature_pair_rows,
+                "source": source_metadata("Complete per-pair directed AUROC and precision results", literature_source_files, definitions),
+            },
+            "literature_representative_scores": {
+                "rows": literature_score_rows,
+                "source": source_metadata("Per-qubit scores for the first exhaustive pair of each code", literature_source_files, definitions),
+            },
         },
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -477,6 +606,9 @@ def main() -> None:
                 "iteration_aggregates": len(aggregate_rows),
                 "trace_points": len(trace_rows),
                 "tail_marginals": len(tail_rows),
+                "literature_metric_summary": len(literature_summary_rows),
+                "literature_pair_results": len(literature_pair_rows),
+                "literature_representative_scores": len(literature_score_rows),
             },
             indent=2,
         )
