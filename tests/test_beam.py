@@ -166,3 +166,27 @@ def test_shared_root_policy_run_matches_independent_beam_runs() -> None:
         assert shared[selector].branches_evaluated == independent.branches_evaluated
         if independent.correction is not None:
             assert np.array_equal(shared[selector].correction, independent.correction)
+
+
+def test_uniform_min_sum_is_invariant_to_sub_half_channel_rate() -> None:
+    code = surface_code(3)
+    error = np.zeros(code.n, dtype=np.uint8)
+    error[[0, 1, 4]] = 1
+    syndrome = binary_syndrome(code.hz, error)
+    graph = prepare_binary_graph(code.hz)
+    results = []
+    for error_rate in (0.01, 0.05, 0.2):
+        result = run_prepared_binary_beam_search(
+            graph,
+            syndrome,
+            selector="signed_llr_accumulation",
+            config=BeamSearchConfig.paper_beam8(error_rate),
+        )
+        results.append(result)
+    reference = results[0]
+    for result in results[1:]:
+        assert result.syndrome_success == reference.syndrome_success
+        assert result.terminal_fixed == reference.terminal_fixed
+        assert result.branches_evaluated == reference.branches_evaluated
+        if reference.correction is not None:
+            assert np.array_equal(result.correction, reference.correction)

@@ -373,20 +373,47 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
     point_groups: dict[tuple[str, int], list[dict]] = defaultdict(list)
     for row in general_summaries:
         point_groups[(row["code_id"], row["rate_index"])].append(row)
-    saturated_points = 0
+    suppressed_points = 0
+    largest_suppressed_points = 0
+    largest_paper_suppressed_points = 0
     general_rate_audit = []
+    general_qualification_rows = []
     for case in general_manifest["cases"]:
         code_id = case["code"]["name"]
+        largest_rate_index = max(rate["rate_index"] for rate in case["rates"])
+        single_floor = case["single_error_floor"]
+        for attempt_index, attempt in enumerate(case["qualification"]):
+            general_qualification_rows.append(
+                {
+                    "codeId": code_id,
+                    "displayName": CODE_LABELS.get(code_id, code_id),
+                    "attempt": attempt_index + 1,
+                    "errorRate": attempt["error_rate"],
+                    "trials": attempt["trials"],
+                    "logicalFailures": attempt["logical_failures"],
+                    "logicalErrorRate": attempt["logical_error_rate"],
+                    "logicalToPhysicalRatio": attempt["logical_error_rate"] / attempt["error_rate"],
+                    "ci95Low": attempt["ci95_low"],
+                    "ci95High": attempt["ci95_high"],
+                    "ciUpperToPhysicalRatio": attempt["ci95_high"] / attempt["error_rate"],
+                    "qualified": attempt["qualified"],
+                    "bestPolicies": ", ".join(METRIC_LABELS[policy] for policy in attempt["best_policies"]),
+                    "decision": attempt["decision"],
+                }
+            )
         for rate in case["rates"]:
             point = point_groups[(code_id, rate["rate_index"])]
             operational = [row for row in point if row["policy"] in general_manifest["population"]["operational_decoders"]]
             best_failures = min(row["logical_failures"] for row in operational)
             winners = [METRIC_LABELS[row["policy"]] for row in operational if row["logical_failures"] == best_failures]
             best_rate = best_failures / rate["trials"]
-            saturated = best_rate >= 0.98
-            saturated_points += int(saturated)
+            best_suppressed = best_rate < rate["error_rate"]
+            suppressed_points += int(best_suppressed)
             paper = next(row for row in point if row["policy"] == "signed_llr_accumulation")
             leader = next(row for row in point if row["policy"] == "trained_leader")
+            is_largest = rate["rate_index"] == largest_rate_index
+            largest_suppressed_points += int(is_largest and best_suppressed)
+            largest_paper_suppressed_points += int(is_largest and paper["logical_error_rate"] < rate["error_rate"])
             general_rate_audit.append(
                 {
                     "codeId": code_id,
@@ -396,10 +423,17 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
                     "trials": rate["trials"],
                     "bestFailureCount": best_failures,
                     "bestLogicalErrorRate": best_rate,
+                    "bestLogicalToPhysicalRatio": best_rate / rate["error_rate"],
                     "bestPolicies": ", ".join(winners),
                     "paperLogicalErrorRate": paper["logical_error_rate"],
+                    "paperLogicalToPhysicalRatio": paper["logical_error_rate"] / rate["error_rate"],
                     "trainedLeaderLogicalErrorRate": leader["logical_error_rate"],
-                    "saturated": saturated,
+                    "bestSuppressed": best_suppressed,
+                    "paperSuppressed": paper["logical_error_rate"] < rate["error_rate"],
+                    "largestRate": is_largest,
+                    "noSuppressionException": case["no_suppression_exception"],
+                    "strictSuppressionPossibleAsPToZero": single_floor["strict_suppression_possible_as_p_to_zero"],
+                    "bestSingleErrorFailureCount": single_floor["best_single_error_failure_count"],
                     "stoppingPassed": best_failures >= general_manifest["population"]["failure_target_for_best_decoder"],
                 }
             )
@@ -479,7 +513,7 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
                 "displayName": CODE_LABELS.get(code_id, code_id),
                 "n": leader_rows[0]["n"],
                 "k": leader_rows[0]["k"],
-                "rates": ", ".join(f"{100 * row['errorRate']:.0f}%" for row in audit),
+                "rates": ", ".join(f"{100 * row['errorRate']:.3g}%" for row in audit),
                 "trials": len(leader_rows),
                 "trainedSelector": selector,
                 "trainedSelectorLabel": METRIC_LABELS[selector],
@@ -494,8 +528,22 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
             }
         )
 
+    audit_trial_keys: set[tuple[str, int, int]] = set()
+    trials_by_point: dict[tuple[str, int], list[int]] = defaultdict(list)
+    for code_id, rate_index, trial in general_grouped:
+        trials_by_point[(code_id, rate_index)].append(trial)
+    for (code_id, rate_index), trials in trials_by_point.items():
+        ordered = sorted(trials)
+        if len(ordered) <= 25:
+            selected = ordered
+        else:
+            selected = sorted({ordered[round(index * (len(ordered) - 1) / 24)] for index in range(25)})
+        audit_trial_keys.update((code_id, rate_index, trial) for trial in selected)
+
     general_trial_rows = []
     for row in general_runs:
+        if (row["code_id"], row["rate_index"], row["trial"]) not in audit_trial_keys:
+            continue
         general_trial_rows.append(
             {
                 **row,
@@ -517,10 +565,13 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
             "codeRatePoints": len(general_rate_audit),
             "pairedErrors": total_general_trials,
             "policyResults": len(general_runs),
+            "embeddedTrialRows": len(general_trial_rows),
             "minimumBestFailures": min(row["bestFailureCount"] for row in general_rate_audit),
             "maximumTrialsAtPoint": max(row["trials"] for row in general_rate_audit),
-            "saturatedPoints": saturated_points,
-            "informativePoints": len(general_rate_audit) - saturated_points,
+            "suppressedPoints": suppressed_points,
+            "largestSuppressedPoints": largest_suppressed_points,
+            "largestPaperSuppressedPoints": largest_paper_suppressed_points,
+            "noSuppressionExceptions": sum(case["no_suppression_exception"] for case in general_manifest["cases"]),
             "paperMacroLogicalErrorRate": paper_policy["macroLogicalErrorRate"],
             "trainedMacroLogicalErrorRate": trained_policy["macroLogicalErrorRate"],
             "trainedMinusPaperMacro": trained_policy["macroLogicalErrorRate"] - paper_policy["macroLogicalErrorRate"],
@@ -545,20 +596,22 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
         ],
         "filters": [
             "Independent binary X errors with perfect syndrome information (code-capacity noise).",
-            "Nineteen codes; three deterministic pilot-selected physical error rates per code.",
-            "Pilot samples are excluded from evaluation; all policies use identical paired errors.",
+            "Nineteen codes; three code-specific physical error rates below each empirical crossover.",
+            "Qualification samples are excluded from evaluation; all policies use identical paired errors.",
             "Each code-rate stream stops at the first common trial where every operational decoder has at least 50 logical failures.",
             "Paper beam8_230iters settings: min-sum BP, 30 initial iterations, 20 iterations per round, beam width 8, at most 10 rounds, first result.",
+            "Uniform min-sum priors are normalized to unit magnitude so sub-half channel rates differ only through sampled errors, as required by hard min-sum scale invariance.",
         ],
         "evidenceFlow": [
-            {"title": "Rate pilot", "detail": "Six excluded paper-policy trials at each candidate rate select three distinct code-specific operating points."},
+            {"title": "Rate qualification", "detail": "Candidates are scanned downward on excluded paired errors until the best operational decoder's 95% Wilson upper bound is below 80% of the physical rate."},
             {"title": "Paired adaptive evaluation", "detail": "Every policy sees the same deterministic error and syndrome; the common stopping rule is based on the best operational decoder."},
-            {"title": "Reviewed report", "detail": "All policy, code-rate, stopping-audit, and trial-level rows are recomputed from the stored result archive."},
+            {"title": "Reviewed report", "detail": "All policy, code-rate, qualification, and stopping summaries are recomputed from the complete stored archive; the HTML embeds a deterministic 25-trial audit sample per point."},
         ],
         "metricDefinitions": [
             *metric_definitions,
             {"label": "Logical error rate", "definition": "Fraction of injected errors whose returned correction differs by a nontrivial logical operator, or for which no syndrome-valid correction is returned."},
-            {"label": "Saturated point", "definition": "A code-rate point where even the best operational decoder has logical error rate at least 98%; retained but flagged as weak for policy discrimination."},
+            {"label": "Error suppression", "definition": "The observed logical error rate is strictly smaller than the physical error rate at that code-rate point."},
+            {"label": "Qualification", "definition": "The 95% Wilson upper confidence bound for the lowest-failure operational decoder is below 0.8 times the candidate physical error rate on an excluded sample."},
         ],
     }
     snapshot = {
@@ -581,6 +634,7 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
             "general_code_summary": {"rows": general_code_rows, "source": general_source},
             "general_rate_results": {"rows": general_rate_rows, "source": general_source},
             "general_stopping_audit": {"rows": general_rate_audit, "source": general_source},
+            "general_qualification": {"rows": general_qualification_rows, "source": general_source},
             "general_trial_results": {"rows": general_trial_rows, "source": general_source},
         },
         "metadata": {
@@ -603,7 +657,7 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, default=Path("results/beam_metric_comparison"))
-    parser.add_argument("--general-input", type=Path, default=Path("results/general_beam_performance"))
+    parser.add_argument("--general-input", type=Path, default=Path("results/general_beam_performance_suppression"))
     parser.add_argument("--output", type=Path, default=Path("results/beam-metric-report-snapshot.json"))
     args = parser.parse_args()
     build(args.input, args.general_input, args.output)

@@ -405,6 +405,10 @@ def _root_run(
     config: BeamSearchConfig,
 ) -> tuple[NDArray[np.float64], _MaskedRun]:
     prior = binary_channel_llr(config.error_rate, graph.variable_count)
+    if config.update_rule == "min_sum":
+        scale = float(np.max(np.abs(prior)))
+        if scale > 0.0:
+            prior = prior / scale
     return prior, _masked_bp(
         graph,
         target,
@@ -526,6 +530,10 @@ def run_prepared_binary_bp(
     if target.shape != (graph.check_count,):
         raise ValueError("syndrome does not match the prepared graph")
     prior = binary_channel_llr(config.error_rate, graph.variable_count)
+    if config.update_rule == "min_sum":
+        scale = float(np.max(np.abs(prior)))
+        if scale > 0.0:
+            prior = prior / scale
     run = _masked_bp(
         graph,
         target,
