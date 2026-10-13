@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-13 - Completed quick task 261013-090: Add all verified even-weight literature codes except SHYPS
+Last activity: 2026-10-13 - Completed quick task 261013-1mh: Compare diagnostic leaders as beam branch selectors
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -64,6 +64,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Preserve every tied maximum in cross-code winner maps and keep relative winner status separate from absolute AUROC strength.
 - Use rank-derived `[[1054,140,20]]` for the explicit symmetric LP Tanner matrix; its sector ranks do not support the earlier `[[1054,124,20]]` label.
 - Retain complete iteration traces for a deterministic representative pair and aggregate diagnostics for every pair when exhaustive campaign scale makes full trace retention impractical.
+- Use a disjoint pair-hash split when transferring support diagnostics into beam branching; support AUROC is a useful success signal but is not a search-efficiency objective.
+- Keep the Beam Search Decoder signed-LLR path-pruning score fixed when comparing branch selectors so branch choice is the controlled variable.
 
 ### Pending Todos
 
@@ -91,6 +93,7 @@ None.
 | 261012-v3d | Add per-metric literature diagnostic tabs with source settings and code context | 2026-10-12 | 5e425e3 | [261012-v3d](./quick/261012-v3d-add-one-literature-diagnostic-subtab-per/) |
 | 261012-wcu | Add a tie-aware best-diagnostic-by-code map under Literature diagnostics | 2026-10-12 | 9bfcf77 | [261012-wcu](./quick/261012-wcu-add-a-best-diagnostic-by-code-map-subtab/) |
 | 261013-090 | Add all verified even-weight literature codes except SHYPS | 2026-10-13 | 2965f6a | [261013-090](./quick/261013-090-add-all-verified-even-weight-literature-/) |
+| 261013-1mh | Compare diagnostic leaders as beam branch selectors and build a separate report | 2026-10-13 | 4a6fdb6 | [261013-1mh](./quick/261013-1mh-compare-beam-search-performance-when-bra/) |
 
 ## Deferred Items
 
