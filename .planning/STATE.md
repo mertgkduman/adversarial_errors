@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-12 - Completed quick task 261012-v3d: Add per-metric literature diagnostic tabs with source settings and code context
+Last activity: 2026-10-12 - Completed quick task 261012-wcu: Add a tie-aware best-diagnostic-by-code map to the Literature diagnostics report
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -61,6 +61,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Color d=3 reverses several literature-motivated directions; retain direction-free AUROC beside prescribed-direction AUROC rather than silently flipping the metric.
 - Label BP4 message-level diagnostics as CSS-sector adaptations, and label the MS-PI per-qubit sign-change aggregate as an adaptation of its published update trigger.
 - Keep literature-paper decoder tuning separate from this campaign's fixed experiment parameters; present it as source context rather than implying it was fitted here.
+- Preserve every tied maximum in cross-code winner maps and keep relative winner status separate from absolute AUROC strength.
 
 ### Pending Todos
 
@@ -86,6 +87,7 @@ None.
 | 261012-qlc | Add B1 lifted-product code and run exhaustive half-stabilizer BP/BP4 experiment | 2026-10-12 | b8c5ab3 | [261012-qlc](./quick/261012-qlc-add-b1-lifted-product-code-and-run-exhau/) |
 | 261012-uih | Evaluate six literature BP-dynamics diagnostics across every tested code | 2026-10-12 | ae5c1fb | [261012-uih](./quick/261012-uih-add-a-literature-diagnostics-chapter-and/) |
 | 261012-v3d | Add per-metric literature diagnostic tabs with source settings and code context | 2026-10-12 | 5e425e3 | [261012-v3d](./quick/261012-v3d-add-one-literature-diagnostic-subtab-per/) |
+| 261012-wcu | Add a tie-aware best-diagnostic-by-code map under Literature diagnostics | 2026-10-12 | 9bfcf77 | [261012-wcu](./quick/261012-wcu-add-a-best-diagnostic-by-code-map-subtab/) |
 
 ## Deferred Items
 
