@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-13 - Completed quick task 261013-war: Stress GB-254 branching with an earlier root and wider beam
+Last activity: 2026-10-14 - Completed quick task 261014-0pn: Validate the 4D-toric message-sign beam advantage across nine decreasing error rates
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -80,6 +80,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Use exact event-driven IID sampling for extremely low-rate beam campaigns only after exhaustively proving that every skipped low-weight error succeeds under every compared policy.
 - Do not infer beam-search gains from superior half-stabilizer support recovery alone: at the requested low rates X-cube exits with wrong-logical root corrections before branching, while GB-254 activates search but both signed LLR and message-sign selectors exhaust the beam budget identically.
 - For GB-254, a two-iteration root exposes branch-policy differences that 30-, 8-, and 4-iteration roots hide; under a width-32 beam, signed LLR accumulation beats message-sign changes at all three requested low rates despite message-sign changes leading half-stabilizer support diagnosis.
+- For 4D toric L=2 under paper beam8, message-sign branching beats signed LLR at all nine tested rates from 0.50% to 0.10% (475 rescues versus 211 regressions); diagnostic-to-decoder transfer remains code- and architecture-specific.
 
 ### Pending Todos
 
@@ -115,6 +116,7 @@ None.
 | 261013-upf | Add code-by-metric full-support and leading-qubit recovery grids to the HTML report | 2026-10-13 | 87f63bc | [261013-upf](./quick/261013-upf-add-code-by-metric-full-support-and-top-/) |
 | 261013-v78 | Compare low-rate X-cube and GB-254 beam selectors with 50 failures per policy and rate | 2026-10-13 | fe04906 | [261013-v78](./quick/261013-v78-compare-x-cube-hard-flip-and-gb-254-mess/) |
 | 261013-war | Stress GB-254 branching with an earlier root and wider beam | 2026-10-13 | e7e4a74 | [261013-war](./quick/261013-war-sweep-gb-254-beam-configurations-with-fe/) |
+| 261014-0pn | Validate 4D-toric message-sign beam advantage across nine decreasing error rates | 2026-10-14 | 80ccb1b | [261014-0pn](./quick/261014-0pn-run-a-high-statistics-4d-toric-l-2-messa/) |
 
 ## Deferred Items
 
@@ -125,6 +127,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-10-13
-Stopped at: Quick task 261013-war complete; formal Phase 1 remains ready to plan
+Last session: 2026-10-14
+Stopped at: Quick task 261014-0pn complete; formal Phase 1 remains ready to plan
 Resume file: None
