@@ -13,6 +13,8 @@ Determine when a diagnostic that localizes half-stabilizer degeneracy also impro
 - Run confirmation rates in the error-suppression regime and descend from the largest qualified rate.
 - Stratify selector outcomes by physical-error weight and syndrome class whenever stored evidence permits it.
 - Test 4D toric L=3 as a scale control for the strong L=2 result.
+- Treat adversarial and balanced challenge-set gains as mechanism evidence; promote a selector only after a fresh paired IID confirmation curve under the target channel.
+- Use paired rescue/regression counts and an exact paired test as the primary selector-comparison endpoint.
 
 ## Spikes
 

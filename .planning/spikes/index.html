@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnostic-to-beam transfer spikes</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0c1014; --panel:#141a20; --line:#2a343e; --text:#edf3f7; --muted:#9fb0bd; --good:#61d58a; --warn:#f5c15d; --bad:#ff7b72; --accent:#73b7ff; }
+    * { box-sizing:border-box } body { margin:0; background:radial-gradient(circle at 15% 0,#172533 0,transparent 35%),var(--bg); color:var(--text); font:15px/1.55 system-ui,sans-serif; }
+    main { width:min(1320px,calc(100% - 40px)); margin:0 auto; padding:48px 0 70px; }
+    h1 { font-size:clamp(32px,5vw,58px); line-height:1.02; margin:0 0 14px; max-width:900px; } h2 { margin:0 0 12px; font-size:20px; } p { color:var(--muted); }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.14em; font-weight:700; font-size:12px; }
+    .hero { margin-bottom:34px; } .hero p { max-width:880px; font-size:18px; }
+    .verdict { display:inline-flex; align-items:center; padding:5px 9px; border-radius:999px; font-size:12px; font-weight:750; letter-spacing:.04em; }
+    .valid { color:var(--good); background:#10291c; } .partial { color:var(--warn); background:#302611; } .invalid { color:var(--bad); background:#321817; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .card,.finding { background:linear-gradient(145deg,#172029,var(--panel)); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 15px 45px #0004; }
+    .card header { display:flex; justify-content:space-between; gap:15px; align-items:start; } .card p { min-height:68px; }
+    a { color:var(--accent); text-decoration:none; font-weight:650; } a:hover { text-decoration:underline; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .finding { margin-top:28px; } table { width:100%; border-collapse:collapse; margin-top:12px; } th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); } th { color:#c8d4dc; font-size:12px; text-transform:uppercase; letter-spacing:.06em; } td { font-variant-numeric:tabular-nums; }
+    .takeaway { border-left:3px solid var(--accent); padding-left:16px; color:#d9e4ea; }
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.card p{min-height:0}table{font-size:12px}}
+  </style>
+</head>
+<body><main>
+  <section class="hero">
+    <div class="eyebrow">GSD experiential spike · complete</div>
+    <h1>When does a degeneracy diagnostic improve beam decoding?</h1>
+    <p>Four ordered spikes separate localization quality, branch opportunity, path changes, adversarial-set outcomes, and IID decoding. The result is a transfer gate—and two important reversals.</p>
+  </section>
+  <section class="grid">
+    <article class="card"><header><h2>1 · Branch-opportunity gate</h2><span class="verdict valid">VALIDATED</span></header><p>A diagnostic lead matters only when the root fails, selectors choose different variables, and the resulting paths can change logical outcomes.</p><div class="links"><a href="001-branch-opportunity-transfer-gate/index.html">Open transfer map →</a></div></article>
+    <article class="card"><header><h2>2 · Balanced + hard-error screens</h2><span class="verdict partial">PARTIAL / VALIDATED</span></header><p>Uniform weight screens measure regressions; archived failure replay finds rare structured traps. Path disagreement alone rescued nothing on several codes.</p><div class="links"><a href="002-a-balanced-uniform-selector-screen/index.html">Balanced screen</a><a href="002-b-archived-failure-replay/index.html">Failure replay</a></div></article>
+    <article class="card"><header><h2>3 · 4D toric L=3 scale control</h2><span class="verdict invalid">INVALIDATED</span></header><p>Message sign did not remain the family winner. On double-half errors, rewinding was +37 net and significant; pure halves were too easy to discriminate.</p><div class="links"><a href="003-4d-toric-l3-scale-control/index.html">Pure halves</a><a href="003-4d-toric-l3-scale-control/double.html">Double halves</a></div></article>
+    <article class="card"><header><h2>4 · Paired IID confirmation</h2><span class="verdict invalid">INVALIDATED</span></header><p>Both challenge-selected candidates reversed on IID noise. BB-108 message sign and L=3 rewinding were significantly worse than signed LLR.</p><div class="links"><a href="004-paired-rate-curve-confirmation/index.html">Open rate curves →</a></div></article>
+  </section>
+  <section class="finding">
+    <h2>Confirmation ledger</h2>
+    <table><thead><tr><th>Cohort</th><th>Rates</th><th>Rescues</th><th>Regressions</th><th>Net</th><th>Paired p</th><th>Result</th></tr></thead><tbody>
+      <tr><td>4D toric L=2 · message sign</td><td>9</td><td>475</td><td>211</td><td style="color:var(--good)">+264</td><td>2.70×10⁻²⁴</td><td>Transfers</td></tr>
+      <tr><td>BB-108 · message sign</td><td>3</td><td>7</td><td>29</td><td style="color:var(--bad)">−22</td><td>0.000313</td><td>Reverses</td></tr>
+      <tr><td>4D toric L=3 · rewinding</td><td>3</td><td>38</td><td>72</td><td style="color:var(--bad)">−34</td><td>0.00153</td><td>Reverses</td></tr>
+    </tbody></table>
+    <p class="takeaway"><strong>Build signal:</strong> diagnostic and structured-error scores are mechanism probes, not deployment policy selectors. Require a fresh paired IID rate curve before changing the beam rule for a code.</p>
+  </section>
+</main></body></html>
