@@ -1,0 +1,47 @@
+[
+  {
+    "both_fail": 50,
+    "both_succeed": 298240363,
+    "code_id": "gb-254",
+    "discordant_trials": 0,
+    "error_rate": 0.001,
+    "leader_policy": "message_sign_changes",
+    "leader_regressions": 0,
+    "leader_rescues": 0,
+    "leader_win_fraction_among_discordant": null,
+    "net_rescues": 0,
+    "paired_exact_p_value": 1.0,
+    "rate_index": 0,
+    "trials": 298240413
+  },
+  {
+    "both_fail": 50,
+    "both_succeed": 5612538,
+    "code_id": "gb-254",
+    "discordant_trials": 0,
+    "error_rate": 0.0025,
+    "leader_policy": "message_sign_changes",
+    "leader_regressions": 0,
+    "leader_rescues": 0,
+    "leader_win_fraction_among_discordant": null,
+    "net_rescues": 0,
+    "paired_exact_p_value": 1.0,
+    "rate_index": 1,
+    "trials": 5612588
+  },
+  {
+    "both_fail": 50,
+    "both_succeed": 178020,
+    "code_id": "gb-254",
+    "discordant_trials": 0,
+    "error_rate": 0.005,
+    "leader_policy": "message_sign_changes",
+    "leader_regressions": 0,
+    "leader_rescues": 0,
+    "leader_win_fraction_among_discordant": null,
+    "net_rescues": 0,
+    "paired_exact_p_value": 1.0,
+    "rate_index": 2,
+    "trials": 178070
+  }
+]

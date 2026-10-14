@@ -1,0 +1,47 @@
+[
+  {
+    "both_fail": 50,
+    "both_succeed": 2374525,
+    "code_id": "x-cube-l3",
+    "discordant_trials": 0,
+    "error_rate": 0.0005,
+    "leader_policy": "hard_decision_flip_count",
+    "leader_regressions": 0,
+    "leader_rescues": 0,
+    "leader_win_fraction_among_discordant": null,
+    "net_rescues": 0,
+    "paired_exact_p_value": 1.0,
+    "rate_index": 0,
+    "trials": 2374575
+  },
+  {
+    "both_fail": 50,
+    "both_succeed": 515322,
+    "code_id": "x-cube-l3",
+    "discordant_trials": 0,
+    "error_rate": 0.001,
+    "leader_policy": "hard_decision_flip_count",
+    "leader_regressions": 0,
+    "leader_rescues": 0,
+    "leader_win_fraction_among_discordant": null,
+    "net_rescues": 0,
+    "paired_exact_p_value": 1.0,
+    "rate_index": 1,
+    "trials": 515372
+  },
+  {
+    "both_fail": 50,
+    "both_succeed": 150075,
+    "code_id": "x-cube-l3",
+    "discordant_trials": 0,
+    "error_rate": 0.002,
+    "leader_policy": "hard_decision_flip_count",
+    "leader_regressions": 0,
+    "leader_rescues": 0,
+    "leader_win_fraction_among_discordant": null,
+    "net_rescues": 0,
+    "paired_exact_p_value": 1.0,
+    "rate_index": 2,
+    "trials": 150125
+  }
+]

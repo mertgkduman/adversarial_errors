@@ -1,0 +1,359 @@
+{
+  "beam": {
+    "beam_width": 8,
+    "branch_selectors": {
+      "gb-254": "message_sign_changes",
+      "paper": "signed_llr_accumulation",
+      "x-cube-l3": "hard_decision_flip_count"
+    },
+    "clip": null,
+    "configuration_name": "beam8_230iters",
+    "error_rate": "fixed by code/rate point",
+    "initial_iterations": 30,
+    "iterations_per_round": 20,
+    "max_rounds": 10,
+    "path_pruning": "paper signed-LLR reliability sum for both branch selectors",
+    "update_rule": "min_sum",
+    "warm_start": "final error-to-detector messages from parent path"
+  },
+  "cases": [
+    {
+      "beam_configs": [
+        {
+          "beam_width": 8,
+          "clip": null,
+          "error_rate": 0.0005,
+          "initial_iterations": 30,
+          "iterations_per_round": 20,
+          "max_rounds": 10,
+          "update_rule": "min_sum"
+        },
+        {
+          "beam_width": 8,
+          "clip": null,
+          "error_rate": 0.001,
+          "initial_iterations": 30,
+          "iterations_per_round": 20,
+          "max_rounds": 10,
+          "update_rule": "min_sum"
+        },
+        {
+          "beam_width": 8,
+          "clip": null,
+          "error_rate": 0.002,
+          "initial_iterations": 30,
+          "iterations_per_round": 20,
+          "max_rounds": 10,
+          "update_rule": "min_sum"
+        }
+      ],
+      "code": {
+        "all_checks_even": true,
+        "k": 15,
+        "logical_pairs": 15,
+        "matrix_hash": "fdbaf8f27e2d2c89db08cebafb22a5c81cb9aa40c050d6ad4d455812902786a7",
+        "metadata": {
+          "family": "fracton",
+          "geometry": "periodic-x-cube",
+          "lattice_size": 3,
+          "qubits": "edges",
+          "recipe": "x-cube-edge-v1"
+        },
+        "n": 81,
+        "name": "x-cube-l3",
+        "rank_x": 20,
+        "rank_z": 46,
+        "x_check_weights": [
+          12
+        ],
+        "x_checks": 27,
+        "z_check_weights": [
+          4
+        ],
+        "z_checks": 81
+      },
+      "elapsed_seconds": 0.55571029195562,
+      "leader_policy": "hard_decision_flip_count",
+      "paired_shard": "shards/x-cube-l3.paired.json",
+      "rates": [
+        {
+          "cache_hit_rate_among_decoded_candidates": 0.22821350762527234,
+          "cache_hits": 419,
+          "decoded_candidate_trials": 1836,
+          "error_rate": 0.0005,
+          "failure_counts": {
+            "hard_decision_flip_count": 50,
+            "signed_llr_accumulation": 50
+          },
+          "rate_index": 0,
+          "safe_skipped_trials": 2372739,
+          "stopping_passed": true,
+          "trials": 2374575,
+          "unique_decode_wall_seconds": 0.09564129984937608,
+          "unique_syndromes": 1417
+        },
+        {
+          "cache_hit_rate_among_decoded_candidates": 0.18726355611601514,
+          "cache_hits": 297,
+          "decoded_candidate_trials": 1586,
+          "error_rate": 0.001,
+          "failure_counts": {
+            "hard_decision_flip_count": 50,
+            "signed_llr_accumulation": 50
+          },
+          "rate_index": 1,
+          "safe_skipped_trials": 513786,
+          "stopping_passed": true,
+          "trials": 515372,
+          "unique_decode_wall_seconds": 0.07973219407722354,
+          "unique_syndromes": 1289
+        },
+        {
+          "cache_hit_rate_among_decoded_candidates": 0.19090909090909092,
+          "cache_hits": 336,
+          "decoded_candidate_trials": 1760,
+          "error_rate": 0.002,
+          "failure_counts": {
+            "hard_decision_flip_count": 50,
+            "signed_llr_accumulation": 50
+          },
+          "rate_index": 2,
+          "safe_skipped_trials": 148365,
+          "stopping_passed": true,
+          "trials": 150125,
+          "unique_decode_wall_seconds": 0.08266501151956618,
+          "unique_syndromes": 1424
+        }
+      ],
+      "run_rows": 10364,
+      "safe_skip_validation": {
+        "all_proven_successful": true,
+        "beam_rate_used_for_validation": 0.001,
+        "elapsed_seconds": 0.7424738330300897,
+        "logical_failures_by_policy_and_weight": {
+          "hard_decision_flip_count": {
+            "0": 0,
+            "1": 0
+          },
+          "signed_llr_accumulation": {
+            "0": 0,
+            "1": 0
+          }
+        },
+        "maximum_weight": 1,
+        "min_sum_rate_invariance": "uniform min-sum priors are normalized to unit magnitude below p=0.5",
+        "supports_tested_by_weight": {
+          "0": 1,
+          "1": 81
+        },
+        "total_supports_tested": 82,
+        "workers": 8
+      },
+      "shard": "shards/x-cube-l3.csv.gz",
+      "summary_shard": "shards/x-cube-l3.summary.json"
+    },
+    {
+      "beam_configs": [
+        {
+          "beam_width": 8,
+          "clip": null,
+          "error_rate": 0.001,
+          "initial_iterations": 30,
+          "iterations_per_round": 20,
+          "max_rounds": 10,
+          "update_rule": "min_sum"
+        },
+        {
+          "beam_width": 8,
+          "clip": null,
+          "error_rate": 0.0025,
+          "initial_iterations": 30,
+          "iterations_per_round": 20,
+          "max_rounds": 10,
+          "update_rule": "min_sum"
+        },
+        {
+          "beam_width": 8,
+          "clip": null,
+          "error_rate": 0.005,
+          "initial_iterations": 30,
+          "iterations_per_round": 20,
+          "max_rounds": 10,
+          "update_rule": "min_sum"
+        }
+      ],
+      "code": {
+        "all_checks_even": true,
+        "k": 28,
+        "logical_pairs": 28,
+        "matrix_hash": "ab998282a57ed9f84c1f3b663c141df0218698d0e7a021b37f26f421718ad850",
+        "metadata": {
+          "a_exponents": [
+            0,
+            15,
+            20,
+            28,
+            66
+          ],
+          "b_exponents": [
+            0,
+            58,
+            59,
+            100,
+            121
+          ],
+          "distance_bounds": [
+            14,
+            20
+          ],
+          "family": "generalized-bicycle",
+          "lift": 127,
+          "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+          "source": "BP-SF Appendix A"
+        },
+        "n": 254,
+        "name": "gb-254",
+        "rank_x": 113,
+        "rank_z": 113,
+        "x_check_weights": [
+          10
+        ],
+        "x_checks": 127,
+        "z_check_weights": [
+          10
+        ],
+        "z_checks": 127
+      },
+      "elapsed_seconds": 73.36800404218957,
+      "leader_policy": "message_sign_changes",
+      "paired_shard": "shards/gb-254.paired.json",
+      "rates": [
+        {
+          "cache_hit_rate_among_decoded_candidates": 2.4030951866003412e-05,
+          "cache_hits": 1,
+          "decoded_candidate_trials": 41613,
+          "error_rate": 0.001,
+          "failure_counts": {
+            "message_sign_changes": 50,
+            "signed_llr_accumulation": 50
+          },
+          "rate_index": 0,
+          "safe_skipped_trials": 298198800,
+          "stopping_passed": true,
+          "trials": 298240413,
+          "unique_decode_wall_seconds": 15.612426950829104,
+          "unique_syndromes": 41612
+        },
+        {
+          "cache_hit_rate_among_decoded_candidates": 0.0,
+          "cache_hits": 0,
+          "decoded_candidate_trials": 22627,
+          "error_rate": 0.0025,
+          "failure_counts": {
+            "message_sign_changes": 50,
+            "signed_llr_accumulation": 50
+          },
+          "rate_index": 1,
+          "safe_skipped_trials": 5589961,
+          "stopping_passed": true,
+          "trials": 5612588,
+          "unique_decode_wall_seconds": 12.855408058967441,
+          "unique_syndromes": 22627
+        },
+        {
+          "cache_hit_rate_among_decoded_candidates": 0.0,
+          "cache_hits": 0,
+          "decoded_candidate_trials": 7146,
+          "error_rate": 0.005,
+          "failure_counts": {
+            "message_sign_changes": 50,
+            "signed_llr_accumulation": 50
+          },
+          "rate_index": 2,
+          "safe_skipped_trials": 170924,
+          "stopping_passed": true,
+          "trials": 178070,
+          "unique_decode_wall_seconds": 10.818597275065258,
+          "unique_syndromes": 7146
+        }
+      ],
+      "run_rows": 142772,
+      "safe_skip_validation": {
+        "all_proven_successful": true,
+        "beam_rate_used_for_validation": 0.001,
+        "elapsed_seconds": 88.21110108308494,
+        "logical_failures_by_policy_and_weight": {
+          "message_sign_changes": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "signed_llr_accumulation": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "maximum_weight": 3,
+        "min_sum_rate_invariance": "uniform min-sum priors are normalized to unit magnitude below p=0.5",
+        "supports_tested_by_weight": {
+          "0": 1,
+          "1": 254,
+          "2": 32131,
+          "3": 2699004
+        },
+        "total_supports_tested": 2731390,
+        "workers": 8
+      },
+      "shard": "shards/gb-254.csv.gz",
+      "summary_shard": "shards/gb-254.summary.json"
+    }
+  ],
+  "name": "exception-code-low-rate-beam-policy-comparison",
+  "paper": "https://arxiv.org/html/2512.07057v2",
+  "population": {
+    "code_rate_points": 6,
+    "codes": 2,
+    "failure_target_per_policy": 50,
+    "noise_model": "independent binary X errors; perfect syndrome (code capacity)",
+    "run_rows": 153136
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "eae87146238c1dd16a63150cb3a569846ea05d49",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "question": "Do code-specific half-stabilizer diagnostic leaders beat signed LLR accumulation as beam branch selectors on low-rate random errors?",
+  "sampling": {
+    "event_driven_sampling": "binomial weights are generated for every IID trial; supports are generated and decoded only above a code-specific exhaustively proven safe weight threshold",
+    "maximum_trials_per_code_rate": 2000000000,
+    "paired": true,
+    "rates": {
+      "gb-254": [
+        0.001,
+        0.0025,
+        0.005
+      ],
+      "x-cube-l3": [
+        0.0005,
+        0.001,
+        0.002
+      ]
+    },
+    "seed": 20261014,
+    "stopping": "first common trial at which both compared policies have at least the target number of logical failures",
+    "syndrome_cache": "deterministic decoder outputs cached by syndrome; logical success reevaluated for every sampled physical error",
+    "weight_stream_block_size": 1000000
+  },
+  "schema_version": 1
+}

@@ -138,7 +138,14 @@ def _source(label: str, files: list[str], metric_definitions: list[dict] | None 
     return source
 
 
-def build(input_dir: Path, general_dir: Path, output: Path) -> None:
+def build(
+    input_dir: Path,
+    general_dir: Path,
+    exception_dir: Path,
+    output: Path,
+    *,
+    build_status: str,
+) -> None:
     manifest = json.loads((input_dir / "manifest.json").read_text())
     summaries = json.loads((input_dir / "beam_summary.json").read_text())
     with gzip.open(input_dir / "beam_runs.csv.gz", "rt", newline="") as handle:
@@ -147,6 +154,14 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
     general_summaries = json.loads((general_dir / "general_summary.json").read_text())
     with gzip.open(general_dir / "general_runs.csv.gz", "rt", newline="") as handle:
         general_runs = [
+            {key: _parse(value) for key, value in row.items()}
+            for row in csv.DictReader(handle)
+        ]
+    exception_manifest = json.loads((exception_dir / "manifest.json").read_text())
+    exception_policy_summaries = json.loads((exception_dir / "policy_summary.json").read_text())
+    exception_paired_summaries = json.loads((exception_dir / "paired_summary.json").read_text())
+    with gzip.open(exception_dir / "runs.csv.gz", "rt", newline="") as handle:
+        exception_runs = [
             {key: _parse(value) for key, value in row.items()}
             for row in csv.DictReader(handle)
         ]
@@ -585,6 +600,142 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
         }
     ]
 
+    exception_policy_rows = []
+    exception_policy_lookup = {}
+    for row in exception_policy_summaries:
+        converted = {
+            "codeId": row["code_id"],
+            "displayName": CODE_LABELS.get(row["code_id"], row["code_id"]),
+            "rateIndex": row["rate_index"],
+            "errorRate": row["error_rate"],
+            "policy": row["policy"],
+            "metric": METRIC_LABELS[row["policy"]],
+            "policyRole": "Paper baseline" if row["policy_role"] == "paper" else "Code-specific diagnostic leader",
+            "trials": row["trials"],
+            "logicalFailures": row["logical_failures"],
+            "logicalErrorRate": row["logical_error_rate"],
+            "ci95Low": row["logical_error_ci95_low"],
+            "ci95High": row["logical_error_ci95_high"],
+            "logicalToPhysicalRatio": row["logical_to_physical_ratio"],
+            "syndromeFailures": row["syndrome_failures"],
+            "meanBranches": row["mean_branches"],
+            "decodedCandidateTrials": row["decoded_candidate_events"],
+            "candidateMeanBranches": row["candidate_mean_branches"],
+            "candidateP99Branches": row["candidate_p99_branches"],
+        }
+        exception_policy_rows.append(converted)
+        exception_policy_lookup[(row["code_id"], row["rate_index"], row["policy"])] = converted
+
+    exception_runs_by_trial: dict[tuple[str, int, int], dict[str, dict]] = defaultdict(dict)
+    for row in exception_runs:
+        exception_runs_by_trial[(row["code_id"], row["rate_index"], row["trial"])][row["policy"]] = row
+
+    exception_rate_rows = []
+    for paired in exception_paired_summaries:
+        code_id = paired["code_id"]
+        rate_index = paired["rate_index"]
+        leader_policy = paired["leader_policy"]
+        paper = exception_policy_lookup[(code_id, rate_index, "signed_llr_accumulation")]
+        leader = exception_policy_lookup[(code_id, rate_index, leader_policy)]
+        case = next(item for item in exception_manifest["cases"] if item["code"]["name"] == code_id)
+        rate_record = next(item for item in case["rates"] if item["rate_index"] == rate_index)
+        trial_groups = [
+            policies
+            for (trial_code, trial_rate, _), policies in exception_runs_by_trial.items()
+            if trial_code == code_id and trial_rate == rate_index
+        ]
+        active_search_trials = sum(
+            policies["signed_llr_accumulation"]["branches_evaluated"] > 0
+            for policies in trial_groups
+        )
+        branch_count_differences = sum(
+            len({policies["signed_llr_accumulation"]["branches_evaluated"], policies[leader_policy]["branches_evaluated"]}) > 1
+            for policies in trial_groups
+        )
+        failure_weights = Counter(
+            int(policies["signed_llr_accumulation"]["error_weight"])
+            for policies in trial_groups
+            if policies["signed_llr_accumulation"]["logical_failure"]
+        )
+        exception_rate_rows.append(
+            {
+                "codeId": code_id,
+                "displayName": CODE_LABELS.get(code_id, code_id),
+                "rateIndex": rate_index,
+                "errorRate": paired["error_rate"],
+                "leaderPolicy": leader_policy,
+                "leaderMetric": METRIC_LABELS[leader_policy],
+                "trials": paired["trials"],
+                "paperFailures": paper["logicalFailures"],
+                "leaderFailures": leader["logicalFailures"],
+                "paperLogicalErrorRate": paper["logicalErrorRate"],
+                "leaderLogicalErrorRate": leader["logicalErrorRate"],
+                "paperCi95Low": paper["ci95Low"],
+                "paperCi95High": paper["ci95High"],
+                "leaderCi95Low": leader["ci95Low"],
+                "leaderCi95High": leader["ci95High"],
+                "logicalToPhysicalRatio": paper["logicalToPhysicalRatio"],
+                "leaderRescues": paired["leader_rescues"],
+                "leaderRegressions": paired["leader_regressions"],
+                "discordantTrials": paired["discordant_trials"],
+                "pairedExactPValue": paired["paired_exact_p_value"],
+                "safeSkippedTrials": rate_record["safe_skipped_trials"],
+                "decodedCandidateTrials": rate_record["decoded_candidate_trials"],
+                "activeSearchTrials": active_search_trials,
+                "branchCountDifferences": branch_count_differences,
+                "failureWeights": ", ".join(f"w{weight}: {count}" for weight, count in sorted(failure_weights.items())),
+                "failureMode": (
+                    "Initial BP returned a syndrome-valid correction in the wrong logical coset; branching never ran."
+                    if code_id == "x-cube-l3"
+                    else "Initial BP failed the syndrome; both selectors exhausted the beam budget without a correction."
+                ),
+                "stoppingPassed": rate_record["stopping_passed"],
+            }
+        )
+
+    exception_validation_rows = []
+    for case in exception_manifest["cases"]:
+        validation = case["safe_skip_validation"]
+        exception_validation_rows.append(
+            {
+                "codeId": case["code"]["name"],
+                "displayName": CODE_LABELS.get(case["code"]["name"], case["code"]["name"]),
+                "n": case["code"]["n"],
+                "k": case["code"]["k"],
+                "leaderPolicy": case["leader_policy"],
+                "leaderMetric": METRIC_LABELS[case["leader_policy"]],
+                "safeMaximumWeight": validation["maximum_weight"],
+                "supportsTested": validation["total_supports_tested"],
+                "supportsByWeight": ", ".join(
+                    f"w{weight}: {count:,}"
+                    for weight, count in sorted(
+                        ((int(weight), count) for weight, count in validation["supports_tested_by_weight"].items())
+                    )
+                ),
+                "allSuccessful": validation["all_proven_successful"],
+                "elapsedSeconds": validation["elapsed_seconds"],
+            }
+        )
+
+    total_exception_trials = sum(row["trials"] for row in exception_paired_summaries)
+    exception_global_rows = [
+        {
+            "codes": exception_manifest["population"]["codes"],
+            "codeRatePoints": exception_manifest["population"]["code_rate_points"],
+            "pairedTrials": total_exception_trials,
+            "failureTargetPerPolicy": exception_manifest["population"]["failure_target_per_policy"],
+            "pointsPassingStopping": sum(row["stoppingPassed"] for row in exception_rate_rows),
+            "leaderRescues": sum(row["leaderRescues"] for row in exception_rate_rows),
+            "leaderRegressions": sum(row["leaderRegressions"] for row in exception_rate_rows),
+            "discordantTrials": sum(row["discordantTrials"] for row in exception_rate_rows),
+            "activeSearchTrials": sum(row["activeSearchTrials"] for row in exception_rate_rows),
+            "branchCountDifferences": sum(row["branchCountDifferences"] for row in exception_rate_rows),
+            "maximumTrialsAtPoint": max(row["trials"] for row in exception_rate_rows),
+            "safeSupportsExhaustivelyTested": sum(row["supportsTested"] for row in exception_validation_rows),
+            "decodedCandidateTrials": sum(row["decodedCandidateTrials"] for row in exception_rate_rows),
+        }
+    ]
+
     generated = datetime.now(UTC).isoformat()
     common_source = _source("Held-out beam-selector comparison", files, metric_definitions)
     general_source = {
@@ -614,12 +765,40 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
             {"label": "Qualification", "definition": "The 95% Wilson upper confidence bound for the lowest-failure operational decoder is below 0.8 times the candidate physical error rate on an excluded sample."},
         ],
     }
+    exception_source = {
+        "label": "Low-rate exception-code beam comparison",
+        "files": [
+            str(exception_dir / "manifest.json"),
+            str(exception_dir / "runs.csv.gz"),
+            str(exception_dir / "policy_summary.json"),
+            str(exception_dir / "paired_summary.json"),
+        ],
+        "filters": [
+            "X-cube L=3 at physical X rates 0.05%, 0.1%, and 0.2%; GB-254 at 0.1%, 0.25%, and 0.5%.",
+            "Independent binary X errors with perfect syndrome information; both selectors receive identical paired errors.",
+            "X-cube compares hard-decision flip count with signed LLR accumulation; GB-254 compares message sign changes with signed LLR accumulation.",
+            "Every point stops only after both compared policies have at least 50 logical failures.",
+            "Paper beam8_230iters min-sum settings and signed-LLR path pruning are held fixed; only the branch-variable selector changes.",
+            "Event-driven IID sampling skips only error weights proved successful by exhaustive enumeration for both policies.",
+        ],
+        "evidenceFlow": [
+            {"title": "Exhaustive safe-weight proof", "detail": "All errors through weight 1 on X-cube and through weight 3 on GB-254 are decoded under both policies; only zero-failure strata may be skipped in bulk."},
+            {"title": "Exact IID stream", "detail": "A binomial weight is generated for every trial. Above the proven-safe threshold, a uniformly random support is generated and both beam selectors decode the identical syndrome."},
+            {"title": "Common stopping rule", "detail": "Sampling continues in order until both policies have at least 50 logical failures; Wilson intervals and paired rescue/regression counts use the complete IID trial count."},
+        ],
+        "metricDefinitions": [
+            *metric_definitions,
+            {"label": "Leader rescue", "definition": "The code-specific selector succeeds on a paired error where signed LLR accumulation fails."},
+            {"label": "Leader regression", "definition": "The code-specific selector fails on a paired error where signed LLR accumulation succeeds."},
+            {"label": "Decoded candidate", "definition": "A sampled trial above the exhaustively proven safe-weight threshold; these are the only trials requiring an explicit decoder call."},
+        ],
+    }
     snapshot = {
         "surface": "report",
         "title": "From half-stabilizer diagnosis to general beam decoding",
         "generatedAt": generated,
         "status": "reviewed",
-        "buildStatus": "complete",
+        "buildStatus": build_status,
         "filters": [],
         "report": {"asOf": datetime.now(UTC).date().isoformat()},
         "queries": {
@@ -636,6 +815,10 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
             "general_stopping_audit": {"rows": general_rate_audit, "source": general_source},
             "general_qualification": {"rows": general_qualification_rows, "source": general_source},
             "general_trial_results": {"rows": general_trial_rows, "source": general_source},
+            "exception_global_summary": {"rows": exception_global_rows, "source": exception_source},
+            "exception_rate_results": {"rows": exception_rate_rows, "source": exception_source},
+            "exception_policy_results": {"rows": exception_policy_rows, "source": exception_source},
+            "exception_validation": {"rows": exception_validation_rows, "source": exception_source},
         },
         "metadata": {
             "question": manifest["question"],
@@ -648,6 +831,11 @@ def build(input_dir: Path, general_dir: Path, output: Path) -> None:
                 "rateSelection": general_manifest["rate_selection"],
                 "sampling": general_manifest["sampling"],
             },
+            "exception": {
+                "question": exception_manifest["question"],
+                "beam": exception_manifest["beam"],
+                "sampling": exception_manifest["sampling"],
+            },
         },
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -658,9 +846,21 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=Path, default=Path("results/beam_metric_comparison"))
     parser.add_argument("--general-input", type=Path, default=Path("results/general_beam_performance_suppression"))
+    parser.add_argument("--exception-input", type=Path, default=Path("results/exception_beam_performance"))
     parser.add_argument("--output", type=Path, default=Path("results/beam-metric-report-snapshot.json"))
+    parser.add_argument("--mirror-output", type=Path)
+    parser.add_argument("--build-status", choices=("updating", "complete"), default="complete")
     args = parser.parse_args()
-    build(args.input, args.general_input, args.output)
+    build(
+        args.input,
+        args.general_input,
+        args.exception_input,
+        args.output,
+        build_status=args.build_status,
+    )
+    if args.mirror_output is not None:
+        args.mirror_output.parent.mkdir(parents=True, exist_ok=True)
+        args.mirror_output.write_bytes(args.output.read_bytes())
 
 
 if __name__ == "__main__":
