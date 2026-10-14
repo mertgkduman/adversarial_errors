@@ -1,0 +1,7 @@
+sector,policy,cases,logical_failures,active_searches,path_differences,rescues_vs_signed,regressions_vs_signed,net_rescues_vs_signed,discordant_outcomes,exact_p_value,mean_branches
+x,signed_llr_accumulation,1024,69,745,0,0,0,0,0,1.0,2.705078125
+x,message_sign_changes,1024,66,745,679,33,30,3,63,0.8013064925040662,2.271484375
+x,rewinding_score,1024,50,745,607,43,24,19,67,0.027119992403126347,2.283203125
+z,signed_llr_accumulation,1024,60,723,0,0,0,0,0,1.0,2.5810546875
+z,message_sign_changes,1024,56,723,665,30,26,4,56,0.6888797607233396,2.318359375
+z,rewinding_score,1024,42,723,559,37,19,18,56,0.022241389472860112,2.2548828125

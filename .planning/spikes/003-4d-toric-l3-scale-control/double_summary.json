@@ -1,0 +1,102 @@
+{
+  "manifest": {
+    "seed": 2026101403,
+    "cases_per_sector": 1024,
+    "paired_errors": 2048,
+    "run_rows": 6144,
+    "selectors": [
+      "signed_llr_accumulation",
+      "message_sign_changes",
+      "rewinding_score"
+    ],
+    "error_weight": 6,
+    "sampling": "uniform deterministic pairs of disjoint stabilizers and canonical halves",
+    "elapsed_seconds": 37.18031974998303
+  },
+  "rows": [
+    {
+      "sector": "x",
+      "policy": "signed_llr_accumulation",
+      "cases": 1024,
+      "logical_failures": 69,
+      "active_searches": 745,
+      "path_differences": 0,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "discordant_outcomes": 0,
+      "exact_p_value": 1.0,
+      "mean_branches": 2.705078125
+    },
+    {
+      "sector": "x",
+      "policy": "message_sign_changes",
+      "cases": 1024,
+      "logical_failures": 66,
+      "active_searches": 745,
+      "path_differences": 679,
+      "rescues_vs_signed": 33,
+      "regressions_vs_signed": 30,
+      "net_rescues_vs_signed": 3,
+      "discordant_outcomes": 63,
+      "exact_p_value": 0.8013064925040662,
+      "mean_branches": 2.271484375
+    },
+    {
+      "sector": "x",
+      "policy": "rewinding_score",
+      "cases": 1024,
+      "logical_failures": 50,
+      "active_searches": 745,
+      "path_differences": 607,
+      "rescues_vs_signed": 43,
+      "regressions_vs_signed": 24,
+      "net_rescues_vs_signed": 19,
+      "discordant_outcomes": 67,
+      "exact_p_value": 0.027119992403126347,
+      "mean_branches": 2.283203125
+    },
+    {
+      "sector": "z",
+      "policy": "signed_llr_accumulation",
+      "cases": 1024,
+      "logical_failures": 60,
+      "active_searches": 723,
+      "path_differences": 0,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "discordant_outcomes": 0,
+      "exact_p_value": 1.0,
+      "mean_branches": 2.5810546875
+    },
+    {
+      "sector": "z",
+      "policy": "message_sign_changes",
+      "cases": 1024,
+      "logical_failures": 56,
+      "active_searches": 723,
+      "path_differences": 665,
+      "rescues_vs_signed": 30,
+      "regressions_vs_signed": 26,
+      "net_rescues_vs_signed": 4,
+      "discordant_outcomes": 56,
+      "exact_p_value": 0.6888797607233396,
+      "mean_branches": 2.318359375
+    },
+    {
+      "sector": "z",
+      "policy": "rewinding_score",
+      "cases": 1024,
+      "logical_failures": 42,
+      "active_searches": 723,
+      "path_differences": 559,
+      "rescues_vs_signed": 37,
+      "regressions_vs_signed": 19,
+      "net_rescues_vs_signed": 18,
+      "discordant_outcomes": 56,
+      "exact_p_value": 0.022241389472860112,
+      "mean_branches": 2.2548828125
+    }
+  ]
+}

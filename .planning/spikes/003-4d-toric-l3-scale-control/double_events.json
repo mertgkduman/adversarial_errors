@@ -1,0 +1,136 @@
+[
+  {
+    "timestamp": "2026-10-14T07:48:27.996559+00:00",
+    "category": "sector_start",
+    "sector": "x",
+    "cases": 1024
+  },
+  {
+    "timestamp": "2026-10-14T07:48:30.139693+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 128
+  },
+  {
+    "timestamp": "2026-10-14T07:48:33.020526+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 256
+  },
+  {
+    "timestamp": "2026-10-14T07:48:35.426694+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 384
+  },
+  {
+    "timestamp": "2026-10-14T07:48:37.748286+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 512
+  },
+  {
+    "timestamp": "2026-10-14T07:48:39.324203+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 640
+  },
+  {
+    "timestamp": "2026-10-14T07:48:41.584521+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 768
+  },
+  {
+    "timestamp": "2026-10-14T07:48:43.958600+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 896
+  },
+  {
+    "timestamp": "2026-10-14T07:48:45.680113+00:00",
+    "category": "progress",
+    "sector": "x",
+    "cases_completed": 1024
+  },
+  {
+    "timestamp": "2026-10-14T07:48:45.680141+00:00",
+    "category": "sector_complete",
+    "sector": "x"
+  },
+  {
+    "timestamp": "2026-10-14T07:48:45.688234+00:00",
+    "category": "sector_start",
+    "sector": "z",
+    "cases": 1024
+  },
+  {
+    "timestamp": "2026-10-14T07:48:47.503982+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 128
+  },
+  {
+    "timestamp": "2026-10-14T07:48:50.264243+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 256
+  },
+  {
+    "timestamp": "2026-10-14T07:48:52.504659+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 384
+  },
+  {
+    "timestamp": "2026-10-14T07:48:54.814329+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 512
+  },
+  {
+    "timestamp": "2026-10-14T07:48:57.079097+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 640
+  },
+  {
+    "timestamp": "2026-10-14T07:48:58.947006+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 768
+  },
+  {
+    "timestamp": "2026-10-14T07:49:01.248264+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 896
+  },
+  {
+    "timestamp": "2026-10-14T07:49:02.936544+00:00",
+    "category": "progress",
+    "sector": "z",
+    "cases_completed": 1024
+  },
+  {
+    "timestamp": "2026-10-14T07:49:02.936569+00:00",
+    "category": "sector_complete",
+    "sector": "z"
+  },
+  {
+    "timestamp": "2026-10-14T07:49:02.980522+00:00",
+    "category": "complete",
+    "seed": 2026101403,
+    "cases_per_sector": 1024,
+    "paired_errors": 2048,
+    "run_rows": 6144,
+    "selectors": [
+      "signed_llr_accumulation",
+      "message_sign_changes",
+      "rewinding_score"
+    ],
+    "error_weight": 6,
+    "sampling": "uniform deterministic pairs of disjoint stabilizers and canonical halves",
+    "elapsed_seconds": 37.18031974998303
+  }
+]

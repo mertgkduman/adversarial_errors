@@ -1,0 +1,122 @@
+{
+  "manifest": {
+    "code": {
+      "name": "toric-4d-l3",
+      "n": 486,
+      "k": 6,
+      "rank_x": 240,
+      "rank_z": 240,
+      "x_checks": 324,
+      "z_checks": 324,
+      "all_checks_even": true,
+      "x_check_weights": [
+        6
+      ],
+      "z_check_weights": [
+        6
+      ],
+      "matrix_hash": "39684e1d97cb7e8a5b0d083779a23ef9bca0566bcb0ed4e5383fb6eb3d427eae",
+      "logical_pairs": 6,
+      "metadata": {
+        "family": "toric",
+        "geometry": "periodic-4d-hypercubic",
+        "lattice_size": 3,
+        "qubits": "plaquettes",
+        "recipe": "4d-toric-plaquette-v1"
+      }
+    },
+    "selectors": [
+      "signed_llr_accumulation",
+      "message_sign_changes",
+      "rewinding_score"
+    ],
+    "sectors": 2,
+    "stabilizers_per_sector": 324,
+    "canonical_halves_per_stabilizer": 10,
+    "paired_errors": 6480,
+    "run_rows": 19440,
+    "beam": {
+      "initial_iterations": 30,
+      "iterations_per_round": 20,
+      "beam_width": 8,
+      "max_rounds": 10,
+      "path_pruning": "signed_llr_accumulation",
+      "error_rate": 0.05
+    },
+    "elapsed_seconds": 30.86751916608773
+  },
+  "rows": [
+    {
+      "sector": "x",
+      "policy": "message_sign_changes",
+      "pairs": 3240,
+      "logical_failures": 0,
+      "active_searches": 3240,
+      "path_differences": 1944,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "mean_branches": 1.0
+    },
+    {
+      "sector": "x",
+      "policy": "rewinding_score",
+      "pairs": 3240,
+      "logical_failures": 0,
+      "active_searches": 3240,
+      "path_differences": 1944,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "mean_branches": 1.0
+    },
+    {
+      "sector": "x",
+      "policy": "signed_llr_accumulation",
+      "pairs": 3240,
+      "logical_failures": 0,
+      "active_searches": 3240,
+      "path_differences": 0,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "mean_branches": 1.0
+    },
+    {
+      "sector": "z",
+      "policy": "message_sign_changes",
+      "pairs": 3240,
+      "logical_failures": 0,
+      "active_searches": 3240,
+      "path_differences": 1944,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "mean_branches": 1.0
+    },
+    {
+      "sector": "z",
+      "policy": "rewinding_score",
+      "pairs": 3240,
+      "logical_failures": 0,
+      "active_searches": 3240,
+      "path_differences": 1944,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "mean_branches": 1.0
+    },
+    {
+      "sector": "z",
+      "policy": "signed_llr_accumulation",
+      "pairs": 3240,
+      "logical_failures": 0,
+      "active_searches": 3240,
+      "path_differences": 0,
+      "rescues_vs_signed": 0,
+      "regressions_vs_signed": 0,
+      "net_rescues_vs_signed": 0,
+      "mean_branches": 1.0
+    }
+  ]
+}

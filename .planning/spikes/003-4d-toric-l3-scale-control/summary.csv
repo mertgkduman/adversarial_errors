@@ -1,0 +1,7 @@
+sector,policy,pairs,logical_failures,active_searches,path_differences,rescues_vs_signed,regressions_vs_signed,net_rescues_vs_signed,mean_branches
+x,message_sign_changes,3240,0,3240,1944,0,0,0,1.0
+x,rewinding_score,3240,0,3240,1944,0,0,0,1.0
+x,signed_llr_accumulation,3240,0,3240,0,0,0,0,1.0
+z,message_sign_changes,3240,0,3240,1944,0,0,0,1.0
+z,rewinding_score,3240,0,3240,1944,0,0,0,1.0
+z,signed_llr_accumulation,3240,0,3240,0,0,0,0,1.0

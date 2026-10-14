@@ -1,0 +1,230 @@
+[
+  {
+    "timestamp": "2026-10-14T07:45:39.673195+00:00",
+    "category": "sector_start",
+    "detail": "Started sector",
+    "sector": "x",
+    "stabilizers": 324
+  },
+  {
+    "timestamp": "2026-10-14T07:45:40.715450+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 25,
+    "rows": 750
+  },
+  {
+    "timestamp": "2026-10-14T07:45:41.761589+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 50,
+    "rows": 1500
+  },
+  {
+    "timestamp": "2026-10-14T07:45:42.847490+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 75,
+    "rows": 2250
+  },
+  {
+    "timestamp": "2026-10-14T07:45:43.960136+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 100,
+    "rows": 3000
+  },
+  {
+    "timestamp": "2026-10-14T07:45:45.068450+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 125,
+    "rows": 3750
+  },
+  {
+    "timestamp": "2026-10-14T07:45:46.176596+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 150,
+    "rows": 4500
+  },
+  {
+    "timestamp": "2026-10-14T07:45:47.290869+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 175,
+    "rows": 5250
+  },
+  {
+    "timestamp": "2026-10-14T07:45:48.366907+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 200,
+    "rows": 6000
+  },
+  {
+    "timestamp": "2026-10-14T07:45:49.449713+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 225,
+    "rows": 6750
+  },
+  {
+    "timestamp": "2026-10-14T07:45:50.539881+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 250,
+    "rows": 7500
+  },
+  {
+    "timestamp": "2026-10-14T07:45:51.631112+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 275,
+    "rows": 8250
+  },
+  {
+    "timestamp": "2026-10-14T07:45:52.757118+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "x",
+    "stabilizers_completed": 300,
+    "rows": 9000
+  },
+  {
+    "timestamp": "2026-10-14T07:45:53.815278+00:00",
+    "category": "sector_complete",
+    "detail": "Completed sector",
+    "sector": "x",
+    "elapsed_seconds": 14.141757874982432
+  },
+  {
+    "timestamp": "2026-10-14T07:45:53.816633+00:00",
+    "category": "sector_start",
+    "detail": "Started sector",
+    "sector": "z",
+    "stabilizers": 324
+  },
+  {
+    "timestamp": "2026-10-14T07:45:54.929114+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 25,
+    "rows": 10470
+  },
+  {
+    "timestamp": "2026-10-14T07:45:56.044148+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 50,
+    "rows": 11220
+  },
+  {
+    "timestamp": "2026-10-14T07:45:57.144243+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 75,
+    "rows": 11970
+  },
+  {
+    "timestamp": "2026-10-14T07:45:58.275354+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 100,
+    "rows": 12720
+  },
+  {
+    "timestamp": "2026-10-14T07:45:59.374394+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 125,
+    "rows": 13470
+  },
+  {
+    "timestamp": "2026-10-14T07:46:00.478726+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 150,
+    "rows": 14220
+  },
+  {
+    "timestamp": "2026-10-14T07:46:01.576535+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 175,
+    "rows": 14970
+  },
+  {
+    "timestamp": "2026-10-14T07:46:02.680202+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 200,
+    "rows": 15720
+  },
+  {
+    "timestamp": "2026-10-14T07:46:03.811700+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 225,
+    "rows": 16470
+  },
+  {
+    "timestamp": "2026-10-14T07:46:04.918877+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 250,
+    "rows": 17220
+  },
+  {
+    "timestamp": "2026-10-14T07:46:06.032819+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 275,
+    "rows": 17970
+  },
+  {
+    "timestamp": "2026-10-14T07:46:07.132742+00:00",
+    "category": "progress",
+    "detail": "Completed generator block",
+    "sector": "z",
+    "stabilizers_completed": 300,
+    "rows": 18720
+  },
+  {
+    "timestamp": "2026-10-14T07:46:08.177886+00:00",
+    "category": "sector_complete",
+    "detail": "Completed sector",
+    "sector": "z",
+    "elapsed_seconds": 14.361125082941726
+  },
+  {
+    "timestamp": "2026-10-14T07:46:08.411976+00:00",
+    "category": "complete",
+    "detail": "Completed L=3 scale control",
+    "paired_errors": 6480,
+    "run_rows": 19440,
+    "elapsed_seconds": 30.86751916608773
+  }
+]
