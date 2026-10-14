@@ -1,6 +1,6 @@
 ---
 quick_id: 261013-war
-status: in_progress
+status: complete
 description: Sweep GB-254 beam configurations with fewer root iterations and wider beams to distinguish message-sign changes from signed LLR accumulation
 ---
 
@@ -12,11 +12,11 @@ Determine whether moving the GB-254 branch point earlier and widening the beam s
 
 ## Tasks
 
-- [ ] Build a deterministic, paired GB-254 challenge set and sweep shorter pre-branch BP windows with wider beams while holding all other decoder settings fixed.
-- [ ] Select the configuration by a predeclared policy-discordance rule and validate any event-driven safe-weight shortcut exhaustively.
-- [ ] Run paired low-rate campaigns at 0.1%, 0.25%, and 0.5% until both policies have at least 50 logical errors, with identical sampled errors.
-- [ ] Add configuration, screening, validation, and low-rate results to a dedicated report subtab and regenerate the offline HTML.
-- [ ] Verify calculations, tests, report rendering, and artifact hashes; record the outcome in SUMMARY.md.
+- [x] Build a deterministic, paired GB-254 challenge set and sweep shorter pre-branch BP windows with wider beams while holding all other decoder settings fixed.
+- [x] Select the configuration by a predeclared policy-discordance rule and validate any event-driven safe-weight shortcut exhaustively.
+- [x] Run paired low-rate campaigns at 0.1%, 0.25%, and 0.5% until both policies have at least 50 logical errors, with identical sampled errors.
+- [x] Add configuration, screening, validation, and low-rate results to a dedicated report subtab and regenerate the offline HTML.
+- [x] Verify calculations, tests, report rendering, and artifact hashes; record the outcome in SUMMARY.md.
 
 ## Scientific controls
 
