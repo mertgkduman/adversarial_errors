@@ -5,6 +5,7 @@ from adversarial_errors.diagnostics import (
     bp4_sector_llr,
     build_marginal_diagnostic_vector,
     diagnose_scalar_trace,
+    evaluate_top_one_support,
     literature_marginal_scores,
     marginal_dynamics_features,
     rank_support_score,
@@ -77,6 +78,28 @@ def test_support_ranking_ties_receive_half_credit() -> None:
     assert ranking.precision_at_support_size == 0.5
     assert ranking.auroc == 0.5
     assert not ranking.strict_separation
+
+
+def test_top_one_support_reports_index_and_tie_interpretations() -> None:
+    result = evaluate_top_one_support([2.0, 1.0, 2.0, 0.0], [2, 3])
+    assert result.first_index == 0
+    assert not result.deterministic_hit
+    assert result.tied_first_indices == (0, 2)
+    assert result.tied_first_size == 2
+    assert result.tied_support_size == 1
+    assert result.any_tied_hit
+    assert not result.all_tied_hit
+    assert result.fractional_tie_hit == 0.5
+    assert result.chance_hit_rate == 0.5
+
+
+def test_top_one_support_rejects_invalid_inputs() -> None:
+    with np.testing.assert_raises(ValueError):
+        evaluate_top_one_support([], [0])
+    with np.testing.assert_raises(ValueError):
+        evaluate_top_one_support([1.0], [1])
+    with np.testing.assert_raises(ValueError):
+        evaluate_top_one_support([1.0], [0], tolerance=-1.0)
 
 
 def test_marginal_vector_encodes_period_two_support_without_labels() -> None:

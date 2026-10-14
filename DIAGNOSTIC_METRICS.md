@@ -222,6 +222,30 @@ Strict recovery requires \(\Delta>10^{-12}\). This is stronger than AUROC 1 up t
 
 The evaluation also records support mean, outside mean, support minimum, outside maximum, and the top-ranked qubit indices. These explain why a score can have a good average AUROC but still fail complete support recovery.
 
+### Top-1 support recovery
+
+For a directed score, the top-1 indicator asks only whether the first-ranked
+qubit belongs to the full degeneracy support:
+
+\[
+H_1=\mathbf 1\!\left[\operatorname*{arg\,max}_i s_i\in S\right].
+\]
+
+The deterministic project ordering breaks exact score ties by increasing qubit
+index. Because this can make a metric look better or worse solely from qubit
+numbering, the exhaustive campaign also records:
+
+- **fractional tie credit:** support members among the tied leaders divided by
+  the total tied leaders, equivalent to expected success under random
+  tie-breaking;
+- **any-tied success:** at least one tied leader is in the support;
+- **all-tied success:** every tied leader is in the support;
+- **chance rate:** \(|S|/n\), averaged over the evaluated instances.
+
+Top-1 recovery is weaker than AUROC, precision at stabilizer weight, and strict
+separation. It is useful for evaluating a one-variable branch decision, but it
+still needs the planted support to label that decision as correct.
+
 ### Beam support-hit rate
 
 For beam experiments,
@@ -263,4 +287,3 @@ The direct marginal-trace diagnostics are then applied to \(L_{i,\mathrm{ens}}^{
 - Diagnostic-vector results: `results/diagnostic_vector/RESULTS.md`
 - Gross RMS sweep: `notebooks/gross_rms_diagnostic.html`
 - Reviewed interactive report: `results/adversarial-errors-report.html`
-

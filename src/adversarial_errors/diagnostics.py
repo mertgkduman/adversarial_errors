@@ -47,6 +47,21 @@ class SupportRanking:
 
 
 @dataclass(frozen=True)
+class TopOneSupport:
+    """Whether the first directed-score position belongs to a known support."""
+
+    first_index: int
+    deterministic_hit: bool
+    tied_first_indices: tuple[int, ...]
+    tied_first_size: int
+    tied_support_size: int
+    any_tied_hit: bool
+    all_tied_hit: bool
+    fractional_tie_hit: float
+    chance_hit_rate: float
+
+
+@dataclass(frozen=True)
 class MarginalDiagnosticVector:
     """Per-qubit marginal dynamics in raw, directed, and fused forms."""
 
@@ -236,6 +251,50 @@ def rank_support_score(score: object, support: object, *, tolerance: float = 1e-
         support_minimum=support_minimum,
         outside_maximum=outside_maximum,
         top_indices=tuple(int(index) for index in top),
+    )
+
+
+def evaluate_top_one_support(
+    directed_score: object,
+    support: object,
+    *,
+    tolerance: float = 1e-12,
+) -> TopOneSupport:
+    """Evaluate the first position of a descending, already-directed score.
+
+    The deterministic ordering matches NumPy's stable index-first ``argmax``.
+    Scores within ``tolerance`` of the maximum are also treated as tied so a
+    campaign can report optimistic, conservative, and fractional tie results
+    without hiding index-order effects.
+    """
+    values = np.asarray(directed_score, dtype=np.float64)
+    indices = np.asarray(support, dtype=np.int64)
+    if values.ndim != 1 or values.size == 0 or not np.all(np.isfinite(values)):
+        raise ValueError("directed_score must be a nonempty finite one-dimensional array")
+    if indices.ndim != 1 or indices.size == 0 or np.unique(indices).size != indices.size:
+        raise ValueError("support must contain unique qubit indices")
+    if np.any(indices < 0) or np.any(indices >= values.size):
+        raise ValueError("support index outside score width")
+    if tolerance < 0.0:
+        raise ValueError("tolerance must be nonnegative")
+
+    mask = np.zeros(values.size, dtype=bool)
+    mask[indices] = True
+    first_index = int(np.argmax(values))
+    maximum = float(values[first_index])
+    tied = np.flatnonzero(np.abs(values - maximum) <= tolerance)
+    tied_support_size = int(np.count_nonzero(mask[tied]))
+    tied_size = int(tied.size)
+    return TopOneSupport(
+        first_index=first_index,
+        deterministic_hit=bool(mask[first_index]),
+        tied_first_indices=tuple(int(index) for index in tied),
+        tied_first_size=tied_size,
+        tied_support_size=tied_support_size,
+        any_tied_hit=bool(tied_support_size > 0),
+        all_tied_hit=bool(tied_support_size == tied_size),
+        fractional_tie_hit=float(tied_support_size / tied_size),
+        chance_hit_rate=float(indices.size / values.size),
     )
 
 
