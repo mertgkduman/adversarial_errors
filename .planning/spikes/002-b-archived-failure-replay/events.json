@@ -1,0 +1,91 @@
+[
+  {
+    "timestamp": "2026-10-14T07:35:37.265769+00:00",
+    "category": "extraction",
+    "detail": "Selected archived paper failures",
+    "counts": {
+      "bb-108": 27,
+      "color-triangular-d3": 7,
+      "coprime-bb-126": 30,
+      "gb-254": 34,
+      "lp-tanner-1054": 55,
+      "t1-126": 26,
+      "toric-4d-l2": 19
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:35:53.457112+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "bb-108",
+    "errors": 27,
+    "elapsed_seconds": 16.14991508377716
+  },
+  {
+    "timestamp": "2026-10-14T07:35:53.469079+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "color-triangular-d3",
+    "errors": 7,
+    "elapsed_seconds": 0.011534166987985373
+  },
+  {
+    "timestamp": "2026-10-14T07:36:12.919809+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "coprime-bb-126",
+    "errors": 30,
+    "elapsed_seconds": 19.366025167051703
+  },
+  {
+    "timestamp": "2026-10-14T07:36:58.792262+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "gb-254",
+    "errors": 34,
+    "elapsed_seconds": 45.25919408304617
+  },
+  {
+    "timestamp": "2026-10-14T07:40:40.646784+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "lp-tanner-1054",
+    "errors": 55,
+    "elapsed_seconds": 189.3021295410581
+  },
+  {
+    "timestamp": "2026-10-14T07:40:56.509148+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "t1-126",
+    "errors": 26,
+    "elapsed_seconds": 15.789846666157246
+  },
+  {
+    "timestamp": "2026-10-14T07:40:56.999190+00:00",
+    "category": "code_complete",
+    "detail": "Replayed code failures",
+    "code": "toric-4d-l2",
+    "errors": 19,
+    "elapsed_seconds": 0.4576352909207344
+  },
+  {
+    "timestamp": "2026-10-14T07:40:57.026104+00:00",
+    "category": "complete",
+    "detail": "Completed archived failure replay",
+    "codes": 7,
+    "selectors": [
+      "signed_llr_accumulation",
+      "probability_variation_tail20",
+      "uncertainty_instability_tail20",
+      "rewinding_score",
+      "message_sign_changes",
+      "hard_decision_flip_count"
+    ],
+    "paired_errors": 198,
+    "run_rows": 1188,
+    "maximum_failures_per_weight": 6,
+    "sampling": "failure-conditioned deterministic replay from suppression archive",
+    "elapsed_seconds": 338.0577259580605
+  }
+]

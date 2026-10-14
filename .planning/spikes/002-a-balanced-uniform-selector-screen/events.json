@@ -1,0 +1,186 @@
+[
+  {
+    "timestamp": "2026-10-14T07:30:05.525415+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "bb-108",
+    "n": 108,
+    "weights": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:30:52.801775+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "bb-108",
+    "errors": 120,
+    "elapsed_seconds": 47.27544891694561
+  },
+  {
+    "timestamp": "2026-10-14T07:30:52.802221+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "color-triangular-d3",
+    "n": 7,
+    "weights": [
+      1,
+      2
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:30:52.812438+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "color-triangular-d3",
+    "errors": 28,
+    "elapsed_seconds": 0.010209917090833187
+  },
+  {
+    "timestamp": "2026-10-14T07:30:52.889998+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "coprime-bb-126",
+    "n": 126,
+    "weights": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:31:23.328806+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "coprime-bb-126",
+    "errors": 120,
+    "elapsed_seconds": 30.438319500070065
+  },
+  {
+    "timestamp": "2026-10-14T07:31:23.870931+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "gb-254",
+    "n": 254,
+    "weights": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:32:51.807887+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "gb-254",
+    "errors": 140,
+    "elapsed_seconds": 87.93556574988179
+  },
+  {
+    "timestamp": "2026-10-14T07:33:19.566397+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "lp-tanner-1054",
+    "n": 1054,
+    "weights": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:33:19.697918+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "lp-tanner-1054",
+    "errors": 132,
+    "elapsed_seconds": 0.13150829100050032
+  },
+  {
+    "timestamp": "2026-10-14T07:33:19.764654+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "t1-126",
+    "n": 126,
+    "weights": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:34:01.756380+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "t1-126",
+    "errors": 144,
+    "elapsed_seconds": 41.99105554190464
+  },
+  {
+    "timestamp": "2026-10-14T07:34:01.784962+00:00",
+    "category": "code_start",
+    "detail": "Started code",
+    "code": "toric-4d-l2",
+    "n": 96,
+    "weights": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "timestamp": "2026-10-14T07:34:02.517457+00:00",
+    "category": "code_complete",
+    "detail": "Completed code",
+    "code": "toric-4d-l2",
+    "errors": 128,
+    "elapsed_seconds": 0.7324725000653416
+  },
+  {
+    "timestamp": "2026-10-14T07:34:02.563466+00:00",
+    "category": "complete",
+    "detail": "Completed low-weight screen",
+    "codes": 7,
+    "selectors": [
+      "signed_llr_accumulation",
+      "probability_variation_tail20",
+      "uncertainty_instability_tail20",
+      "rewinding_score",
+      "message_sign_changes",
+      "hard_decision_flip_count"
+    ],
+    "paired_errors": 812,
+    "run_rows": 4872,
+    "beam": {
+      "initial_iterations": 30,
+      "iterations_per_round": 20,
+      "beam_width": 8,
+      "max_rounds": 10,
+      "path_pruning": "signed_llr_accumulation"
+    },
+    "sampling": "balanced uniform supports by weight; exhaustive only for color d=3",
+    "elapsed_seconds": 237.07370712491684
+  }
+]
