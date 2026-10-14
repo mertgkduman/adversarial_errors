@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 1 of 3 (Binary Adversarial Trace MVP)
 Plan: 0 of 3 in current phase
 Status: Ready to plan
-Last activity: 2026-10-13 - Completed quick task 261013-upf: Add code-by-metric full-support and leading-qubit recovery grids to the HTML report
+Last activity: 2026-10-13 - Completed quick task 261013-v78: Compare low-rate X-cube and GB-254 beam selectors with 50 failures per policy and rate
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -77,6 +77,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Evaluate one-variable branch diagnostics with deterministic and fractional-tie top-1 support recovery, and report equal-case macro rates beside pair-weighted micro rates.
 - For top-1 half-stabilizer support recovery, prefer full-window sign-flip rate for binary BP and message-sign changes for BP4 on a cross-code macro basis; hard-decision flips lead the pair-weighted micro comparison.
 - Compare full-support and leading-qubit recovery on the common 19-code X-sector literature-diagnostic population; keep binary BP and BP4 in separate grids and use deterministic smallest-index tie-breaking for the leading qubit.
+- Use exact event-driven IID sampling for extremely low-rate beam campaigns only after exhaustively proving that every skipped low-weight error succeeds under every compared policy.
+- Do not infer beam-search gains from superior half-stabilizer support recovery alone: at the requested low rates X-cube exits with wrong-logical root corrections before branching, while GB-254 activates search but both signed LLR and message-sign selectors exhaust the beam budget identically.
 
 ### Pending Todos
 
@@ -110,6 +112,7 @@ None.
 | 261013-ox3 | Create a Markdown reference summarizing every diagnostic metric implemented and used in the project | 2026-10-13 | fedcc3c | [261013-ox3](./quick/261013-ox3-create-a-markdown-reference-summarizing-/) |
 | 261013-tbl | Measure top-1 degeneracy-support recovery for every diagnostic across exhaustive half-stabilizer experiments | 2026-10-13 | 6230bfb | [261013-tbl](./quick/261013-tbl-measure-top-1-degeneracy-support-recover/) |
 | 261013-upf | Add code-by-metric full-support and leading-qubit recovery grids to the HTML report | 2026-10-13 | 87f63bc | [261013-upf](./quick/261013-upf-add-code-by-metric-full-support-and-top-/) |
+| 261013-v78 | Compare low-rate X-cube and GB-254 beam selectors with 50 failures per policy and rate | 2026-10-13 | fe04906 | [261013-v78](./quick/261013-v78-compare-x-cube-hard-flip-and-gb-254-mess/) |
 
 ## Deferred Items
 
@@ -121,5 +124,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-13
-Stopped at: Quick task 261013-upf complete; formal Phase 1 remains ready to plan
+Stopped at: Quick task 261013-v78 complete; formal Phase 1 remains ready to plan
 Resume file: None
