@@ -1,0 +1,33 @@
+{
+  "rate_index": 0,
+  "error_rate": 0.03,
+  "trials": 21295,
+  "failure_target": 50,
+  "policy": [
+    {
+      "policy": "signed_llr_accumulation",
+      "logical_failures": 50,
+      "logical_error_rate": 0.0023479690068091102,
+      "ci95_low": 0.0017815688483876525,
+      "ci95_high": 0.003093882195344553,
+      "logical_to_physical_ratio": 0.07826563356030368
+    },
+    {
+      "policy": "rewinding_score",
+      "logical_failures": 64,
+      "logical_error_rate": 0.003005400328715661,
+      "ci95_low": 0.0023544575224836266,
+      "ci95_high": 0.003835619016449121,
+      "logical_to_physical_ratio": 0.1001800109571887
+    }
+  ],
+  "leader_rescues": 12,
+  "leader_regressions": 26,
+  "net_leader_rescues": -14,
+  "discordant": 38,
+  "paired_exact_p": 0.03355243967962451,
+  "active_searches": 547,
+  "terminal_path_differences": 367,
+  "unique_syndromes": 21295,
+  "cache_hits": 0
+}

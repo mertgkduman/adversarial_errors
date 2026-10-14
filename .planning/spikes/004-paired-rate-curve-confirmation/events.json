@@ -1,0 +1,181 @@
+[
+  {
+    "timestamp": "2026-10-14T07:52:28.193519+00:00",
+    "category": "start",
+    "detail": "Started paired confirmation"
+  },
+  {
+    "timestamp": "2026-10-14T07:52:31.756698+00:00",
+    "category": "rate_start",
+    "rate_index": 0,
+    "error_rate": 0.03
+  },
+  {
+    "timestamp": "2026-10-14T07:52:46.625059+00:00",
+    "category": "progress",
+    "rate_index": 0,
+    "error_rate": 0.03,
+    "trials": 10000,
+    "failures": {
+      "signed_llr_accumulation": 21,
+      "rewinding_score": 28
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:02.454547+00:00",
+    "category": "progress",
+    "rate_index": 0,
+    "error_rate": 0.03,
+    "trials": 20000,
+    "failures": {
+      "signed_llr_accumulation": 46,
+      "rewinding_score": 57
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:05.265992+00:00",
+    "category": "rate_complete",
+    "rate_index": 0,
+    "error_rate": 0.03,
+    "elapsed_seconds": 33.5087527919095,
+    "trials": 21295,
+    "leader_rescues": 12,
+    "leader_regressions": 26
+  },
+  {
+    "timestamp": "2026-10-14T07:53:05.274787+00:00",
+    "category": "rate_start",
+    "rate_index": 1,
+    "error_rate": 0.028
+  },
+  {
+    "timestamp": "2026-10-14T07:53:15.824969+00:00",
+    "category": "progress",
+    "rate_index": 1,
+    "error_rate": 0.028,
+    "trials": 10000,
+    "failures": {
+      "signed_llr_accumulation": 16,
+      "rewinding_score": 18
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:27.641108+00:00",
+    "category": "progress",
+    "rate_index": 1,
+    "error_rate": 0.028,
+    "trials": 20000,
+    "failures": {
+      "signed_llr_accumulation": 36,
+      "rewinding_score": 41
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:38.272025+00:00",
+    "category": "progress",
+    "rate_index": 1,
+    "error_rate": 0.028,
+    "trials": 30000,
+    "failures": {
+      "signed_llr_accumulation": 46,
+      "rewinding_score": 57
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:41.679058+00:00",
+    "category": "rate_complete",
+    "rate_index": 1,
+    "error_rate": 0.028,
+    "elapsed_seconds": 36.41234800009988,
+    "trials": 33371,
+    "leader_rescues": 14,
+    "leader_regressions": 24
+  },
+  {
+    "timestamp": "2026-10-14T07:53:41.692262+00:00",
+    "category": "rate_start",
+    "rate_index": 2,
+    "error_rate": 0.026
+  },
+  {
+    "timestamp": "2026-10-14T07:53:47.459356+00:00",
+    "category": "progress",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "trials": 10000,
+    "failures": {
+      "signed_llr_accumulation": 11,
+      "rewinding_score": 10
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:53.216469+00:00",
+    "category": "progress",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "trials": 20000,
+    "failures": {
+      "signed_llr_accumulation": 17,
+      "rewinding_score": 19
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:53:58.432807+00:00",
+    "category": "progress",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "trials": 30000,
+    "failures": {
+      "signed_llr_accumulation": 26,
+      "rewinding_score": 29
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:54:04.373138+00:00",
+    "category": "progress",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "trials": 40000,
+    "failures": {
+      "signed_llr_accumulation": 32,
+      "rewinding_score": 36
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:54:10.134997+00:00",
+    "category": "progress",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "trials": 50000,
+    "failures": {
+      "signed_llr_accumulation": 35,
+      "rewinding_score": 40
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:54:17.322841+00:00",
+    "category": "progress",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "trials": 60000,
+    "failures": {
+      "signed_llr_accumulation": 42,
+      "rewinding_score": 51
+    }
+  },
+  {
+    "timestamp": "2026-10-14T07:54:23.378124+00:00",
+    "category": "rate_complete",
+    "rate_index": 2,
+    "error_rate": 0.026,
+    "elapsed_seconds": 41.698329207953066,
+    "trials": 66542,
+    "leader_rescues": 12,
+    "leader_regressions": 22
+  },
+  {
+    "timestamp": "2026-10-14T07:54:23.404571+00:00",
+    "category": "complete",
+    "elapsed_seconds": 115.2088692090474
+  }
+]
