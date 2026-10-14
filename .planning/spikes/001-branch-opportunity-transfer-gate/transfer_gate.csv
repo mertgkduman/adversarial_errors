@@ -1,0 +1,20 @@
+codeId,n,k,leaderPolicy,leaderDiagnosticAuroc,paperDiagnosticAuroc,diagnosticAurocGap,leaderStrictRecovery,paperStrictRecovery,diagnosticStrictRecoveryGap,pairedTrials,paperActiveTrials,leaderActiveTrials,branchCountDifferences,correctionWeightDifferences,leaderRescues,leaderRegressions,netLeaderRescues,gate,rationale
+b1-lifted-product-882,882,24,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,98207,152,152,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+bb-108,108,8,probability_variation_tail20,1.0,0.9986928104575162,0.001307,1.0,0.9,0.1,71532,182,182,34,34,0,32,-32,observed-negative-transfer,The diagnostic leader has negative paired net rescues.
+bb-288,288,12,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,46496,151,151,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+bb-72,72,12,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,71945,252,252,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+bb-90,90,8,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,27432,194,194,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+color-triangular-d11,91,1,signed_llr_accumulation,0.9890810477114383,0.9890810477114383,0.0,0.4608695652173913,0.4608695652173913,0.0,6368,4320,4320,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+color-triangular-d3,7,1,message_sign_changes,0.5416666666666666,0.16666666666666666,0.375,0.0,0.0,0.0,259414,149,149,149,149,0,0,0,latent-path-sensitive,"Operational paths differ, but logical outcomes tie."
+color-triangular-d7,37,1,signed_llr_accumulation,0.9533486227034614,0.9533486227034614,0.0,0.15384615384615385,0.15384615384615385,0.0,9024,2556,2556,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+coprime-bb-126,126,12,message_sign_changes,1.0,0.999861111111111,0.000139,1.0,0.9,0.1,17008,161,161,14,14,1,11,-10,observed-negative-transfer,The diagnostic leader has negative paired net rescues.
+coprime-bb-154,154,6,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,35494,156,156,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+cyclic-hgp-450,450,32,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,63812,1577,1577,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+gb-254,254,28,message_sign_changes,1.0,0.9965619307832423,0.003438,1.0,0.42857142857142855,0.571429,88087,150,150,0,0,0,0,0,no-observed-transfer,"Search activates, but no retained operational or logical difference is observed."
+gross-144,144,12,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,64339,160,160,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+lp-tanner-1054,1054,140,message_sign_changes,1.0,0.9935263589183283,0.006474,1.0,0.02857142857142857,0.971429,103204,155,155,2,1,1,0,1,observed-positive-transfer,The diagnostic leader has positive paired net rescues.
+surface-toric-d3,18,2,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,15538,330,330,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+surface-toric-d7,98,2,signed_llr_accumulation,1.0,1.0,0.0,1.0,1.0,0.0,5734,2597,2597,0,0,0,0,0,paper-is-leader,The diagnostic leader is already the paper selector.
+t1-126,126,12,message_sign_changes,1.0,0.999861111111111,0.000139,1.0,0.9,0.1,65396,161,161,18,18,2,10,-8,observed-negative-transfer,The diagnostic leader has negative paired net rescues.
+toric-4d-l2,96,6,message_sign_changes,1.0,0.9866666666666667,0.013333,1.0,0.4,0.6,58179,203,203,98,91,31,20,11,observed-positive-transfer,The diagnostic leader has positive paired net rescues.
+x-cube-l3,81,15,signed_llr_accumulation,0.9387038082690257,0.9387038082690257,0.0,0.0,0.0,0.0,66236,0,0,0,0,0,0,0,root-limited,Neither selector is invoked on the archived IID population.

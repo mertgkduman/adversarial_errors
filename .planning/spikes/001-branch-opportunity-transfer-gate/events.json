@@ -1,0 +1,162 @@
+[
+  {
+    "timestamp": "2026-10-14T07:27:10.994216+00:00",
+    "category": "input",
+    "detail": "Opened complete suppression-regime run archive",
+    "path": "/Users/mert/Documents/ChatGPT/adversarial_errors/results/general_beam_performance_suppression/general_runs.csv.gz"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.334413+00:00",
+    "category": "scan",
+    "detail": "Completed run archive scan",
+    "rows": 9387560,
+    "codes": 19
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.336689+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "b1-lifted-product-882",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.338427+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "bb-108",
+    "gate": "observed-negative-transfer"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.338646+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "bb-288",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.338829+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "bb-72",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.338994+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "bb-90",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.339140+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "color-triangular-d11",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.339293+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "color-triangular-d3",
+    "gate": "latent-path-sensitive"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.339445+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "color-triangular-d7",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.339625+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "coprime-bb-126",
+    "gate": "observed-negative-transfer"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.339790+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "coprime-bb-154",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.339965+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "cyclic-hgp-450",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.340134+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "gb-254",
+    "gate": "no-observed-transfer"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.340284+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "gross-144",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.340454+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "lp-tanner-1054",
+    "gate": "observed-positive-transfer"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.340603+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "surface-toric-d3",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.340745+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "surface-toric-d7",
+    "gate": "paper-is-leader"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.340903+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "t1-126",
+    "gate": "observed-negative-transfer"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.341050+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "toric-4d-l2",
+    "gate": "observed-positive-transfer"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.341209+00:00",
+    "category": "classification",
+    "detail": "Classified code",
+    "code": "x-cube-l3",
+    "gate": "root-limited"
+  },
+  {
+    "timestamp": "2026-10-14T07:27:34.341218+00:00",
+    "category": "complete",
+    "detail": "Wrote transfer gate",
+    "codes": 19,
+    "runRows": 9387560,
+    "positiveTransferCodes": 2,
+    "negativeTransferCodes": 3,
+    "rootLimitedCodes": 1,
+    "latentPathSensitiveCodes": 1,
+    "noObservedTransferCodes": 1,
+    "paperLeaderCodes": 11,
+    "elapsedSeconds": 23.34663762501441
+  }
+]

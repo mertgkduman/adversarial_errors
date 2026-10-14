@@ -1,0 +1,11 @@
+{
+  "codes": 19,
+  "elapsedSeconds": 23.34663762501441,
+  "latentPathSensitiveCodes": 1,
+  "negativeTransferCodes": 3,
+  "noObservedTransferCodes": 1,
+  "paperLeaderCodes": 11,
+  "positiveTransferCodes": 2,
+  "rootLimitedCodes": 1,
+  "runRows": 9387560
+}
