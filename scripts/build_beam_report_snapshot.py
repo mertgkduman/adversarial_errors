@@ -143,6 +143,7 @@ def build(
     general_dir: Path,
     exception_dir: Path,
     architecture_dir: Path,
+    consistency_dir: Path,
     output: Path,
     *,
     build_status: str,
@@ -171,6 +172,10 @@ def build(
     architecture_policies = json.loads((architecture_dir / "iid_policy_summary.json").read_text())
     architecture_paired = json.loads((architecture_dir / "iid_paired_summary.json").read_text())
     architecture_validation = json.loads((architecture_dir / "safe_weight_validation.json").read_text())
+    consistency_manifest = json.loads((consistency_dir / "manifest.json").read_text())
+    consistency_policies = json.loads((consistency_dir / "policy_summary.json").read_text())
+    consistency_paired = json.loads((consistency_dir / "paired_summary.json").read_text())
+    consistency_validation = json.loads((consistency_dir / "safe_weight_validation.json").read_text())
 
     files = [
         str(input_dir / "manifest.json"),
@@ -857,6 +862,99 @@ def build(
         }
     ]
 
+    consistency_policy_lookup = {
+        (row["rate_index"], row["policy"]): row for row in consistency_policies
+    }
+    consistency_rate_rows = []
+    for paired in consistency_paired:
+        rate_index = paired["rate_index"]
+        paper = consistency_policy_lookup[(rate_index, "signed_llr_accumulation")]
+        leader = consistency_policy_lookup[(rate_index, "message_sign_changes")]
+        consistency_rate_rows.append(
+            {
+                "rateIndex": rate_index,
+                "rateLabel": f'{100 * paired["error_rate"]:.2f}%',
+                "errorRate": paired["error_rate"],
+                "trials": paired["trials"],
+                "paperFailures": paper["logical_failures"],
+                "leaderFailures": leader["logical_failures"],
+                "paperLogicalErrorRate": paper["logical_error_rate"],
+                "leaderLogicalErrorRate": leader["logical_error_rate"],
+                "paperCi95Low": paper["logical_error_ci95_low"],
+                "paperCi95High": paper["logical_error_ci95_high"],
+                "leaderCi95Low": leader["logical_error_ci95_low"],
+                "leaderCi95High": leader["logical_error_ci95_high"],
+                "paperLogicalToPhysicalRatio": paper["logical_to_physical_ratio"],
+                "leaderLogicalToPhysicalRatio": leader["logical_to_physical_ratio"],
+                "leaderFailureRatio": leader["logical_failures"] / paper["logical_failures"],
+                "leaderFailureReductionRate": 1.0 - leader["logical_failures"] / paper["logical_failures"],
+                "leaderRescues": paired["leader_rescues"],
+                "leaderRegressions": paired["leader_regressions"],
+                "netLeaderRescues": paired["net_leader_rescues"],
+                "discordantOutcomes": paired["discordant_outcomes"],
+                "leaderWinFraction": paired["leader_win_fraction_among_discordant"],
+                "pairedExactPValue": paired["paired_exact_p_value"],
+                "activeSearches": paired["active_searches"],
+                "terminalPathDifferences": paired["terminal_path_differences"],
+                "branchCountDifferences": paired["branch_count_differences"],
+                "decodedCandidateTrials": paired["decoded_candidate_trials"],
+                "safeSkippedTrials": paired["safe_skipped_trials"],
+                "stoppingPassed": paper["logical_failures"] >= 200 and leader["logical_failures"] >= 200,
+            }
+        )
+    consistency_policy_rows = [
+        {
+            "rateIndex": row["rate_index"],
+            "errorRate": row["error_rate"],
+            "policy": row["policy"],
+            "metric": METRIC_LABELS[row["policy"]],
+            "trials": row["trials"],
+            "logicalFailures": row["logical_failures"],
+            "logicalErrorRate": row["logical_error_rate"],
+            "ci95Low": row["logical_error_ci95_low"],
+            "ci95High": row["logical_error_ci95_high"],
+            "logicalToPhysicalRatio": row["logical_to_physical_ratio"],
+            "syndromeFailures": row["syndrome_failures"],
+            "meanBranchesPerIidTrial": row["mean_branches_per_iid_trial"],
+            "candidateMeanBranches": row["candidate_mean_branches"],
+            "candidateP99Branches": row["candidate_p99_branches"],
+        }
+        for row in consistency_policies
+    ]
+    consistency_validation_rows = [
+        {
+            "safeMaximumWeight": consistency_validation["maximum_weight"],
+            "supportsTested": consistency_validation["total_supports_tested"],
+            "supportsByWeight": ", ".join(
+                f"w{weight}: {count:,}"
+                for weight, count in sorted(
+                    (int(weight), count)
+                    for weight, count in consistency_validation["supports_tested_by_weight"].items()
+                )
+            ),
+            "allSuccessful": consistency_validation["all_proven_successful"],
+            "elapsedSeconds": consistency_validation["elapsed_seconds"],
+        }
+    ]
+    pooled_consistency = consistency_manifest["pooled"]
+    consistency_global_rows = [
+        {
+            "ratePoints": len(consistency_rate_rows),
+            "pairedTrials": pooled_consistency["paired_trials"],
+            "leaderRescues": pooled_consistency["leader_rescues"],
+            "leaderRegressions": pooled_consistency["leader_regressions"],
+            "netLeaderRescues": pooled_consistency["net_leader_rescues"],
+            "discordantOutcomes": pooled_consistency["discordant_outcomes"],
+            "leaderWinFraction": pooled_consistency["leader_win_fraction_among_discordant"],
+            "pairedExactPValue": pooled_consistency["paired_exact_p_value"],
+            "positiveRatePoints": pooled_consistency["rates_with_positive_net_rescues"],
+            "negativeRatePoints": pooled_consistency["rates_with_negative_net_rescues"],
+            "tiedRatePoints": pooled_consistency["rates_tied"],
+            "failureTargetPerPolicy": consistency_manifest["failure_target_per_policy"],
+            "safeSupportsExhaustivelyTested": consistency_validation["total_supports_tested"],
+        }
+    ]
+
     generated = datetime.now(UTC).isoformat()
     common_source = _source("Held-out beam-selector comparison", files, metric_definitions)
     general_source = {
@@ -943,6 +1041,35 @@ def build(
             {"label": "Discordant outcome", "definition": "Exactly one selector succeeds logically on the paired physical error."},
         ],
     }
+    consistency_source = {
+        "label": "4D toric L=2 branch-selector rate-consistency campaign",
+        "files": [
+            str(consistency_dir / "manifest.json"),
+            str(consistency_dir / "runs.csv.gz"),
+            str(consistency_dir / "policy_summary.json"),
+            str(consistency_dir / "paired_summary.json"),
+            str(consistency_dir / "safe_weight_validation.json"),
+        ],
+        "filters": [
+            "4D toric L=2 binary X-sector decoding with perfect syndrome information.",
+            "Physical X-error rates descend from 0.50% to 0.10% in 0.05 percentage-point steps.",
+            "Signed LLR accumulation and message sign changes receive identical paired errors.",
+            "Paper beam8_230iters min-sum settings and signed-LLR path pruning are fixed; only the branch-variable selector changes.",
+            "Each rate stops at the first common trial where both selectors have at least 200 logical failures.",
+            "Weights 0 and 1 are skipped only after exhaustive zero-failure proof under both selectors.",
+        ],
+        "evidenceFlow": [
+            {"title": "Exhaustive safe-weight proof", "detail": "All 97 errors of weight zero or one succeed under both selectors before event-driven skipping is enabled."},
+            {"title": "Nine paired IID streams", "detail": "At each rate, both selectors decode the same Bernoulli X errors until the common 200-failure floor is reached."},
+            {"title": "Directional consistency", "detail": "Per-rate rescue and regression counts, exact paired sign tests, and logical-error estimates are retained without pooling away rate variation."},
+        ],
+        "metricDefinitions": [
+            *metric_definitions,
+            {"label": "Leader rescue", "definition": "Message-sign branching succeeds logically where signed-LLR branching fails on the same physical error."},
+            {"label": "Failure reduction", "definition": "One minus message-sign logical failures divided by signed-LLR logical failures at the common stopping time."},
+            {"label": "Paired exact p-value", "definition": "Two-sided exact sign test over discordant paired logical outcomes, under equal rescue/regression probability."},
+        ],
+    }
     snapshot = {
         "surface": "report",
         "title": "From half-stabilizer diagnosis to general beam decoding",
@@ -974,6 +1101,10 @@ def build(
             "architecture_rate_results": {"rows": architecture_rate_rows, "source": architecture_source},
             "architecture_policy_results": {"rows": architecture_policy_rows, "source": architecture_source},
             "architecture_validation": {"rows": architecture_validation_rows, "source": architecture_source},
+            "toric_consistency_global": {"rows": consistency_global_rows, "source": consistency_source},
+            "toric_consistency_rates": {"rows": consistency_rate_rows, "source": consistency_source},
+            "toric_consistency_policies": {"rows": consistency_policy_rows, "source": consistency_source},
+            "toric_consistency_validation": {"rows": consistency_validation_rows, "source": consistency_source},
         },
         "metadata": {
             "question": manifest["question"],
@@ -997,6 +1128,12 @@ def build(
                 "fixedBeamSettings": architecture_manifest["fixed_beam_settings"],
                 "iidCampaign": architecture_manifest["iid_campaign"],
             },
+            "toricConsistency": {
+                "question": consistency_manifest["question"],
+                "beam": consistency_manifest["beam"],
+                "sampling": consistency_manifest["sampling"],
+                "rates": consistency_manifest["rates"],
+            },
         },
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -1009,6 +1146,7 @@ def main() -> None:
     parser.add_argument("--general-input", type=Path, default=Path("results/general_beam_performance_suppression"))
     parser.add_argument("--exception-input", type=Path, default=Path("results/exception_beam_performance"))
     parser.add_argument("--architecture-input", type=Path, default=Path("results/gb254_beam_architecture_sweep"))
+    parser.add_argument("--consistency-input", type=Path, default=Path("results/toric4d_policy_consistency"))
     parser.add_argument("--output", type=Path, default=Path("results/beam-metric-report-snapshot.json"))
     parser.add_argument("--mirror-output", type=Path)
     parser.add_argument("--build-status", choices=("updating", "complete"), default="complete")
@@ -1018,6 +1156,7 @@ def main() -> None:
         args.general_input,
         args.exception_input,
         args.architecture_input,
+        args.consistency_input,
         args.output,
         build_status=args.build_status,
     )

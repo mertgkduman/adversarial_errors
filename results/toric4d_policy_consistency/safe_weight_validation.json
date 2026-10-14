@@ -1,0 +1,16 @@
+{
+  "all_proven_successful": true,
+  "beam_rate_used_for_validation": 0.001,
+  "elapsed_seconds": 0.00682745804078877,
+  "logical_failures_by_policy": {
+    "message_sign_changes": 0,
+    "signed_llr_accumulation": 0
+  },
+  "maximum_weight": 1,
+  "min_sum_rate_invariance": "uniform min-sum priors are normalized to unit magnitude below p=0.5",
+  "supports_tested_by_weight": {
+    "0": 1,
+    "1": 96
+  },
+  "total_supports_tested": 97
+}

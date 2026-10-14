@@ -1,0 +1,24 @@
+{
+  "artifacts": {
+    "manifest.json": {
+      "bytes": 23419,
+      "sha256": "d14429f5a7fe4b493eb647bea2be4552ae8314375ae77aeb0a46889fe9a8df08"
+    },
+    "paired_summary.json": {
+      "bytes": 4788,
+      "sha256": "2530c089730bc023e98de0ecd82eac4c762cdab1e4ed5f584b1aab35cffdee6c"
+    },
+    "policy_summary.json": {
+      "bytes": 10597,
+      "sha256": "7c149cb2f399472765bd1f0272814bb4103aad602ac81398f06cbd704c7f483a"
+    },
+    "runs.csv.gz": {
+      "bytes": 1489693,
+      "sha256": "032d12c54b3d6258b5254962070f331b5439971e4ef385322c2986fdd060b17b"
+    },
+    "safe_weight_validation.json": {
+      "bytes": 439,
+      "sha256": "26c672f55562f5d573f945ee2f3e7a46b45bd8390c07c02b8ac9ce062f6056f7"
+    }
+  }
+}
