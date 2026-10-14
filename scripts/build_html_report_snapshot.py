@@ -19,6 +19,7 @@ COLOR_CONTROLS = ROOT / "results" / "color_locality_controls"
 AFFINE_ENSEMBLE = ROOT / "results" / "affine_ensemble"
 LITERATURE = ROOT / "results" / "literature_diagnostics"
 LITERATURE_NEW = ROOT / "results" / "literature_code_diagnostics"
+TOP1_SUPPORT = ROOT / "results" / "top1_support" / "top1_by_code.csv"
 OUTPUT = ROOT / "results" / "html-report-snapshot.json"
 
 LITERATURE_LABELS = {
@@ -437,6 +438,7 @@ def main() -> None:
     literature_score_rows: list[dict] = []
     literature_trace_rows: list[dict] = []
     literature_tail_rows: list[dict] = []
+    recovery_grid_rows: list[dict] = []
     literature_source_files = [
         str((campaign / "manifest.json").relative_to(ROOT)) for campaign, _ in literature_manifests
     ]
@@ -558,6 +560,49 @@ def main() -> None:
                 row[f"{alias}Precision"] = float(metric_row["precision_at_weight"])
             literature_pair_rows.extend(pivot.values())
 
+    strict_by_key = {
+        (row["codeId"], row["decoder"], row["metric"]): row
+        for row in literature_summary_rows
+    }
+    top1_by_key: dict[tuple[str, str, str], dict] = {}
+    with TOP1_SUPPORT.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if (
+                row["sector"] != "x"
+                or row["metric_family"] != "literature"
+                or row["window"] != "20"
+            ):
+                continue
+            key = (row["code"], row["decoder"], row["metric"])
+            if key in top1_by_key:
+                raise RuntimeError(f"duplicate top-one grid row: {key}")
+            top1_by_key[key] = row
+    if strict_by_key.keys() != top1_by_key.keys():
+        missing_top1 = sorted(strict_by_key.keys() - top1_by_key.keys())
+        missing_strict = sorted(top1_by_key.keys() - strict_by_key.keys())
+        raise RuntimeError(
+            f"recovery-grid population mismatch; missing top-one={missing_top1}, "
+            f"missing strict={missing_strict}"
+        )
+    for key, strict_row in strict_by_key.items():
+        top1_row = top1_by_key[key]
+        if int(strict_row["instances"]) != int(top1_row["instances"]):
+            raise RuntimeError(f"recovery-grid denominator mismatch for {key}")
+        recovery_grid_rows.append(
+            {
+                "codeId": strict_row["codeId"],
+                "displayName": strict_row["displayName"],
+                "decoder": strict_row["decoder"],
+                "metric": strict_row["metric"],
+                "instances": strict_row["instances"],
+                "strictFullSupportRecoveryRate": strict_row["strictRecoveryRate"],
+                "deterministicTop1RecoveryRate": float(top1_row["deterministic_top1_rate"]),
+                "top1TieIncidence": float(top1_row["tie_incidence"]),
+                "top1TieBreak": "descending directed score, then smallest qubit index",
+            }
+        )
+    literature_source_files.append(str(TOP1_SUPPORT.relative_to(ROOT)))
+
     definitions = [
         {
             "label": "Mean absolute time-averaged marginal",
@@ -591,6 +636,24 @@ def main() -> None:
         {
             "label": "Literature diagnostic ranking",
             "definition": "Directed AUROC ranks the known full stabilizer support against all outside qubits. Signed accumulation is negated because low values are the published ambiguity signal; the other five scores rank high values first. Retention AUROC ignores direction and measures max(AUROC, 1-AUROC).",
+        },
+        {
+            "label": "Strict full-support recovery rate",
+            "definition": "Fraction of exhaustive half-stabilizer instances for which every directed score on the known full stabilizer support is strictly greater than every outside-qubit score, with a 1e-12 tolerance.",
+            "formula": "mean_instance( min(score[support]) > max(score[outside]) + 1e-12 )",
+            "componentIds": [
+                "recovery-grid-full-binary",
+                "recovery-grid-full-bp4",
+            ],
+        },
+        {
+            "label": "Deterministic leading-qubit recovery rate",
+            "definition": "Fraction of exhaustive half-stabilizer instances for which the first qubit in the stable directed-score ordering belongs to the known full stabilizer support. Exact score ties are resolved by the smallest qubit index.",
+            "formula": "mean_instance( first(argsort(-directed_score, qubit_index)) in support )",
+            "componentIds": [
+                "recovery-grid-top1-binary",
+                "recovery-grid-top1-bp4",
+            ],
         },
     ]
 
@@ -650,6 +713,14 @@ def main() -> None:
                 "rows": literature_tail_rows,
                 "source": source_metadata("Representative six-iteration time-averaged marginals", literature_source_files, definitions),
             },
+            "diagnostic_recovery_grid": {
+                "rows": recovery_grid_rows,
+                "source": source_metadata(
+                    "Code-by-diagnostic strict full-support and deterministic leading-qubit recovery rates",
+                    literature_source_files,
+                    definitions,
+                ),
+            },
         },
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -670,6 +741,7 @@ def main() -> None:
                 "literature_representative_scores": len(literature_score_rows),
                 "literature_representative_traces": len(literature_trace_rows),
                 "literature_time_averaged_marginals": len(literature_tail_rows),
+                "diagnostic_recovery_grid": len(recovery_grid_rows),
             },
             indent=2,
         )
