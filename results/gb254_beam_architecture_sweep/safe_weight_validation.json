@@ -1,0 +1,27 @@
+{
+  "all_proven_successful": true,
+  "elapsed_seconds": 100.39648125017993,
+  "logical_failures_by_policy_and_weight": {
+    "message_sign_changes": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "signed_llr_accumulation": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
+  },
+  "maximum_weight": 3,
+  "supports_tested_by_weight": {
+    "0": 1,
+    "1": 254,
+    "2": 32131,
+    "3": 2699004
+  },
+  "total_supports_tested": 2731390,
+  "workers": 8
+}

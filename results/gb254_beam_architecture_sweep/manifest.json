@@ -1,0 +1,461 @@
+{
+  "code": {
+    "all_checks_even": true,
+    "k": 28,
+    "logical_pairs": 28,
+    "matrix_hash": "ab998282a57ed9f84c1f3b663c141df0218698d0e7a021b37f26f421718ad850",
+    "metadata": {
+      "a_exponents": [
+        0,
+        15,
+        20,
+        28,
+        66
+      ],
+      "b_exponents": [
+        0,
+        58,
+        59,
+        100,
+        121
+      ],
+      "distance_bounds": [
+        14,
+        20
+      ],
+      "family": "generalized-bicycle",
+      "lift": 127,
+      "recipe": "Hx=[a|b];Hz=[b^T|a^T] over F2[x]/(x^lift-1)",
+      "source": "BP-SF Appendix A"
+    },
+    "n": 254,
+    "name": "gb-254",
+    "rank_x": 113,
+    "rank_z": 113,
+    "x_check_weights": [
+      10
+    ],
+    "x_checks": 127,
+    "z_check_weights": [
+      10
+    ],
+    "z_checks": 127
+  },
+  "elapsed_seconds": 929.4582632919773,
+  "fixed_beam_settings": {
+    "clip": null,
+    "first_syndrome_valid_result": true,
+    "iterations_per_round": 20,
+    "max_rounds": 10,
+    "path_pruning": "signed-LLR reliability sum for both selectors",
+    "update_rule": "min_sum"
+  },
+  "iid_campaign": {
+    "block_size": 1000000,
+    "event_driven_sampling": "all errors through weight 3 skipped only after exhaustive proof of success for both policies",
+    "failure_target_per_policy": 50,
+    "maximum_trials_per_rate": 2000000000,
+    "noise_model": "independent binary X errors; perfect syndrome (code capacity)",
+    "paired": true,
+    "paired_summaries": [
+      {
+        "active_searches": 17324,
+        "both_fail": 50,
+        "both_succeed": 237902,
+        "branch_count_differences": 12450,
+        "cache_hits": 144,
+        "decoded_candidate_trials": 238067,
+        "discordant_outcomes": 115,
+        "error_rate": 0.001,
+        "leader_regressions": 115,
+        "leader_rescues": 0,
+        "net_leader_rescues": -115,
+        "paired_errors": 238067,
+        "paired_exact_p_value": 4.81482486096809e-35,
+        "rate_index": 0,
+        "safe_skipped_trials": 1722316531,
+        "stopping_passed": true,
+        "terminal_path_differences": 16765,
+        "trials": 1722554598,
+        "unique_syndromes": 237923
+      },
+      {
+        "active_searches": 4533,
+        "both_fail": 49,
+        "both_succeed": 45111,
+        "branch_count_differences": 3125,
+        "cache_hits": 3,
+        "decoded_candidate_trials": 45193,
+        "discordant_outcomes": 33,
+        "error_rate": 0.0025,
+        "leader_regressions": 32,
+        "leader_rescues": 1,
+        "net_leader_rescues": -31,
+        "paired_errors": 45193,
+        "paired_exact_p_value": 7.916241884231567e-09,
+        "rate_index": 1,
+        "safe_skipped_trials": 11135327,
+        "stopping_passed": true,
+        "terminal_path_differences": 4386,
+        "trials": 11180520,
+        "unique_syndromes": 45190
+      },
+      {
+        "active_searches": 1467,
+        "both_fail": 50,
+        "both_succeed": 9364,
+        "branch_count_differences": 945,
+        "cache_hits": 0,
+        "decoded_candidate_trials": 9429,
+        "discordant_outcomes": 15,
+        "error_rate": 0.005,
+        "leader_regressions": 15,
+        "leader_rescues": 0,
+        "net_leader_rescues": -15,
+        "paired_errors": 9429,
+        "paired_exact_p_value": 6.103515625e-05,
+        "rate_index": 2,
+        "safe_skipped_trials": 227324,
+        "stopping_passed": true,
+        "terminal_path_differences": 1403,
+        "trials": 236753,
+        "unique_syndromes": 9429
+      }
+    ],
+    "policy_summaries": [
+      {
+        "candidate_mean_branches": 0.15360381741274515,
+        "candidate_p99_branches": 1.0,
+        "error_rate": 0.001,
+        "logical_error_ci95_high": 3.8264233627885985e-08,
+        "logical_error_ci95_low": 2.201917260474357e-08,
+        "logical_error_rate": 2.9026656140858067e-08,
+        "logical_failures": 50,
+        "logical_to_physical_ratio": 2.9026656140858066e-05,
+        "mean_branches_per_iid_trial": 2.1228935235177958e-05,
+        "policy": "signed_llr_accumulation",
+        "rate_index": 0,
+        "syndrome_failures": 50,
+        "trials": 1722554598
+      },
+      {
+        "candidate_mean_branches": 0.3885670840561691,
+        "candidate_p99_branches": 2.0,
+        "error_rate": 0.001,
+        "logical_error_ci95_high": 1.1156109802620917e-07,
+        "logical_error_ci95_low": 8.224492615659948e-08,
+        "logical_error_rate": 9.578796526483162e-08,
+        "logical_failures": 165,
+        "logical_to_physical_ratio": 9.578796526483162e-05,
+        "mean_branches_per_iid_trial": 5.370221652620151e-05,
+        "policy": "message_sign_changes",
+        "rate_index": 0,
+        "syndrome_failures": 165,
+        "trials": 1722554598
+      },
+      {
+        "candidate_mean_branches": 0.5233553868962008,
+        "candidate_p99_branches": 1.0,
+        "error_rate": 0.0025,
+        "logical_error_ci95_high": 5.895269502541672e-06,
+        "logical_error_ci95_low": 3.392440115824923e-06,
+        "logical_error_rate": 4.472063911159767e-06,
+        "logical_failures": 50,
+        "logical_to_physical_ratio": 0.001788825564463907,
+        "mean_branches_per_iid_trial": 0.0021154651125350164,
+        "policy": "signed_llr_accumulation",
+        "rate_index": 1,
+        "syndrome_failures": 50,
+        "trials": 11180520
+      },
+      {
+        "candidate_mean_branches": 0.8512822782289292,
+        "candidate_p99_branches": 2.0,
+        "error_rate": 0.0025,
+        "logical_error_ci95_high": 9.003567826208528e-06,
+        "logical_error_ci95_low": 5.8294991366946476e-06,
+        "logical_error_rate": 7.244743536078823e-06,
+        "logical_failures": 81,
+        "logical_to_physical_ratio": 0.002897897414431529,
+        "mean_branches_per_iid_trial": 0.0034409848558027713,
+        "policy": "message_sign_changes",
+        "rate_index": 1,
+        "syndrome_failures": 81,
+        "trials": 11180520
+      },
+      {
+        "candidate_mean_branches": 2.179764556156538,
+        "candidate_p99_branches": 1.0,
+        "error_rate": 0.005,
+        "logical_error_ci95_high": 0.0002783901907365266,
+        "logical_error_ci95_low": 0.00016020942134165427,
+        "logical_error_rate": 0.00021119056569504928,
+        "logical_failures": 50,
+        "logical_to_physical_ratio": 0.04223811313900985,
+        "mean_branches_per_iid_trial": 0.08681199393460695,
+        "policy": "signed_llr_accumulation",
+        "rate_index": 2,
+        "syndrome_failures": 50,
+        "trials": 236753
+      },
+      {
+        "candidate_mean_branches": 2.879308516279563,
+        "candidate_p99_branches": 2.0,
+        "error_rate": 0.005,
+        "logical_error_ci95_high": 0.0003498805622591341,
+        "logical_error_ci95_low": 0.00021543133325360137,
+        "logical_error_rate": 0.00027454773540356404,
+        "logical_failures": 65,
+        "logical_to_physical_ratio": 0.05490954708071281,
+        "mean_branches_per_iid_trial": 0.11467225336109785,
+        "policy": "message_sign_changes",
+        "rate_index": 2,
+        "syndrome_failures": 65,
+        "trials": 236753
+      }
+    ],
+    "rates": [
+      0.001,
+      0.0025,
+      0.005
+    ],
+    "stopping": "first common trial at which both policies have at least the target logical failures"
+  },
+  "name": "gb254-earlier-branch-wider-beam-policy-comparison",
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "a6dcb492a814ad43f1e80ac2fee40c04c45f1412",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "question": "Does earlier branching with a wider beam distinguish message-sign-change branching from signed-LLR accumulation on GB-254?",
+  "safe_weight_validation": {
+    "all_proven_successful": true,
+    "elapsed_seconds": 100.39648125017993,
+    "logical_failures_by_policy_and_weight": {
+      "message_sign_changes": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "signed_llr_accumulation": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      }
+    },
+    "maximum_weight": 3,
+    "supports_tested_by_weight": {
+      "0": 1,
+      "1": 254,
+      "2": 32131,
+      "3": 2699004
+    },
+    "total_supports_tested": 2731390,
+    "workers": 8
+  },
+  "schema_version": 1,
+  "screening": {
+    "configs": [
+      {
+        "beam_width": 8,
+        "config_name": "paper-30x8",
+        "initial_iterations": 30,
+        "selectable": false
+      },
+      {
+        "beam_width": 32,
+        "config_name": "early-8x32",
+        "initial_iterations": 8,
+        "selectable": true
+      },
+      {
+        "beam_width": 32,
+        "config_name": "early-4x32",
+        "initial_iterations": 4,
+        "selectable": true
+      },
+      {
+        "beam_width": 16,
+        "config_name": "early-2x16",
+        "initial_iterations": 2,
+        "selectable": true
+      },
+      {
+        "beam_width": 32,
+        "config_name": "early-2x32",
+        "initial_iterations": 2,
+        "selectable": true
+      }
+    ],
+    "paired_errors": 135,
+    "population": "balanced deterministic challenge set; not an iid logical-error-rate estimate",
+    "selected_config": {
+      "active_searches": 111,
+      "beam_width": 32,
+      "both_fail": 79,
+      "both_succeed": 52,
+      "branch_count_differences": 15,
+      "config_name": "early-2x32",
+      "discordant_outcomes": 4,
+      "elapsed_seconds": 99.80700733303092,
+      "initial_iterations": 2,
+      "iterations_per_round": 20,
+      "leader_failures": 82,
+      "leader_regressions": 3,
+      "leader_rescues": 1,
+      "max_rounds": 10,
+      "net_leader_rescues": -2,
+      "paired_errors": 135,
+      "paired_exact_p_value": 0.625,
+      "paper_failures": 80,
+      "selectable": true,
+      "selected": true,
+      "terminal_path_differences": 110
+    },
+    "selection_rule": "maximize discordant logical outcomes, then terminal-path differences, then beam width, then earlier branching",
+    "summaries": [
+      {
+        "active_searches": 83,
+        "beam_width": 8,
+        "both_fail": 83,
+        "both_succeed": 52,
+        "branch_count_differences": 0,
+        "config_name": "paper-30x8",
+        "discordant_outcomes": 0,
+        "elapsed_seconds": 32.76117100007832,
+        "initial_iterations": 30,
+        "iterations_per_round": 20,
+        "leader_failures": 83,
+        "leader_regressions": 0,
+        "leader_rescues": 0,
+        "max_rounds": 10,
+        "net_leader_rescues": 0,
+        "paired_errors": 135,
+        "paired_exact_p_value": 1.0,
+        "paper_failures": 83,
+        "selectable": false,
+        "selected": false,
+        "terminal_path_differences": 83
+      },
+      {
+        "active_searches": 83,
+        "beam_width": 32,
+        "both_fail": 83,
+        "both_succeed": 52,
+        "branch_count_differences": 0,
+        "config_name": "early-8x32",
+        "discordant_outcomes": 0,
+        "elapsed_seconds": 100.23790587484837,
+        "initial_iterations": 8,
+        "iterations_per_round": 20,
+        "leader_failures": 83,
+        "leader_regressions": 0,
+        "leader_rescues": 0,
+        "max_rounds": 10,
+        "net_leader_rescues": 0,
+        "paired_errors": 135,
+        "paired_exact_p_value": 1.0,
+        "paper_failures": 83,
+        "selectable": true,
+        "selected": false,
+        "terminal_path_differences": 83
+      },
+      {
+        "active_searches": 87,
+        "beam_width": 32,
+        "both_fail": 82,
+        "both_succeed": 53,
+        "branch_count_differences": 2,
+        "config_name": "early-4x32",
+        "discordant_outcomes": 0,
+        "elapsed_seconds": 100.68290358409286,
+        "initial_iterations": 4,
+        "iterations_per_round": 20,
+        "leader_failures": 82,
+        "leader_regressions": 0,
+        "leader_rescues": 0,
+        "max_rounds": 10,
+        "net_leader_rescues": 0,
+        "paired_errors": 135,
+        "paired_exact_p_value": 1.0,
+        "paper_failures": 82,
+        "selectable": true,
+        "selected": false,
+        "terminal_path_differences": 86
+      },
+      {
+        "active_searches": 111,
+        "beam_width": 16,
+        "both_fail": 79,
+        "both_succeed": 52,
+        "branch_count_differences": 15,
+        "config_name": "early-2x16",
+        "discordant_outcomes": 4,
+        "elapsed_seconds": 58.26288895797916,
+        "initial_iterations": 2,
+        "iterations_per_round": 20,
+        "leader_failures": 82,
+        "leader_regressions": 3,
+        "leader_rescues": 1,
+        "max_rounds": 10,
+        "net_leader_rescues": -2,
+        "paired_errors": 135,
+        "paired_exact_p_value": 0.625,
+        "paper_failures": 80,
+        "selectable": true,
+        "selected": false,
+        "terminal_path_differences": 110
+      },
+      {
+        "active_searches": 111,
+        "beam_width": 32,
+        "both_fail": 79,
+        "both_succeed": 52,
+        "branch_count_differences": 15,
+        "config_name": "early-2x32",
+        "discordant_outcomes": 4,
+        "elapsed_seconds": 99.80700733303092,
+        "initial_iterations": 2,
+        "iterations_per_round": 20,
+        "leader_failures": 82,
+        "leader_regressions": 3,
+        "leader_rescues": 1,
+        "max_rounds": 10,
+        "net_leader_rescues": -2,
+        "paired_errors": 135,
+        "paired_exact_p_value": 0.625,
+        "paper_failures": 80,
+        "selectable": true,
+        "selected": true,
+        "terminal_path_differences": 110
+      }
+    ],
+    "supports_per_weight": 15,
+    "weights": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "seed": 20261014,
+  "selectors": {
+    "gb254_diagnostic_leader": "message_sign_changes",
+    "paper": "signed_llr_accumulation"
+  }
+}

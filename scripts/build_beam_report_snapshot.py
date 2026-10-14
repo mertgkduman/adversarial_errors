@@ -142,6 +142,7 @@ def build(
     input_dir: Path,
     general_dir: Path,
     exception_dir: Path,
+    architecture_dir: Path,
     output: Path,
     *,
     build_status: str,
@@ -165,6 +166,11 @@ def build(
             {key: _parse(value) for key, value in row.items()}
             for row in csv.DictReader(handle)
         ]
+    architecture_manifest = json.loads((architecture_dir / "manifest.json").read_text())
+    architecture_screening = json.loads((architecture_dir / "screening_summary.json").read_text())
+    architecture_policies = json.loads((architecture_dir / "iid_policy_summary.json").read_text())
+    architecture_paired = json.loads((architecture_dir / "iid_paired_summary.json").read_text())
+    architecture_validation = json.loads((architecture_dir / "safe_weight_validation.json").read_text())
 
     files = [
         str(input_dir / "manifest.json"),
@@ -736,6 +742,121 @@ def build(
         }
     ]
 
+    architecture_screen_rows = [
+        {
+            "configName": row["config_name"],
+            "role": "Original paper-scale reference" if not row["selectable"] else "Earlier / wider candidate",
+            "initialIterations": row["initial_iterations"],
+            "beamWidth": row["beam_width"],
+            "pairedErrors": row["paired_errors"],
+            "paperFailures": row["paper_failures"],
+            "leaderFailures": row["leader_failures"],
+            "leaderRescues": row["leader_rescues"],
+            "leaderRegressions": row["leader_regressions"],
+            "discordantOutcomes": row["discordant_outcomes"],
+            "activeSearches": row["active_searches"],
+            "terminalPathDifferences": row["terminal_path_differences"],
+            "branchCountDifferences": row["branch_count_differences"],
+            "pairedExactPValue": row["paired_exact_p_value"],
+            "selected": row["selected"],
+        }
+        for row in architecture_screening
+    ]
+    architecture_policy_lookup = {
+        (row["rate_index"], row["policy"]): row for row in architecture_policies
+    }
+    architecture_rate_rows = []
+    for paired in architecture_paired:
+        rate_index = paired["rate_index"]
+        paper = architecture_policy_lookup[(rate_index, "signed_llr_accumulation")]
+        leader = architecture_policy_lookup[(rate_index, "message_sign_changes")]
+        architecture_rate_rows.append(
+            {
+                "rateIndex": rate_index,
+                "errorRate": paired["error_rate"],
+                "trials": paired["trials"],
+                "paperFailures": paper["logical_failures"],
+                "leaderFailures": leader["logical_failures"],
+                "paperLogicalErrorRate": paper["logical_error_rate"],
+                "leaderLogicalErrorRate": leader["logical_error_rate"],
+                "paperCi95Low": paper["logical_error_ci95_low"],
+                "paperCi95High": paper["logical_error_ci95_high"],
+                "leaderCi95Low": leader["logical_error_ci95_low"],
+                "leaderCi95High": leader["logical_error_ci95_high"],
+                "leaderToPaperFailureRatio": leader["logical_failures"] / paper["logical_failures"],
+                "paperLogicalToPhysicalRatio": paper["logical_to_physical_ratio"],
+                "leaderLogicalToPhysicalRatio": leader["logical_to_physical_ratio"],
+                "leaderRescues": paired["leader_rescues"],
+                "leaderRegressions": paired["leader_regressions"],
+                "discordantOutcomes": paired["discordant_outcomes"],
+                "pairedExactPValue": paired["paired_exact_p_value"],
+                "activeSearches": paired["active_searches"],
+                "terminalPathDifferences": paired["terminal_path_differences"],
+                "branchCountDifferences": paired["branch_count_differences"],
+                "decodedCandidateTrials": paired["decoded_candidate_trials"],
+                "stoppingPassed": paired["stopping_passed"],
+            }
+        )
+    architecture_policy_rows = [
+        {
+            "rateIndex": row["rate_index"],
+            "errorRate": row["error_rate"],
+            "policy": row["policy"],
+            "metric": METRIC_LABELS[row["policy"]],
+            "trials": row["trials"],
+            "logicalFailures": row["logical_failures"],
+            "logicalErrorRate": row["logical_error_rate"],
+            "ci95Low": row["logical_error_ci95_low"],
+            "ci95High": row["logical_error_ci95_high"],
+            "logicalToPhysicalRatio": row["logical_to_physical_ratio"],
+            "syndromeFailures": row["syndrome_failures"],
+            "meanBranchesPerIidTrial": row["mean_branches_per_iid_trial"],
+            "candidateMeanBranches": row["candidate_mean_branches"],
+            "candidateP99Branches": row["candidate_p99_branches"],
+        }
+        for row in architecture_policies
+    ]
+    selected_architecture = architecture_manifest["screening"]["selected_config"]
+    architecture_validation_rows = [
+        {
+            "initialIterations": selected_architecture["initial_iterations"],
+            "beamWidth": selected_architecture["beam_width"],
+            "safeMaximumWeight": architecture_validation["maximum_weight"],
+            "supportsTested": architecture_validation["total_supports_tested"],
+            "supportsByWeight": ", ".join(
+                f"w{weight}: {count:,}"
+                for weight, count in sorted(
+                    (int(weight), count)
+                    for weight, count in architecture_validation["supports_tested_by_weight"].items()
+                )
+            ),
+            "allSuccessful": architecture_validation["all_proven_successful"],
+            "elapsedSeconds": architecture_validation["elapsed_seconds"],
+        }
+    ]
+    architecture_global_rows = [
+        {
+            "initialIterations": selected_architecture["initial_iterations"],
+            "beamWidth": selected_architecture["beam_width"],
+            "screenPairedErrors": selected_architecture["paired_errors"],
+            "screenDiscordantOutcomes": selected_architecture["discordant_outcomes"],
+            "screenLeaderRescues": selected_architecture["leader_rescues"],
+            "screenLeaderRegressions": selected_architecture["leader_regressions"],
+            "iidRatePoints": len(architecture_rate_rows),
+            "iidPairedTrials": sum(row["trials"] for row in architecture_rate_rows),
+            "iidDiscordantOutcomes": sum(row["discordantOutcomes"] for row in architecture_rate_rows),
+            "iidLeaderRescues": sum(row["leaderRescues"] for row in architecture_rate_rows),
+            "iidLeaderRegressions": sum(row["leaderRegressions"] for row in architecture_rate_rows),
+            "iidPairedExactPValue": _two_sided_binomial(
+                sum(row["leaderRescues"] for row in architecture_rate_rows),
+                sum(row["discordantOutcomes"] for row in architecture_rate_rows),
+            ),
+            "pointsPassingStopping": sum(row["stoppingPassed"] for row in architecture_rate_rows),
+            "failureTargetPerPolicy": architecture_manifest["iid_campaign"]["failure_target_per_policy"],
+            "safeSupportsExhaustivelyTested": architecture_validation["total_supports_tested"],
+        }
+    ]
+
     generated = datetime.now(UTC).isoformat()
     common_source = _source("Held-out beam-selector comparison", files, metric_definitions)
     general_source = {
@@ -793,6 +914,35 @@ def build(
             {"label": "Decoded candidate", "definition": "A sampled trial above the exhaustively proven safe-weight threshold; these are the only trials requiring an explicit decoder call."},
         ],
     }
+    architecture_source = {
+        "label": "GB-254 earlier-branching, wider-beam comparison",
+        "files": [
+            str(architecture_dir / "manifest.json"),
+            str(architecture_dir / "screening_runs.csv.gz"),
+            str(architecture_dir / "screening_summary.json"),
+            str(architecture_dir / "iid_runs.csv.gz"),
+            str(architecture_dir / "iid_policy_summary.json"),
+            str(architecture_dir / "iid_paired_summary.json"),
+            str(architecture_dir / "safe_weight_validation.json"),
+        ],
+        "filters": [
+            "GB-254 binary X-sector decoding with perfect syndrome information.",
+            "The architecture screen uses 135 paired challenge errors: 15 uniformly sampled supports at every weight from 4 through 12. It is balanced by weight and is not an IID logical-error-rate estimate.",
+            "Only root iterations and beam width vary in the screen. Per-round iterations (20), round cap (10), min-sum updates, first-valid return, warm starts, and signed-LLR path pruning are fixed.",
+            "The selected 2-iteration, width-32 configuration is evaluated on IID Bernoulli errors at 0.1%, 0.25%, and 0.5% until both policies have at least 50 logical failures.",
+            "Errors through weight 3 are skipped only after exhaustive success under both selectors for the selected architecture.",
+        ],
+        "evidenceFlow": [
+            {"title": "Controlled architecture screen", "detail": "The original 30×8 setting and four earlier/wider variants decode the same deterministic challenge errors."},
+            {"title": "Predeclared selection", "detail": "Choose the candidate with most logical-outcome discordance, then path discordance, then wider beam, then earlier root."},
+            {"title": "High-statistics IID validation", "detail": "Both selectors decode identical random errors at each requested rate under a common 50-failure floor."},
+        ],
+        "metricDefinitions": [
+            *metric_definitions,
+            {"label": "Terminal-path difference", "definition": "The two selectors finish with different masked variable/value sequences, whether or not their logical outcomes differ."},
+            {"label": "Discordant outcome", "definition": "Exactly one selector succeeds logically on the paired physical error."},
+        ],
+    }
     snapshot = {
         "surface": "report",
         "title": "From half-stabilizer diagnosis to general beam decoding",
@@ -819,6 +969,11 @@ def build(
             "exception_rate_results": {"rows": exception_rate_rows, "source": exception_source},
             "exception_policy_results": {"rows": exception_policy_rows, "source": exception_source},
             "exception_validation": {"rows": exception_validation_rows, "source": exception_source},
+            "architecture_global_summary": {"rows": architecture_global_rows, "source": architecture_source},
+            "architecture_screening": {"rows": architecture_screen_rows, "source": architecture_source},
+            "architecture_rate_results": {"rows": architecture_rate_rows, "source": architecture_source},
+            "architecture_policy_results": {"rows": architecture_policy_rows, "source": architecture_source},
+            "architecture_validation": {"rows": architecture_validation_rows, "source": architecture_source},
         },
         "metadata": {
             "question": manifest["question"],
@@ -836,6 +991,12 @@ def build(
                 "beam": exception_manifest["beam"],
                 "sampling": exception_manifest["sampling"],
             },
+            "architecture": {
+                "question": architecture_manifest["question"],
+                "screening": architecture_manifest["screening"],
+                "fixedBeamSettings": architecture_manifest["fixed_beam_settings"],
+                "iidCampaign": architecture_manifest["iid_campaign"],
+            },
         },
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -847,6 +1008,7 @@ def main() -> None:
     parser.add_argument("--input", type=Path, default=Path("results/beam_metric_comparison"))
     parser.add_argument("--general-input", type=Path, default=Path("results/general_beam_performance_suppression"))
     parser.add_argument("--exception-input", type=Path, default=Path("results/exception_beam_performance"))
+    parser.add_argument("--architecture-input", type=Path, default=Path("results/gb254_beam_architecture_sweep"))
     parser.add_argument("--output", type=Path, default=Path("results/beam-metric-report-snapshot.json"))
     parser.add_argument("--mirror-output", type=Path)
     parser.add_argument("--build-status", choices=("updating", "complete"), default="complete")
@@ -855,6 +1017,7 @@ def main() -> None:
         args.input,
         args.general_input,
         args.exception_input,
+        args.architecture_input,
         args.output,
         build_status=args.build_status,
     )

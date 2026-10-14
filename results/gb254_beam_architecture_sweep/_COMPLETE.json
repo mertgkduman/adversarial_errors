@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "iid_paired_summary.json": {
+      "bytes": 1759,
+      "sha256": "2aacc5db37514e1260ad67585a2ea030354502e8cf491fd45727836e25d8b0cc"
+    },
+    "iid_policy_summary.json": {
+      "bytes": 3189,
+      "sha256": "b09d0d722e246f1a4c894a414733bfb83835ba3271e21a7c7b1ed152f3901f40"
+    },
+    "iid_runs.csv.gz": {
+      "bytes": 7724867,
+      "sha256": "2311bffe6d4aab57213c5c79776e5295cfc60ed0ee01c5bf6b2285fcf01793e1"
+    },
+    "manifest.json": {
+      "bytes": 13809,
+      "sha256": "dfd263884653162d76e472f3350652cd20897333cd60e79f46c1417805dca817"
+    },
+    "safe_weight_validation.json": {
+      "bytes": 485,
+      "sha256": "0aff486a8cad992a83d5502df0f1a3dcad07938bf4b766a9f48e223ddaadebb4"
+    },
+    "screening_runs.csv.gz": {
+      "bytes": 48100,
+      "sha256": "26f2e42f372a9a381bea7a6988068993e861a48ca9d3d153b88383aebbb87bf9"
+    },
+    "screening_summary.json": {
+      "bytes": 3037,
+      "sha256": "8caf4b92b4ed96bb80450c334bb20a6139cb2721c77f3986c0772fa2728ab835"
+    }
+  }
+}
