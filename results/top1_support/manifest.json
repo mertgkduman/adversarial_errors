@@ -1,0 +1,283 @@
+{
+  "artifacts": {
+    "RESULTS.md": {
+      "bytes": 18667,
+      "sha256": "6b08bae4df1c30c281008abf2c6e92cc6eaae8659a374dff60cc02ef494d48c2"
+    },
+    "summary.json": {
+      "bytes": 871967,
+      "sha256": "b17a5abd63ac0129c105024d44c0e4b7c86c8a3d21a7bc25efb63343dbcab8e2"
+    },
+    "top1_by_code.csv": {
+      "bytes": 222694,
+      "sha256": "63631839302145582c537db1f954b992ebc4b20dcd0cac96a7967c1cbb8dd414"
+    },
+    "top1_overall.csv": {
+      "bytes": 12003,
+      "sha256": "a388c4eb0b990c820525939d3600b0d35a7f0062a74610439d1646870e8d0b53"
+    }
+  },
+  "cases": [
+    {
+      "code": "surface-toric-d3",
+      "n": 18,
+      "pair_table": "results/literature_diagnostics/surface-toric-d3/pairs.csv.gz",
+      "pairs": 27,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 27
+    },
+    {
+      "code": "surface-toric-d7",
+      "n": 98,
+      "pair_table": "results/literature_diagnostics/surface-toric-d7/pairs.csv.gz",
+      "pairs": 147,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 147
+    },
+    {
+      "code": "color-triangular-d3",
+      "n": 7,
+      "pair_table": "results/literature_diagnostics/color-triangular-d3/pairs.csv.gz",
+      "pairs": 9,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 6
+    },
+    {
+      "code": "color-triangular-d7",
+      "n": 37,
+      "pair_table": "results/literature_diagnostics/color-triangular-d7/pairs.csv.gz",
+      "pairs": 117,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 114
+    },
+    {
+      "code": "color-triangular-d11",
+      "n": 91,
+      "pair_table": "results/literature_diagnostics/color-triangular-d11/pairs.csv.gz",
+      "pairs": 345,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 342
+    },
+    {
+      "code": "bb-72",
+      "n": 72,
+      "pair_table": "results/literature_diagnostics/bb-72/pairs.csv.gz",
+      "pairs": 360,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 360
+    },
+    {
+      "code": "gross-144",
+      "n": 144,
+      "pair_table": "results/literature_diagnostics/gross-144/pairs.csv.gz",
+      "pairs": 720,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 720
+    },
+    {
+      "code": "toric-4d-l2",
+      "n": 96,
+      "pair_table": "results/literature_diagnostics/toric-4d-l2/pairs.csv.gz",
+      "pairs": 640,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 640
+    },
+    {
+      "code": "x-cube-l3",
+      "n": 81,
+      "pair_table": "results/literature_diagnostics/x-cube-l3/pairs.csv.gz",
+      "pairs": 12474,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 12474
+    },
+    {
+      "code": "b1-lifted-product-882",
+      "n": 882,
+      "pair_table": "results/literature_diagnostics/b1-lifted-product-882/pairs.csv.gz",
+      "pairs": 4410,
+      "sector": "x",
+      "source_campaign": "literature_diagnostics",
+      "unique_syndromes": 4410
+    },
+    {
+      "code": "bb-90",
+      "n": 90,
+      "pair_table": "results/literature_code_diagnostics/bb-90/pairs.csv.gz",
+      "pairs": 450,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 450
+    },
+    {
+      "code": "bb-108",
+      "n": 108,
+      "pair_table": "results/literature_code_diagnostics/bb-108/pairs.csv.gz",
+      "pairs": 540,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 540
+    },
+    {
+      "code": "bb-288",
+      "n": 288,
+      "pair_table": "results/literature_code_diagnostics/bb-288/pairs.csv.gz",
+      "pairs": 1440,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 1440
+    },
+    {
+      "code": "cyclic-hgp-450",
+      "n": 450,
+      "pair_table": "results/literature_code_diagnostics/cyclic-hgp-450/pairs.csv.gz",
+      "pairs": 2250,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 2250
+    },
+    {
+      "code": "t1-126",
+      "n": 126,
+      "pair_table": "results/literature_code_diagnostics/t1-126/pairs.csv.gz",
+      "pairs": 630,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 630
+    },
+    {
+      "code": "lp-tanner-1054",
+      "n": 1054,
+      "pair_table": "results/literature_code_diagnostics/lp-tanner-1054/pairs.csv.gz",
+      "pairs": 16275,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 16275
+    },
+    {
+      "code": "coprime-bb-126",
+      "n": 126,
+      "pair_table": "results/literature_code_diagnostics/coprime-bb-126/pairs.csv.gz",
+      "pairs": 630,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 630
+    },
+    {
+      "code": "coprime-bb-154",
+      "n": 154,
+      "pair_table": "results/literature_code_diagnostics/coprime-bb-154/pairs.csv.gz",
+      "pairs": 770,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 770
+    },
+    {
+      "code": "gb-254",
+      "n": 254,
+      "pair_table": "results/literature_code_diagnostics/gb-254/pairs.csv.gz",
+      "pairs": 16002,
+      "sector": "x",
+      "source_campaign": "literature_code_diagnostics",
+      "unique_syndromes": 16002
+    },
+    {
+      "code": "toric-4d-l2",
+      "n": 96,
+      "pair_table": "results/even_weight_candidates/toric-4d-l2-z/pairs.csv",
+      "pairs": 640,
+      "sector": "z",
+      "source_campaign": "even_weight_candidates",
+      "unique_syndromes": 640
+    },
+    {
+      "code": "x-cube-l3",
+      "n": 81,
+      "pair_table": "results/even_weight_candidates/x-cube-l3-z/pairs.csv",
+      "pairs": 243,
+      "sector": "z",
+      "source_campaign": "even_weight_candidates",
+      "unique_syndromes": 189
+    },
+    {
+      "code": "b1-lifted-product-882",
+      "n": 882,
+      "pair_table": "results/even_weight_candidates/b1-lifted-product-882-z/pairs.csv",
+      "pairs": 4410,
+      "sector": "z",
+      "source_campaign": "even_weight_candidates",
+      "unique_syndromes": 4410
+    }
+  ],
+  "decoder": {
+    "bp4_scalar": "CSS sector LLR",
+    "clip": 50.0,
+    "early_stopping": false,
+    "error_rate": 0.05,
+    "iterations": 20,
+    "names": [
+      "binary",
+      "bp4"
+    ],
+    "schedule": "parallel"
+  },
+  "metric_families": {
+    "literature": {
+      "directions": {
+        "hard_decision_flip_count": "high",
+        "message_sign_changes": "high",
+        "probability_variation_tail20": "high",
+        "rewinding_score": "high",
+        "signed_llr_accumulation": "low",
+        "uncertainty_instability_tail20": "high"
+      }
+    },
+    "marginal": {
+      "low_is_support": [
+        "abs_time_mean",
+        "lag_two_residual"
+      ],
+      "windows": [
+        6,
+        20
+      ]
+    }
+  },
+  "name": "top1-degeneracy-support-recovery",
+  "population": {
+    "case_count": 22,
+    "code_count": 19,
+    "pairs": 63529,
+    "unique_syndromes": 63466
+  },
+  "provenance": {
+    "adversarial_errors": "0.1.0",
+    "git": {
+      "branch": "main",
+      "commit": "b74e619893da3d69b21474c853efec78a688b4a2",
+      "dirty": true
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "pydantic": "2.14.0",
+    "python": "3.12.13"
+  },
+  "schema_version": 1,
+  "target": "first-ranked qubit belongs to full stabilizer support (selected half union complement)",
+  "tie_policy": {
+    "absolute_tolerance": 1e-12,
+    "all": "every maximum-score tie member is in support",
+    "any": "at least one maximum-score tie member is in support",
+    "deterministic": "descending directed score, smallest qubit index first",
+    "fractional": "support members in maximum-score tie / maximum-score tie size"
+  }
+}

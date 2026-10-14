@@ -1,0 +1,24 @@
+{
+  "artifacts": {
+    "RESULTS.md": {
+      "bytes": 18667,
+      "sha256": "6b08bae4df1c30c281008abf2c6e92cc6eaae8659a374dff60cc02ef494d48c2"
+    },
+    "manifest.json": {
+      "bytes": 8117,
+      "sha256": "90f2ef8fb32152f71807ee76cf3aabfca714fab27ccfbe0d266e12b10ef8b06f"
+    },
+    "summary.json": {
+      "bytes": 871967,
+      "sha256": "b17a5abd63ac0129c105024d44c0e4b7c86c8a3d21a7bc25efb63343dbcab8e2"
+    },
+    "top1_by_code.csv": {
+      "bytes": 222694,
+      "sha256": "63631839302145582c537db1f954b992ebc4b20dcd0cac96a7967c1cbb8dd414"
+    },
+    "top1_overall.csv": {
+      "bytes": 12003,
+      "sha256": "a388c4eb0b990c820525939d3600b0d35a7f0062a74610439d1646870e8d0b53"
+    }
+  }
+}
