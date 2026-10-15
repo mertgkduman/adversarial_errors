@@ -14,6 +14,8 @@ from .algebra import (
     css_logicals,
     css_pauli_checks,
     gf2_rank,
+    gf2_row_basis,
+    phase_free_pauli_matrix,
     stable_array_hash,
 )
 
@@ -32,6 +34,31 @@ class CSSCode:
     logical_x: NDArray[np.uint8] = field(init=False, repr=False)
     logical_z: NDArray[np.uint8] = field(init=False, repr=False)
     matrix_hash: str = field(init=False)
+    canonical_hash: str = field(init=False)
+
+    @classmethod
+    def from_pauli_checks(
+        cls,
+        name: str,
+        checks: object,
+        *,
+        metadata: dict[str, Any] | None = None,
+    ) -> CSSCode:
+        """Construct a CSS code from pure-X and pure-Z phase-free checks."""
+        paulis = phase_free_pauli_matrix(checks)
+        if paulis.shape[1] == 0:
+            raise ValueError("phase-free Pauli checks must have positive width")
+        if np.any(paulis == 3):
+            raise ValueError("Y-containing rows are not CSS-compatible")
+        has_x = np.any(paulis == 1, axis=1)
+        has_z = np.any(paulis == 2, axis=1)
+        if np.any(~has_x & ~has_z):
+            raise ValueError("all-identity generator rows are not allowed")
+        if np.any(has_x & has_z):
+            raise ValueError("mixed X/Z rows are not CSS-compatible")
+        hx = np.asarray(paulis[has_x] == 1, dtype=np.uint8)
+        hz = np.asarray(paulis[has_z] == 2, dtype=np.uint8)
+        return cls(name=name, hx=hx, hz=hz, metadata={} if metadata is None else dict(metadata))
 
     def __post_init__(self) -> None:
         hx = binary_matrix(self.hx)
@@ -64,6 +91,15 @@ class CSSCode:
             "matrix_hash",
             stable_array_hash(hx, hz, labels=("css-code-v1", self.name)),
         )
+        object.__setattr__(
+            self,
+            "canonical_hash",
+            stable_array_hash(
+                gf2_row_basis(hx),
+                gf2_row_basis(hz),
+                labels=("css-code-row-spaces-v1",),
+            ),
+        )
 
     @property
     def n(self) -> int:
@@ -88,7 +124,7 @@ class CSSCode:
             "x_check_weights": sorted(set(x_weights.tolist())),
             "z_check_weights": sorted(set(z_weights.tolist())),
             "matrix_hash": self.matrix_hash,
+            "canonical_hash": self.canonical_hash,
             "logical_pairs": int(self.logical_x.shape[0]),
             "metadata": dict(self.metadata),
         }
-

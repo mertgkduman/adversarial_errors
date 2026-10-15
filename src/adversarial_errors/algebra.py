@@ -21,6 +21,18 @@ def binary_matrix(value: object, *, ndim: int = 2) -> BinaryArray:
     return np.asarray(array, dtype=np.uint8).copy()
 
 
+def phase_free_pauli_matrix(value: object, *, ndim: int = 2) -> BinaryArray:
+    """Return an owned I/X/Z/Y array after validating the original values."""
+    array = np.asarray(value)
+    if array.ndim != ndim:
+        raise ValueError(f"expected a {ndim}-dimensional array, got {array.ndim}")
+    if not np.issubdtype(array.dtype, np.integer):
+        raise ValueError("phase-free Pauli arrays must use an integer dtype")
+    if np.any(array < 0) or np.any(array > 3):
+        raise ValueError("Pauli values must use I=0, X=1, Z=2, Y=3")
+    return np.asarray(array, dtype=np.uint8).copy()
+
+
 def gf2_rref(matrix: object) -> tuple[BinaryArray, tuple[int, ...]]:
     a = binary_matrix(matrix)
     rows, cols = a.shape
@@ -176,4 +188,3 @@ def stable_array_hash(*arrays: object, labels: Iterable[str] = ()) -> str:
         digest.update(str(array.shape).encode("ascii"))
         digest.update(array.tobytes())
     return digest.hexdigest()
-
