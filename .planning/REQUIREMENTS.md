@@ -8,23 +8,23 @@
 ### Code Artifacts
 
 - [x] **CODE-01**: Researcher can import CSS or phase-free Pauli check matrices and receive validation of their alphabet, dimensions, commutation, ranks, encoded dimension, logical basis, and canonical hashes.
-- [ ] **CODE-02**: Researcher can generate validated surface-code instances at configurable supported sizes.
-- [ ] **CODE-03**: Researcher can generate validated triangular color-code instances including the Steane code and at least one larger instance.
+- [x] **CODE-02**: Researcher can generate validated surface-code instances at configurable supported sizes.
+- [x] **CODE-03**: Researcher can generate validated triangular color-code instances including the Steane code and at least one larger instance.
 - [ ] **CODE-04**: Researcher can generate the canonical bivariate-bicycle `[[72,12,6]]` and gross `[[144,12,12]]` codes from versioned, authenticated recipes.
 
 ### Adversarial Pairs
 
-- [ ] **PAIR-01**: Researcher can list eligible nonzero even-weight stabilizer generators and construct an error on exactly half of a selected support together with its complementary half.
+- [x] **PAIR-01**: Researcher can list eligible nonzero even-weight stabilizer generators and construct an error on exactly half of a selected support together with its complementary half.
 - [ ] **PAIR-02**: Researcher can enumerate or sample half-stabilizer pairs without double-counting a half and its complement as independent pairs.
-- [ ] **PAIR-03**: Every generated pair records machine-checked evidence that its members have equal syndrome, differ by the selected stabilizer, have the declared weights, and are stabilizer-equivalent.
-- [ ] **PAIR-04**: Every generated pair records the analytical channel log-prior ratio and is labeled equal-posterior only when that ratio meets the configured tolerance.
+- [x] **PAIR-03**: Every generated pair records machine-checked evidence that its members have equal syndrome, differ by the selected stabilizer, have the declared weights, and are stabilizer-equivalent.
+- [x] **PAIR-04**: Every generated pair records the analytical channel log-prior ratio and is labeled equal-posterior only when that ratio meets the configured tolerance.
 - [ ] **PAIR-05**: Researcher can choose deterministic, seeded-random, or exhaustive-small-check pair selection and reproduce the selected pair from recorded parameters.
 
 ### Binary BP
 
-- [ ] **BINA-01**: Researcher can run pure product-sum binary BP independently on the relevant CSS X and Z sectors under configurable binary-symmetric or explicit per-bit priors.
-- [ ] **BINA-02**: A binary BP run executes a configured fixed number of parallel-schedule iterations while recording the first syndrome-match iteration without stopping early.
-- [ ] **BINA-03**: A binary BP run retains the posterior LLR for every bit after every completed iteration using a documented sign convention.
+- [x] **BINA-01**: Researcher can run pure product-sum binary BP independently on the relevant CSS X and Z sectors under configurable binary-symmetric or explicit per-bit priors.
+- [x] **BINA-02**: A binary BP run executes a configured fixed number of parallel-schedule iterations while recording the first syndrome-match iteration without stopping early.
+- [x] **BINA-03**: A binary BP run retains the posterior LLR for every bit after every completed iteration using a documented sign convention.
 
 ### BP4
 
@@ -41,8 +41,8 @@
 
 ### Diagnostics
 
-- [ ] **DIAG-01**: Researcher can configure an iteration window and compute per-bit/qubit time averages, mean absolute averaged LLR or contrast, and support-level aggregates for both members of an adversarial pair.
-- [ ] **DIAG-02**: Researcher can inspect per-iteration deviations from the selected average, including RMS deviation, maximum deviation, sign-flip count, and period-two amplitude.
+- [x] **DIAG-01**: Researcher can configure an iteration window and compute per-bit/qubit time averages, mean absolute averaged LLR or contrast, and support-level aggregates for both members of an adversarial pair.
+- [x] **DIAG-02**: Researcher can inspect per-iteration deviations from the selected average, including RMS deviation, maximum deviation, sign-flip count, and period-two amplitude.
 - [ ] **DIAG-03**: BP4 diagnostics provide explicitly named local identity-versus-stabilizer-Pauli contrast, any-error LLR, and Pauli entropy while preserving the full four-state beliefs as authoritative.
 - [ ] **DIAG-04**: Each run classifies the residual as exact representative match, stabilizer-equivalent success, logical failure, syndrome failure, or iteration-limit outcome.
 - [ ] **DIAG-05**: Researcher can compare raw and support-normalized diagnostic metrics across surface, color, `[[72,12,6]]`, and `[[144,12,12]]` experiments.
@@ -90,17 +90,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | CODE-01 | Phase 1 | Complete |
-| CODE-02 | Phase 1 | Pending |
-| CODE-03 | Phase 1 | Pending |
+| CODE-02 | Phase 1 | Complete |
+| CODE-03 | Phase 1 | Complete |
 | CODE-04 | Phase 2 | Pending |
-| PAIR-01 | Phase 1 | Pending |
+| PAIR-01 | Phase 1 | Complete |
 | PAIR-02 | Phase 3 | Pending |
-| PAIR-03 | Phase 1 | Pending |
-| PAIR-04 | Phase 1 | Pending |
+| PAIR-03 | Phase 1 | Complete |
+| PAIR-04 | Phase 1 | Complete |
 | PAIR-05 | Phase 3 | Pending |
-| BINA-01 | Phase 1 | Pending |
-| BINA-02 | Phase 1 | Pending |
-| BINA-03 | Phase 1 | Pending |
+| BINA-01 | Phase 1 | Complete |
+| BINA-02 | Phase 1 | Complete |
+| BINA-03 | Phase 1 | Complete |
 | BP4-01 | Phase 2 | Pending |
 | BP4-02 | Phase 2 | Pending |
 | BP4-03 | Phase 2 | Pending |
@@ -108,8 +108,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DECO-02 | Phase 2 | Pending |
 | DECO-03 | Phase 2 | Pending |
 | DECO-04 | Phase 2 | Pending |
-| DIAG-01 | Phase 1 | Pending |
-| DIAG-02 | Phase 1 | Pending |
+| DIAG-01 | Phase 1 | Complete |
+| DIAG-02 | Phase 1 | Complete |
 | DIAG-03 | Phase 2 | Pending |
 | DIAG-04 | Phase 3 | Pending |
 | DIAG-05 | Phase 3 | Pending |

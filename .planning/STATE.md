@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
-status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-10-15T00:31:50.916Z"
+status: verifying
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-10-15T01:09:36.809Z"
 last_activity: 2026-10-14
 last_activity_desc: Phase 01 execution started
-state_head: 4f1483c7b3bbec63a38c1d703bedb544eba81ca8
+state_head: ddfa3c08db4b9821badf2873d5d36ce71e6c9f96
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 
 Phase: 01 (Binary Adversarial Trace MVP) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-10-14 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
@@ -54,6 +54,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P01 | 9 min | 2 tasks | 7 files |
+| Phase 01 P02 | 11 min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -97,11 +98,12 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 01]: Keep validate --suite intact while adding mutually exclusive validate --config through load_campaign_config. — Preserves the published CLI while making resolved TOML validation independently observable.
 - [Phase 01]: Preserve name-sensitive matrix_hash and add a versioned canonical row-space hash. — Maintains manifest and replay compatibility while giving aliases and redundant generator presentations one content identity.
 - [Phase 01]: Reject non-CSS Pauli rows before narrowing or CSS construction. — Fail-closed validation prevents Y, mixed-sector, identity-only, and invalid numeric inputs from being misrepresented as validated CSS codes.
-
+- [Phase 01]: Keep pair_hash structural and unchanged by additive channel/tolerance provenance.
+- [Phase 01]: Freeze pair proof metadata only after fail-closed validation and convert it to a plain dictionary only at JSON serialization boundaries.
+- [Phase 01]: Treat later-phase BP4, BB/gross, affine, beam, and transfer suites as regression guards rather than Phase 1 acceptance evidence.
 ### Pending Todos
 
 None yet.
-
 ### Blockers/Concerns
 
 None.
@@ -143,6 +145,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-10-15T00:31:50.890Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-10-15T01:09:36.776Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None

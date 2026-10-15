@@ -30,7 +30,7 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
   3. Researcher can run product-sum binary BP for an exact iteration count and inspect every posterior bit LLR even if a hard decision matched the syndrome earlier.
   4. Researcher can use the CLI to view a configured-window average, mean absolute averaged LLR, deviations, sign flips, and period-two amplitude for both pair members.
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans executed
 
 Plans:
 **Wave 1**
@@ -39,7 +39,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Complete immutable pair provenance and seal requirement-level acceptance evidence.
+- [x] 01-02-PLAN.md — Complete immutable pair provenance and seal requirement-level acceptance evidence.
 
 ### Phase 2: BP4 and Bivariate-Bicycle Slice
 
@@ -89,6 +89,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Binary Adversarial Trace MVP | 1/2 | In Progress|  |
+| 1. Binary Adversarial Trace MVP | 2/2 | In Progress|  |
 | 2. BP4 and Bivariate-Bicycle Slice | 0/2 | Not started | - |
 | 3. Reproducible Cross-Code Campaigns | 0/2 | Not started | - |
