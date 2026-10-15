@@ -1,0 +1,23 @@
+schema_version = 1
+
+[[experiments]]
+name = "surface-d3-x"
+code = "surface"
+distance = 3
+sector = "x"
+error_rate = 0.05
+iterations = 6
+window = 4
+seed = 101
+decoders = ["binary"]
+
+[[experiments]]
+name = "color-d3-x"
+code = "color"
+distance = 3
+sector = "x"
+error_rate = 0.05
+iterations = 6
+window = 4
+seed = 102
+decoders = ["binary"]
