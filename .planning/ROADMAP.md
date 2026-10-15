@@ -26,12 +26,11 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
   2. Researcher can select an even-weight stabilizer and obtain a half/complement pair whose syndrome, stabilizer equivalence, weight, and BSC prior equality are machine-verified.
   3. Researcher can run product-sum binary BP for an exact iteration count and inspect every posterior bit LLR even if a hard decision matched the syndrome earlier.
   4. Researcher can use the CLI to view a configured-window average, mean absolute averaged LLR, deviations, sign flips, and period-two amplitude for both pair members.
-**Plans:** 3 plans
+**Plans:** 2 plans
 
 Plans:
-- [ ] 01-01: Establish package, algebra, validated code artifacts, and surface/color constructors.
-- [ ] 01-02: Implement adversarial pair proof records and iteration-steppable binary BP.
-- [ ] 01-03: Add window diagnostics, CLI execution, and an end-to-end binary experiment fixture.
+- [ ] 01-01-PLAN.md — Prove the installed binary CLI tracer and add strict phase-free import with additive canonical identity.
+- [ ] 01-02-PLAN.md — Complete immutable pair provenance and seal requirement-level acceptance evidence.
 
 ### Phase 2: BP4 and Bivariate-Bicycle Slice
 **Goal:** A researcher can run the same fixed-iteration adversarial experiment with authoritative four-state BP4 beliefs on validated `[[72,12,6]]` and `[[144,12,12]]` codes.
