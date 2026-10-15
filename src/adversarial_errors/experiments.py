@@ -43,6 +43,7 @@ class ExperimentConfig(BaseModel):
     selection_index: int = 0
     seed: int = 0
     error_rate: float = Field(default=0.05, gt=0.0, lt=1.0)
+    pair_tolerance: float = Field(default=1e-12, ge=0.0, allow_inf_nan=False)
     iterations: int = Field(default=20, ge=1)
     window: int = Field(default=6, ge=1)
     decoders: tuple[Literal["binary", "bp4", "affine_binary"], ...] = ("binary", "bp4")
@@ -199,13 +200,18 @@ def _pair_manifest(pair: AdversarialPair) -> dict[str, Any]:
         "stabilizer_support": sorted(pair.first_support + pair.complement_support),
         "first_support": list(pair.first_support),
         "complement_support": list(pair.complement_support),
+        "first_weight": pair.first_weight,
+        "complement_weight": pair.complement_weight,
         "syndrome": pair.syndrome.tolist(),
         "selection": pair.selection,
         "selection_index": pair.selection_index,
         "seed": pair.seed,
+        "channel_model": pair.channel_model,
+        "error_rate": pair.error_rate,
+        "pair_tolerance": pair.pair_tolerance,
         "prior_log_ratio": pair.prior_log_ratio,
         "equal_posterior": pair.equal_posterior,
-        "proof": pair.proof,
+        "proof": dict(pair.proof),
     }
 
 
@@ -271,6 +277,7 @@ def run_experiment(config: ExperimentConfig, output_dir: str | Path) -> Experime
         seed=config.seed,
         selection_index=config.selection_index,
         error_rate=config.error_rate,
+        tolerance=config.pair_tolerance,
     )
     representative_errors = {"first": pair.first, "complement": pair.complement}
     trace_arrays: dict[str, np.ndarray] = {}

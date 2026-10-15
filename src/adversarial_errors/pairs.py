@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import itertools
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Literal
 
 import numpy as np
@@ -28,18 +30,23 @@ class AdversarialPair:
     complement: NDArray[np.uint8]
     first_support: tuple[int, ...]
     complement_support: tuple[int, ...]
+    first_weight: int
+    complement_weight: int
     syndrome: NDArray[np.uint8]
     selection: Selection
     seed: int
     selection_index: int
+    channel_model: Literal["binary_symmetric"]
+    error_rate: float
+    pair_tolerance: float
     prior_log_ratio: float
     equal_posterior: bool
-    proof: dict[str, bool]
+    proof: Mapping[str, bool]
     pair_hash: str
 
     @property
     def weight(self) -> int:
-        return len(self.first_support)
+        return self.first_weight
 
     def binary_errors(self) -> tuple[NDArray[np.uint8], NDArray[np.uint8]]:
         return (self.first != 0).astype(np.uint8), (self.complement != 0).astype(np.uint8)
@@ -76,6 +83,8 @@ def make_adversarial_pair(
     """Split one CSS stabilizer and prove equivalence of its two halves."""
     if not 0 < error_rate < 1:
         raise ValueError("error_rate must be strictly between zero and one")
+    if not math.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("tolerance must be finite and nonnegative")
     checks = code.hx if sector == "x" else code.hz
     eligible = eligible_stabilizers(code, sector)
     if not eligible:
@@ -139,6 +148,7 @@ def make_adversarial_pair(
     if not all(proof.values()):
         failed = [name for name, passed in proof.items() if not passed]
         raise AssertionError(f"adversarial pair proof failed: {failed}")
+    immutable_proof = MappingProxyType(dict(proof))
     pair_hash = stable_array_hash(
         stabilizer,
         first,
@@ -157,12 +167,17 @@ def make_adversarial_pair(
         complement=complement,
         first_support=first_support,
         complement_support=complement_support,
+        first_weight=len(first_support),
+        complement_weight=len(complement_support),
         syndrome=syndrome_first,
         selection=selection,
         seed=int(seed),
         selection_index=chosen_index,
+        channel_model="binary_symmetric",
+        error_rate=float(error_rate),
+        pair_tolerance=float(tolerance),
         prior_log_ratio=prior_log_ratio,
         equal_posterior=abs(prior_log_ratio) <= tolerance,
-        proof=proof,
+        proof=immutable_proof,
         pair_hash=pair_hash,
     )

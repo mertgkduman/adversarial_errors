@@ -73,6 +73,18 @@ def test_adversarial_pair_proof_is_read_only() -> None:
         pair.proof["same_syndrome"] = False
 
 
+def test_pair_hash_remains_structural_when_provenance_changes() -> None:
+    code = standard_suite()[0]
+    baseline = make_adversarial_pair(code, error_rate=0.05, tolerance=1e-12)
+    changed_provenance = make_adversarial_pair(
+        code,
+        error_rate=0.2,
+        tolerance=1e-6,
+    )
+
+    assert changed_provenance.pair_hash == baseline.pair_hash
+
+
 @pytest.mark.parametrize("tolerance", [-1.0, float("nan"), float("inf")])
 def test_adversarial_pair_rejects_invalid_tolerance(tolerance: float) -> None:
     with pytest.raises(ValueError, match="tolerance"):
