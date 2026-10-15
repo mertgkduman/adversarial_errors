@@ -30,12 +30,12 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
   3. Researcher can run product-sum binary BP for an exact iteration count and inspect every posterior bit LLR even if a hard decision matched the syndrome earlier.
   4. Researcher can use the CLI to view a configured-window average, mean absolute averaged LLR, deviations, sign flips, and period-two amplitude for both pair members.
 
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 **Wave 1**
 
-- [ ] 01-01-PLAN.md — Prove the installed binary CLI tracer and add strict phase-free import with additive canonical identity.
+- [x] 01-01-PLAN.md — Prove the installed binary CLI tracer and add strict phase-free import with additive canonical identity.
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -89,6 +89,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Binary Adversarial Trace MVP | 0/3 | Not started | - |
+| 1. Binary Adversarial Trace MVP | 1/2 | In Progress|  |
 | 2. BP4 and Bivariate-Bicycle Slice | 0/2 | Not started | - |
 | 3. Reproducible Cross-Code Campaigns | 0/2 | Not started | - |

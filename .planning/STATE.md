@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: executing
-stopped_at: Phase 1 context gathered
-last_updated: "2026-10-15T00:12:11.454Z"
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-10-15T00:31:50.916Z"
 last_activity: 2026-10-14
-last_activity_desc: "Completed quick task 261014-0pn: Validate the 4D-toric message-sign beam advantage across nine decreasing error rates"
-state_head: 9247b8f86ea6834fcf313a000160d2d95fae5755
+last_activity_desc: Phase 01 execution started
+state_head: 4f1483c7b3bbec63a38c1d703bedb544eba81ca8
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 2
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -23,16 +23,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-10-11)
 
 **Core value:** Make the half-stabilizer ambiguity directly observable through reproducible per-iteration marginal traces and quantitative diagnostics.
-**Current focus:** Phase 1 — Binary Adversarial Trace MVP
+**Current focus:** Phase 01 — Binary Adversarial Trace MVP
 
 ## Current Position
 
-Phase: 01 (Binary Adversarial Trace MVP) — READY TO EXECUTE
-Plan: 0 of 3 in current phase
+Phase: 01 (Binary Adversarial Trace MVP) — EXECUTING
+Plan: 2 of 2
 Status: Ready to execute
-Last activity: 2026-10-14 - Completed quick task 261014-0pn: Validate the 4D-toric message-sign beam advantage across nine decreasing error rates
+Last activity: 2026-10-14 — Phase 01 execution started
 
-Progress: ░░░░░░░░░░ 0%
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
@@ -49,6 +49,11 @@ Progress: ░░░░░░░░░░ 0%
 | - | - | - | - |
 
 **Recent Trend:** No execution data yet.
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P01 | 9 min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -89,6 +94,9 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - Do not infer beam-search gains from superior half-stabilizer support recovery alone: at the requested low rates X-cube exits with wrong-logical root corrections before branching, while GB-254 activates search but both signed LLR and message-sign selectors exhaust the beam budget identically.
 - For GB-254, a two-iteration root exposes branch-policy differences that 30-, 8-, and 4-iteration roots hide; under a width-32 beam, signed LLR accumulation beats message-sign changes at all three requested low rates despite message-sign changes leading half-stabilizer support diagnosis.
 - For 4D toric L=2 under paper beam8, message-sign branching beats signed LLR at all nine tested rates from 0.50% to 0.10% (475 rescues versus 211 regressions); diagnostic-to-decoder transfer remains code- and architecture-specific.
+- [Phase 01]: Keep validate --suite intact while adding mutually exclusive validate --config through load_campaign_config. — Preserves the published CLI while making resolved TOML validation independently observable.
+- [Phase 01]: Preserve name-sensitive matrix_hash and add a versioned canonical row-space hash. — Maintains manifest and replay compatibility while giving aliases and redundant generator presentations one content identity.
+- [Phase 01]: Reject non-CSS Pauli rows before narrowing or CSS construction. — Fail-closed validation prevents Y, mixed-sector, identity-only, and invalid numeric inputs from being misrepresented as validated CSS codes.
 
 ### Pending Todos
 
@@ -135,6 +143,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-10-14T19:32:57.740Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-binary-adversarial-trace-mvp/01-CONTEXT.md
+Last session: 2026-10-15T00:31:50.890Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None

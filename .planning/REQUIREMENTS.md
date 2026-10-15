@@ -7,7 +7,7 @@
 
 ### Code Artifacts
 
-- [ ] **CODE-01**: Researcher can import CSS or phase-free Pauli check matrices and receive validation of their alphabet, dimensions, commutation, ranks, encoded dimension, logical basis, and canonical hashes.
+- [x] **CODE-01**: Researcher can import CSS or phase-free Pauli check matrices and receive validation of their alphabet, dimensions, commutation, ranks, encoded dimension, logical basis, and canonical hashes.
 - [ ] **CODE-02**: Researcher can generate validated surface-code instances at configurable supported sizes.
 - [ ] **CODE-03**: Researcher can generate validated triangular color-code instances including the Steane code and at least one larger instance.
 - [ ] **CODE-04**: Researcher can generate the canonical bivariate-bicycle `[[72,12,6]]` and gross `[[144,12,12]]` codes from versioned, authenticated recipes.
@@ -49,7 +49,7 @@
 
 ### Experiment Interface and Reproducibility
 
-- [ ] **EXPR-01**: Researcher can validate, execute, and summarize single or batch experiments from a command-line interface and resolved TOML configuration.
+- [x] **EXPR-01**: Researcher can validate, execute, and summarize single or batch experiments from a command-line interface and resolved TOML configuration.
 - [ ] **EXPR-02**: Every run records code and matrix identities, stabilizer identity, half/complement supports, channel parameters, decoder settings, iteration window, seed, software versions, Git state, and artifact hashes.
 - [ ] **EXPR-03**: Every run can export a strict JSON manifest, compressed NPZ trace arrays, tabular summaries, and a fixed set of provenance-linked diagnostic figures.
 - [ ] **EXPR-04**: Researcher can reproduce a run from its resolved manifest and obtain identical discrete results and numerically equivalent trace/summary values under the locked environment.
@@ -89,7 +89,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CODE-01 | Phase 1 | Pending |
+| CODE-01 | Phase 1 | Complete |
 | CODE-02 | Phase 1 | Pending |
 | CODE-03 | Phase 1 | Pending |
 | CODE-04 | Phase 2 | Pending |
@@ -113,13 +113,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DIAG-03 | Phase 2 | Pending |
 | DIAG-04 | Phase 3 | Pending |
 | DIAG-05 | Phase 3 | Pending |
-| EXPR-01 | Phase 1 | Pending |
+| EXPR-01 | Phase 1 | Complete |
 | EXPR-02 | Phase 3 | Pending |
 | EXPR-03 | Phase 3 | Pending |
 | EXPR-04 | Phase 3 | Pending |
 | EXPR-05 | Phase 3 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 29 total
 - Mapped to phases: 29
 - Unmapped: 0 ✓
