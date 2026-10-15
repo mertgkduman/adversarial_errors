@@ -40,8 +40,14 @@ The project uses `uv` and Python 3.11–3.12:
 uv sync --extra dev
 uv run pytest
 uv run adversarial-errors validate --suite
+uv run adversarial-errors validate --config examples/phase1_binary.toml
 uv run adversarial-errors run --config examples/baseline.toml --output results/baseline
 ```
+
+`validate --config` resolves and validates TOML without running a decoder or
+creating output artifacts. `examples/phase1_binary.toml` is the small,
+binary-only surface/color acceptance campaign; `examples/baseline.toml` remains
+the four-family binary/BP4 baseline.
 
 The baseline campaign runs binary BP and BP4 across all four code families. To replay one run exactly:
 
@@ -83,6 +89,7 @@ selection = "deterministic" # deterministic, random, or exhaustive
 selection_index = 0
 seed = 101
 error_rate = 0.05
+pair_tolerance = 1e-12 # finite, nonnegative threshold for the equal-posterior label
 iterations = 20
 window = 6
 decoders = ["binary", "bp4"]
@@ -104,10 +111,27 @@ Each run directory contains:
 
 Outcome records separate the residual class (`exact_representative`, `stabilizer_equivalent`, `logical_failure`, or `syndrome_failure`) from fixed-cap termination (`iteration_limit`). This prevents an operational stopping fact from being mistaken for a scientific success or failure.
 
+### Code and pair identity
+
+Every validated `CSSCode` has two deliberately distinct identities:
+
+- `matrix_hash` preserves the existing artifact contract and authenticates the
+  exact X/Z arrays together with the human code name.
+- `canonical_hash` uses deterministic GF(2) row-space bases and is independent
+  of aliases, generator order, and redundant generators.
+
+Pair manifests retain their existing structural `pair_hash` and add immutable,
+independently auditable evidence: `first_weight`, `complement_weight`, the
+`binary_symmetric` channel model, `error_rate`, `pair_tolerance`, the analytical
+`prior_log_ratio`, the derived `equal_posterior` label, and all seven proof
+claims. The in-memory proof is read-only; its manifest projection is an ordinary
+JSON object.
+
 ## Python API
 
 ```python
 from adversarial_errors.codes import bb_code
+from adversarial_errors.models import CSSCode
 from adversarial_errors.pairs import make_adversarial_pair
 from adversarial_errors.bp import BinaryBPConfig, run_binary_bp
 
@@ -121,6 +145,27 @@ result = run_binary_bp(
 )
 assert result.trace.shape == (30, 72)
 ```
+
+External CSS-compatible, phase-free Pauli checks use the same authoritative
+validation path:
+
+```python
+import numpy as np
+
+checks = np.array(
+    [
+        [1, 1, 1, 1, 0, 0, 0],  # pure X row
+        [2, 2, 2, 2, 0, 0, 0],  # pure Z row
+    ],
+    dtype=np.uint8,
+)
+code = CSSCode.from_pauli_checks("imported-css", checks)
+assert code.validation_record()["canonical_hash"] == code.canonical_hash
+```
+
+The importer validates the original integer alphabet before narrowing, rejects
+`Y`-containing, mixed-X/Z, and identity-only rows, then recomputes commutation,
+ranks, encoded dimension, and paired logical bases.
 
 Paulis use the phase-free integer encoding `I=0`, `X=1`, `Z=2`, `Y=3`; multiplication is bitwise XOR.
 
