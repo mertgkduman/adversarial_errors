@@ -7,6 +7,7 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 ## Phases
 
 **Phase Numbering:**
+
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases: Urgent insertions, if required
 
@@ -17,51 +18,67 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 ## Phase Details
 
 ### Phase 1: Binary Adversarial Trace MVP
+
 **Goal:** A researcher can generate or import a validated surface/color code, construct a proven equal-posterior half-stabilizer pair, run fixed-iteration binary BP, and inspect averaged LLR/deviation diagnostics from the CLI.
 **Mode:** mvp
 **Depends on:** Nothing (first phase)
 **Requirements:** CODE-01, CODE-02, CODE-03, PAIR-01, PAIR-03, PAIR-04, BINA-01, BINA-02, BINA-03, DIAG-01, DIAG-02, EXPR-01
 **Success Criteria** (what must be TRUE):
+
   1. Researcher can validate imported matrices and generate supported surface and triangular color codes with recomputed commutation, ranks, encoded dimension, logical basis, and stable hashes.
   2. Researcher can select an even-weight stabilizer and obtain a half/complement pair whose syndrome, stabilizer equivalence, weight, and BSC prior equality are machine-verified.
   3. Researcher can run product-sum binary BP for an exact iteration count and inspect every posterior bit LLR even if a hard decision matched the syndrome earlier.
   4. Researcher can use the CLI to view a configured-window average, mean absolute averaged LLR, deviations, sign flips, and period-two amplitude for both pair members.
+
 **Plans:** 2 plans
 
 Plans:
+**Wave 1**
+
 - [ ] 01-01-PLAN.md — Prove the installed binary CLI tracer and add strict phase-free import with additive canonical identity.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 01-02-PLAN.md — Complete immutable pair provenance and seal requirement-level acceptance evidence.
 
 ### Phase 2: BP4 and Bivariate-Bicycle Slice
+
 **Goal:** A researcher can run the same fixed-iteration adversarial experiment with authoritative four-state BP4 beliefs on validated `[[72,12,6]]` and `[[144,12,12]]` codes.
 **Mode:** mvp
 **Depends on:** Phase 1
 **Requirements:** CODE-04, BP4-01, BP4-02, BP4-03, DECO-01, DECO-02, DECO-03, DECO-04, DIAG-03
 **Success Criteria** (what must be TRUE):
+
   1. Researcher can construct both BB codes from versioned recipes and verify canonical matrices, CSS commutation, ranks, encoded dimensions, even check weights, and source hashes.
   2. Researcher can execute BP4 one immutable transition at a time or as a fixed-cap run and retain complete `I/X/Z/Y` posterior log weights after every iteration.
   3. Binary BP and BP4 authenticate their graph/config identities, enforce trace budgets, and produce identical final states across off, aggregate, and full-trace diagnostic retention modes.
   4. Researcher can inspect named identity-versus-stabilizer-Pauli, any-error, and entropy projections without losing the underlying four-state beliefs.
+
 **Plans:** 2 plans
 
 Plans:
+
 - [ ] 02-01: Add authenticated BB recipes and adapt the `affine_decoder` prepared-graph/state/step BP4 architecture.
 - [ ] 02-02: Complete BP4 trace integrity, projections, memory budgets, and cross-mode golden tests.
 
 ### Phase 3: Reproducible Cross-Code Campaigns
+
 **Goal:** A researcher can execute and replay comparable adversarial-pair batches across every v1 code family and obtain equivalence-aware, analysis-ready results and figures.
 **Mode:** mvp
 **Depends on:** Phase 2
 **Requirements:** PAIR-02, PAIR-05, DIAG-04, DIAG-05, EXPR-02, EXPR-03, EXPR-04, EXPR-05
 **Success Criteria** (what must be TRUE):
+
   1. Researcher can deterministically enumerate or sample canonical half/complement pairs without double counting and reproduce each selection from its manifest.
   2. Every run distinguishes exact representative match, stabilizer-equivalent success, logical failure, syndrome failure, and iteration-limit behavior.
   3. Researcher can run a common experiment matrix across surface, color, `[[72,12,6]]`, and `[[144,12,12]]` codes and compare raw plus support-normalized diagnostics.
   4. Each batch produces provenance-complete JSON manifests, compressed traces, tabular summaries, and fixed figures that can be regenerated from the locked environment.
   5. Algebraic, property, golden-update, differential, replay, and end-to-end tests pass for both decoders and all code families.
+
 **Plans:** 2 plans
 
 Plans:
+
 - [ ] 03-01: Implement canonical pair sampling, equivalence-aware outcomes, manifests, trace/table storage, and deterministic replay.
 - [ ] 03-02: Build cross-code batch orchestration, comparison figures, comprehensive tests, and the baseline experiment suite.
 
