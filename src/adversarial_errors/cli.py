@@ -14,8 +14,10 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="adversarial-errors", description="Half-stabilizer BP/BP4 experiments")
     subcommands = parser.add_subparsers(dest="command", required=True)
 
-    validate = subcommands.add_parser("validate", help="validate built-in code artifacts")
-    validate.add_argument("--suite", action="store_true", required=True, help="validate the complete v1 code suite")
+    validate = subcommands.add_parser("validate", help="validate built-in code artifacts or a campaign config")
+    validation_target = validate.add_mutually_exclusive_group(required=True)
+    validation_target.add_argument("--suite", action="store_true", help="validate the complete v1 code suite")
+    validation_target.add_argument("--config", type=Path, help="validate and print one resolved TOML campaign")
 
     run = subcommands.add_parser("run", help="execute a TOML experiment campaign")
     run.add_argument("--config", type=Path, required=True)
@@ -33,6 +35,10 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     arguments = _parser().parse_args(argv)
     if arguments.command == "validate":
+        if arguments.config is not None:
+            config = load_campaign_config(arguments.config)
+            print(json.dumps(config.model_dump(mode="json"), indent=2, sort_keys=True))
+            return 0
         records = validate_suite()
         print(json.dumps(records, indent=2, sort_keys=True))
         return 0 if all(record["all_checks_even"] for record in records) else 1
@@ -51,4 +57,3 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
