@@ -102,6 +102,15 @@ max_trace_bytes = 536870912
 
 ## Artifacts
 
+The standalone HTML report, its JSON snapshot, and the suppression campaign's
+`general_runs.csv.gz` archive are stored with [Git LFS](https://git-lfs.com/).
+To retrieve these files after cloning, install Git LFS and run:
+
+```bash
+git lfs install --local
+git lfs pull
+```
+
 Each run directory contains:
 
 - `manifest.json`: resolved configuration, code/pair proofs, decoder identities, outcomes, diagnostics, software and Git provenance, and artifact hashes.
