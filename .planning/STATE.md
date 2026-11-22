@@ -4,9 +4,9 @@ current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
 stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-10-15T01:09:36.809Z"
-last_activity: 2026-10-14
-last_activity_desc: Phase 01 execution started
+last_updated: "2026-11-22T23:48:31Z"
+last_activity: 2026-11-22
+last_activity_desc: Published the repository to GitHub with Git LFS report storage
 state_head: ddfa3c08db4b9821badf2873d5d36ce71e6c9f96
 progress:
   total_phases: 3
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 (Binary Adversarial Trace MVP) — EXECUTING
 Plan: 2 of 2
 Status: Phase complete — ready for verification
-Last activity: 2026-10-14 — Phase 01 execution started
+Last activity: 2026-11-22 — Completed quick task 261122-q0z: publish the repository to GitHub with Git LFS report storage
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -135,6 +135,7 @@ None.
 | 261013-v78 | Compare low-rate X-cube and GB-254 beam selectors with 50 failures per policy and rate | 2026-10-13 | fe04906 | [261013-v78](./quick/261013-v78-compare-x-cube-hard-flip-and-gb-254-mess/) |
 | 261013-war | Stress GB-254 branching with an earlier root and wider beam | 2026-10-13 | e7e4a74 | [261013-war](./quick/261013-war-sweep-gb-254-beam-configurations-with-fe/) |
 | 261014-0pn | Validate 4D-toric message-sign beam advantage across nine decreasing error rates | 2026-10-14 | 80ccb1b | [261014-0pn](./quick/261014-0pn-run-a-high-statistics-4d-toric-l-2-messa/) |
+| 261122-q0z | Push the repository to mertgkduman/adversarial_errors on GitHub with Git LFS reports | 2026-11-22 | 9c91329 | [261122-q0z](./quick/261122-q0z-push-repository-to-mertgkduman-adversari/) |
 
 ## Deferred Items
 
