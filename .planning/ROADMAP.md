@@ -92,3 +92,27 @@ Phases execute in numeric order: 1 → 2 → 3
 | 1. Binary Adversarial Trace MVP | 2/2 | In Progress|  |
 | 2. BP4 and Bivariate-Bicycle Slice | 0/2 | Not started | - |
 | 3. Reproducible Cross-Code Campaigns | 0/2 | Not started | - |
+
+### Phase 4: Code-capacity degeneracy catalogue and BP overlap
+
+**Goal:** Build an auditable syndrome and logical-class catalogue with exact gaps where certified and explicit bounded evidence elsewhere. Compare canonical BP and Q-BP with disjoint tuning and confirmation streams.
+**Depends on:** Existing code-capacity toolkit and canonical kernel
+**Plans:** 1 plan
+
+- [ ] 04-01-PLAN.md — Establish the noise model and oracle identities, run common-error BP comparisons, and independently check the exact catalogue and stopping semantics.
+
+### Phase 5: Conditioned posteriors along decoder paths
+
+**Goal:** Measure physical posterior changes after beam pins and aSCED virtual parity assignments, and effective model changes under PriorTilt offsets.
+**Depends on:** Phase 4
+**Plans:** 1 plan
+
+- [ ] 05-01-PLAN.md — Record canonical controller events and original validity. Match branch, virtual parity and tilt state to explicit posterior events.
+
+### Phase 6: Degeneracy channel evaluation and research report
+
+**Goal:** Publish ranked syndrome records and threshold sweeps with held-out overlap and failure risk. Report what mechanisms do across cutoffs and quantify evidence limits.
+**Depends on:** Phase 5
+**Plans:** 1 plan
+
+- [ ] 06-01-PLAN.md — Run the code-capacity campaign, verify disjoint streams and denominators, and produce tables, figures and the study report.
