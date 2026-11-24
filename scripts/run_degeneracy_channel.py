@@ -14,12 +14,14 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
 from adversarial_errors.codes import named_code
 from adversarial_errors.degeneracy import PosteriorOracle
 from adversarial_errors.models import CSSCode
+from bp_registry.canonical import compiled as binary_kernel_module
 from bp_registry.artifacts import load_artifact
 from bp_registry.canonical.compiled import CompiledBinaryFlooding
 from bp_registry.quaternary.compiled import CompiledBp4Graph
@@ -257,7 +259,15 @@ def json_default(value):
 
 
 def dump_json(path, value):
-    path.write_text(json.dumps(value, default=json_default, indent=2, allow_nan=False) + "\n")
+    with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", mode="w", delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            json.dump(value, handle, default=json_default, indent=2, allow_nan=False)
+            handle.write("\n")
+            handle.close()
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def csv_gzip(path, rows):
@@ -374,9 +384,29 @@ def parse_args():
     args = parser.parse_args()
     if any(v < 1 for v in (args.train, args.shots, args.large_shots, args.iterations, args.workers)):
         parser.error("sample sizes, iterations, and workers must be positive")
-    if len(set(args.levels)) != len(args.levels) or any(not 0 < x < .5 for x in args.levels):
+    if len({f"{x:.12g}" for x in args.levels}) != len(args.levels) or any(not 0 < x < .5 for x in args.levels):
         parser.error("levels must be unique rates in (0, 0.5)")
     return args
+
+
+def survey_identity(survey):
+    checkout = survey.resolve(strict=True)
+    package = checkout / "src" / "bp_registry"
+    loaded = Path(binary_kernel_module.__file__).resolve()
+    if not loaded.is_relative_to(package):
+        raise ValueError(f"bp_registry loaded from {loaded}, expected {package}. Set PYTHONPATH to that checkout's src.")
+    digest = sha256()
+    for path in sorted(package.rglob("*.py")):
+        digest.update(path.relative_to(package).as_posix().encode())
+        digest.update(b"\0")
+        digest.update(sha256(path.read_bytes()).digest())
+    return {
+        "survey_source_revision": subprocess.check_output(
+            ["git", "-C", checkout, "log", "-1", "--format=%H", "--", "src"], text=True).strip(),
+        "survey_checkout_revision": subprocess.check_output(
+            ["git", "-C", checkout, "rev-parse", "HEAD"], text=True).strip(),
+        "survey_package_source_sha256": digest.hexdigest(),
+    }
 
 
 def main():
@@ -384,10 +414,10 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     record = {k: str(v) if isinstance(v, Path) else list(v) if isinstance(v, tuple) else v
               for k, v in vars(args).items() if k not in {"output", "resume"}}
-    record["survey_source_revision"] = subprocess.check_output(
-        ["git", "-C", args.survey, "log", "-1", "--format=%H", "--", "src"], text=True).strip()
+    record.update(survey_identity(args.survey))
+    source_files = sorted((ROOT/"src/adversarial_errors").rglob("*.py"))
     record["study_source_sha256"] = {str(path.relative_to(ROOT)): sha256(path.read_bytes()).hexdigest()
-        for path in [Path(__file__).resolve(), *sorted((ROOT/"src/adversarial_errors").glob("degeneracy*.py"))]}
+        for path in [Path(__file__).resolve(), ROOT/"pyproject.toml", *source_files]}
     record["python"] = sys.version.split()[0]
     record["numpy"] = np.__version__
     run_identity = args.output / "run.json"
@@ -400,10 +430,22 @@ def main():
         code, artifact = load_code(name, args.survey)
         code_output = args.output / name
         code_output.mkdir(exist_ok=True)
-        dump_json(code_output / "code.json", {**code.validation_record(), **artifact})
+        code_record = {**code.validation_record(), **artifact}
+        code_identity = code_output / "code.json"
+        if code_identity.exists():
+            if json.loads(code_identity.read_text()) != json.loads(json.dumps(code_record, default=json_default)):
+                raise ValueError(f"code identity changed on resume: {name}")
+        else:
+            dump_json(code_identity, code_record)
         for channel, level in itertools.product(args.channels, args.levels):
             directory = code_output / channel / f"{level:.12g}"
             if (directory / "manifest.json").exists() and args.resume:
+                json.loads((directory / "manifest.json").read_text())
+                expected = ["syndromes.csv.gz", "thresholds.csv.gz"]
+                if args.paths:
+                    expected.extend(("path_trials.jsonl.gz", "path_posteriors.jsonl.gz"))
+                if any(not (directory / name).is_file() for name in expected):
+                    raise ValueError(f"completed stratum is missing evidence: {directory}")
                 continue
             directory.mkdir(parents=True, exist_ok=True)
             run_stratum(code, name, channel, level, args, directory)
