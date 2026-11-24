@@ -1,0 +1,396 @@
+{
+  "training_seed_sha256": "8ba7bdf376058dcd5c8d9501d688779b35cd3682f7012c144db6cda1badc159a",
+  "evaluation_seed_sha256": "e875381fbe3edcf6b3933c4a9cffc1f33968da0f701633df815fda5e1092ac1a",
+  "challenge_seed_sha256": "d74e39afff4146be60f8e9b5dfa751a4e18f80bac52e7a100531be707f6df307",
+  "shots": 3072,
+  "challenge_cases": 73,
+  "p": 0.03,
+  "channel": "depolarizing",
+  "gap_certified_iid": 3072,
+  "gap_certified_challenge": 73,
+  "iterations_per_sector": 30,
+  "bp4_x_bsc_prior_floor": 1e-12,
+  "tuning": {
+    "bp": {
+      "selected": "ms",
+      "training_shots": 768,
+      "grid": [
+        {
+          "failures": 32,
+          "sweeps": 2358,
+          "label": "spa"
+        },
+        {
+          "failures": 32,
+          "sweeps": 2358,
+          "label": "spa-d.2"
+        },
+        {
+          "failures": 32,
+          "sweeps": 2379,
+          "label": "spa-d.5"
+        },
+        {
+          "failures": 32,
+          "sweeps": 2358,
+          "label": "ms"
+        },
+        {
+          "failures": 32,
+          "sweeps": 2358,
+          "label": "ms-d.3"
+        },
+        {
+          "failures": 32,
+          "sweeps": 2358,
+          "label": "nms-a.75"
+        },
+        {
+          "failures": 32,
+          "sweeps": 2367,
+          "label": "nms-a.75-d.3"
+        }
+      ]
+    },
+    "qbp": {
+      "selected": "spa-d.2",
+      "training_shots": 768,
+      "grid": [
+        {
+          "failures": 16,
+          "sweeps": 1104,
+          "label": "spa"
+        },
+        {
+          "failures": 16,
+          "sweeps": 1096,
+          "label": "spa-d.2"
+        },
+        {
+          "failures": 16,
+          "sweeps": 1115,
+          "label": "spa-d.5"
+        },
+        {
+          "failures": 17,
+          "sweeps": 1142,
+          "label": "ms"
+        },
+        {
+          "failures": 16,
+          "sweeps": 1101,
+          "label": "ms-d.3"
+        },
+        {
+          "failures": 17,
+          "sweeps": 1122,
+          "label": "nms-a.75"
+        },
+        {
+          "failures": 17,
+          "sweeps": 1121,
+          "label": "nms-a.75-d.3"
+        }
+      ]
+    }
+  },
+  "policies": [
+    {
+      "check_rule": "sum_product",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.0,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v3",
+      "check_stabilization": "log_domain",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "canonical_prefix_forward_suffix_reverse",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "check_reduction": "prefix_suffix_boxplus",
+      "unary_check": "finite_log((2-epsilon)/epsilon)",
+      "check_clipping": "none_before_resolution",
+      "product_epsilon_scope": "unary_checks_only",
+      "effective_coefficients": {
+        "old_weight": 0.0,
+        "fresh_weight": 1.0,
+        "alpha": 1.0,
+        "beta": 0.0
+      }
+    },
+    {
+      "check_rule": "sum_product",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.2,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v3",
+      "check_stabilization": "log_domain",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "canonical_prefix_forward_suffix_reverse",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "check_reduction": "prefix_suffix_boxplus",
+      "unary_check": "finite_log((2-epsilon)/epsilon)",
+      "check_clipping": "none_before_resolution",
+      "product_epsilon_scope": "unary_checks_only",
+      "effective_coefficients": {
+        "old_weight": 0.2,
+        "fresh_weight": 0.8,
+        "alpha": 1.0,
+        "beta": 0.0
+      }
+    },
+    {
+      "check_rule": "sum_product",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.5,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v3",
+      "check_stabilization": "log_domain",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "canonical_prefix_forward_suffix_reverse",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "check_reduction": "prefix_suffix_boxplus",
+      "unary_check": "finite_log((2-epsilon)/epsilon)",
+      "check_clipping": "none_before_resolution",
+      "product_epsilon_scope": "unary_checks_only",
+      "effective_coefficients": {
+        "old_weight": 0.5,
+        "fresh_weight": 0.5,
+        "alpha": 1.0,
+        "beta": 0.0
+      }
+    },
+    {
+      "check_rule": "min_sum",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.0,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v2",
+      "check_stabilization": "exact_unity",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "declared_edge_order; min_sum_two_minima",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "min_sum_degree_one_float_magnitude": 23.7189981105,
+      "effective_coefficients": {
+        "old_weight": 0.0,
+        "fresh_weight": 1.0,
+        "alpha": 1.0,
+        "beta": 0.0
+      }
+    },
+    {
+      "check_rule": "min_sum",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.3,
+      "alpha": 1.0,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v2",
+      "check_stabilization": "exact_unity",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "declared_edge_order; min_sum_two_minima",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "min_sum_degree_one_float_magnitude": 23.7189981105,
+      "effective_coefficients": {
+        "old_weight": 0.3,
+        "fresh_weight": 0.7,
+        "alpha": 1.0,
+        "beta": 0.0
+      }
+    },
+    {
+      "check_rule": "min_sum",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.0,
+      "alpha": 0.75,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v2",
+      "check_stabilization": "exact_unity",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "declared_edge_order; min_sum_two_minima",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "min_sum_degree_one_float_magnitude": 23.7189981105,
+      "effective_coefficients": {
+        "old_weight": 0.0,
+        "fresh_weight": 1.0,
+        "alpha": 0.75,
+        "beta": 0.0
+      }
+    },
+    {
+      "check_rule": "min_sum",
+      "resolution": {
+        "format": "float64",
+        "scale": null,
+        "scope": "all_messages",
+        "coefficients": "float64",
+        "version": "bp-resolution-v1"
+      },
+      "damping": 0.3,
+      "alpha": 0.75,
+      "beta": 0.0,
+      "hard_decision": "map_pauli",
+      "zero_syndrome_shortcut": false,
+      "version": "bp-flooding-policy-v2",
+      "check_stabilization": "exact_unity",
+      "product_epsilon": 1e-10,
+      "binary_prior": "log1p(-p)-log(p)",
+      "initial_candidate": "prior_decision; round_prior_only_for_all_state",
+      "shortcut": "check_prior_candidate_when_enabled",
+      "convergence": "final_candidate_validity",
+      "reduction_order": "declared_edge_order; min_sum_two_minima",
+      "coefficient_orientation": "old_weight=damping; fresh_weight=1-damping",
+      "min_sum_degree_one_float_magnitude": 23.7189981105,
+      "effective_coefficients": {
+        "old_weight": 0.3,
+        "fresh_weight": 0.7,
+        "alpha": 0.75,
+        "beta": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "bp": {
+      "iid": {
+        "exact_representative": 2929,
+        "logical_failure": 35,
+        "stabilizer_equivalent": 3,
+        "syndrome_failure": 105
+      },
+      "challenge": {
+        "exact_representative": 25,
+        "logical_failure": 7,
+        "stabilizer_equivalent": 2,
+        "syndrome_failure": 39
+      }
+    },
+    "bp_tuned": {
+      "iid": {
+        "exact_representative": 2929,
+        "logical_failure": 35,
+        "stabilizer_equivalent": 3,
+        "syndrome_failure": 105
+      },
+      "challenge": {
+        "exact_representative": 25,
+        "logical_failure": 7,
+        "stabilizer_equivalent": 2,
+        "syndrome_failure": 39
+      }
+    },
+    "qbp": {
+      "iid": {
+        "exact_representative": 3000,
+        "logical_failure": 29,
+        "stabilizer_equivalent": 4,
+        "syndrome_failure": 39
+      },
+      "challenge": {
+        "exact_representative": 25,
+        "logical_failure": 4,
+        "stabilizer_equivalent": 2,
+        "syndrome_failure": 42
+      }
+    },
+    "qbp_tuned": {
+      "iid": {
+        "exact_representative": 3002,
+        "logical_failure": 33,
+        "stabilizer_equivalent": 5,
+        "syndrome_failure": 32
+      },
+      "challenge": {
+        "exact_representative": 27,
+        "logical_failure": 4,
+        "stabilizer_equivalent": 6,
+        "syndrome_failure": 36
+      }
+    }
+  },
+  "paths": {
+    "selected_samples": 16,
+    "trials": 48,
+    "path_events": 99,
+    "sampling": "deterministic cohort \u00d7 gap \u00d7 baseline-failure stratification",
+    "posterior_scopes": [
+      "exact_planted_class"
+    ],
+    "candidate_list_support": "physical witnesses in the planted and distinct decoder-discovered original-valid classes, shared by all methods for each selected shot",
+    "asced_contract": "canonical qualified two-splitter, scalar four-state, 20 sweeps per virtual path",
+    "beam_contract": "canonical controlled CSS min-sum, width 2, 10 root + 5 per branch, maximum 8 added units",
+    "priortilt_contract": "canonical source recurrence on CSS code capacity, 10 root + four 5-sweep rounds"
+  }
+}

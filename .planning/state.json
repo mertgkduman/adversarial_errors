@@ -6,7 +6,7 @@
     {
       "number": "1",
       "name": "Binary Adversarial Trace MVP",
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "number": "2",
@@ -17,12 +17,27 @@
       "number": "3",
       "name": "Reproducible Cross-Code Campaigns",
       "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Code-capacity degeneracy catalogue and BP overlap",
+      "status": "complete"
+    },
+    {
+      "number": "5",
+      "name": "Conditioned posteriors along decoder paths",
+      "status": "complete"
+    },
+    {
+      "number": "6",
+      "name": "Degeneracy channel evaluation and research report",
+      "status": "complete"
     }
   ],
   "next": {
     "command": "/gsd:progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 1 of 3 · 0% · executing"
+    "label": "Advance to the next step (verify)",
+    "reason": "Release Phase 01 is ready to verify. Research phases 04\u201306 are complete."
   },
-  "updated_at": "2026-10-15T00:12:11.463Z"
+  "updated_at": "2026-11-24T08:42:52+00:00"
 }

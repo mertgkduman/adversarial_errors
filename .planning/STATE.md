@@ -1,19 +1,19 @@
 ---
-gsd_state_version: 1.0
+gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-11-22T23:48:31Z"
-last_activity: 2026-11-22
-last_activity_desc: Published the repository to GitHub with Git LFS report storage
-state_head: ddfa3c08db4b9821badf2873d5d36ce71e6c9f96
+stopped_at: Degeneracy research phases 04–06 complete. Release Phase 01 awaits verification.
+last_updated: "2026-11-24T08:37:32.341Z"
+last_activity: 2026-11-24
+last_activity_desc: Completed code-capacity degeneracy catalogue, decoder experiments, and report
+state_head: fa81fc8a1d607efce22389a30a88d7db6e20c749
 progress:
-  total_phases: 3
-  completed_phases: 0
-  total_plans: 2
-  completed_plans: 2
-  percent: 0
+  total_phases: 6
+  completed_phases: 3
+  total_plans: 5
+  completed_plans: 5
+  percent: 50
 ---
 
 # Project State
@@ -27,18 +27,22 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 
 ## Current Position
 
-Phase: 01 (Binary Adversarial Trace MVP) — EXECUTING
-Plan: 2 of 2
-Status: Phase complete — ready for verification
-Last activity: 2026-11-22 — Completed quick task 261122-q0z: publish the repository to GitHub with Git LFS report storage
+Phase: 01 — Binary Adversarial Trace MVP
+Plan: 2 of 2 executed
+Status: Ready for release verification
+Last activity: 2026-11-24 — Completed research phases 04–06 with all 60 experiment strata independently reconciled.
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█████░░░░░] 50%
+
+## Completed Degeneracy Research
+
+The study covers ten codes, 159,744 IID shots, and 9,669 controller path events. [Findings](../results/degeneracy-channel/FINDINGS.md) · [Full report](../results/degeneracy-channel/report/REPORT.md)
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
+- Total plans completed: 3
 - Average duration: —
 - Total execution time: 0.0 hours
 
@@ -46,7 +50,9 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 4 | 1 | - | - |
+| 5 | 1 | - | - |
+| 6 | 1 | - | - |
 
 **Recent Trend:** No execution data yet.
 **Per-Plan Metrics:**
@@ -101,9 +107,11 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 01]: Keep pair_hash structural and unchanged by additive channel/tolerance provenance.
 - [Phase 01]: Freeze pair proof metadata only after fail-closed validation and convert it to a plain dictionary only at JSON serialization boundaries.
 - [Phase 01]: Treat later-phase BP4, BB/gross, affine, beam, and transfer suites as regression guards rather than Phase 1 acceptance evidence.
+
 ### Pending Todos
 
 None yet.
+
 ### Blockers/Concerns
 
 None.
@@ -147,5 +155,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Completed 01-02-PLAN.md
+Stopped at: Degeneracy research phases 04–06 complete. Release Phase 01 awaits verification.
 Resume file: None

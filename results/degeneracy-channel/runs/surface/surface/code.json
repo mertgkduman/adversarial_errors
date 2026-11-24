@@ -1,0 +1,25 @@
+{
+  "name": "surface-toric-d3",
+  "n": 18,
+  "k": 2,
+  "rank_x": 8,
+  "rank_z": 8,
+  "x_checks": 9,
+  "z_checks": 9,
+  "all_checks_even": true,
+  "x_check_weights": [
+    4
+  ],
+  "z_check_weights": [
+    4
+  ],
+  "matrix_hash": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+  "canonical_hash": "a94969407025b4d447616d04f91b44b7ff6de802ad0dd86de07348274db7918a",
+  "logical_pairs": 2,
+  "metadata": {
+    "family": "surface",
+    "geometry": "periodic-toric",
+    "distance": 3,
+    "recipe": "surface-toric-v1"
+  }
+}

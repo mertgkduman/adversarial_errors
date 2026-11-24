@@ -1,0 +1,23 @@
+{
+  "name": "a5",
+  "n": 180,
+  "k": 10,
+  "rank_x": 85,
+  "rank_z": 85,
+  "x_checks": 90,
+  "z_checks": 90,
+  "all_checks_even": true,
+  "x_check_weights": [
+    8
+  ],
+  "z_check_weights": [
+    8
+  ],
+  "matrix_hash": "2bfe7c35ddb7148ae22bee320f58e3ec6519c7479029e8888d2e3d6575bfdf14",
+  "canonical_hash": "ac261224a3c47efa24bfff308359bc756286d13d09c791a20a7500459b6fbe77",
+  "logical_pairs": 10,
+  "metadata": {},
+  "survey_artifact": "data/artifacts/quaternary-a5.json",
+  "raw_sha256": "ccdc45572ac867ce80c13f04d1e1108996e699805a4a7a55fbcc80e98506dd1c",
+  "semantic_sha256": "2c77c863501833d722e5b52a4d225d2524663caf820fcb019431ef663ec7f53d"
+}

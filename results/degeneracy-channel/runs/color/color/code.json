@@ -1,0 +1,25 @@
+{
+  "name": "color-triangular-d3",
+  "n": 7,
+  "k": 1,
+  "rank_x": 3,
+  "rank_z": 3,
+  "x_checks": 3,
+  "z_checks": 3,
+  "all_checks_even": true,
+  "x_check_weights": [
+    4
+  ],
+  "z_check_weights": [
+    4
+  ],
+  "matrix_hash": "df6707f12b50ee601604f8717cc91a8c7adfda4ac9c32bb73abeadaf11ef0fe6",
+  "canonical_hash": "175ded5febd18b67b090837ef54dbd199be9e935e98f15e61ff10796273101ab",
+  "logical_pairs": 1,
+  "metadata": {
+    "family": "color",
+    "geometry": "triangular-6.6.6",
+    "distance": 3,
+    "recipe": "color-666-v1"
+  }
+}

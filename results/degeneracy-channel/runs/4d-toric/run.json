@@ -1,0 +1,32 @@
+{
+  "survey": "/hpc/group/pfisterlab/mg551/storage/adversarial_errors/.git/degeneracy-runtime/survey",
+  "codes": [
+    "4d-toric"
+  ],
+  "levels": [
+    0.02,
+    0.06,
+    0.1
+  ],
+  "channels": [
+    "x_bsc",
+    "depolarizing"
+  ],
+  "seed": 261123,
+  "train": 768,
+  "shots": 3072,
+  "large_shots": 1024,
+  "challenges": 72,
+  "paths": 16,
+  "iterations": 30,
+  "workers": 1,
+  "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+  "study_source_sha256": {
+    "scripts/run_degeneracy_channel.py": "9b12fe4230c39b15703a7cbdea352b7c2fec5ee1709a491c9e605e3e0fdeec03",
+    "src/adversarial_errors/degeneracy.py": "e094b5220f84e8f7e1e028ab90017f35d4413ee0ae699c80eca3a2e5a102016f",
+    "src/adversarial_errors/degeneracy_paths.py": "35e2cde9bac3cbd029ccccb5d1c87e639ec8b15a90773a67394c1be5a5d8e166",
+    "src/adversarial_errors/degeneracy_posterior_paths.py": "8ae68ca60d1b7d2ae4e53a992c073bc7e4496e86229440092bf0e0987cdb02f5"
+  },
+  "python": "3.12.2",
+  "numpy": "2.2.6"
+}

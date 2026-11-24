@@ -1,0 +1,6 @@
+b1         x_bsc         p=0.02 IID=1024 certified=0
+b1         x_bsc         p=0.06 IID=1024 certified=0
+b1         x_bsc         p=0.1 IID=1024 certified=0
+b1         depolarizing  p=0.03 IID=1024 certified=0
+b1         depolarizing  p=0.09 IID=1024 certified=0
+b1         depolarizing  p=0.15 IID=1024 certified=0

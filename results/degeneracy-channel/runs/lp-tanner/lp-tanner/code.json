@@ -1,0 +1,24 @@
+{
+  "name": "lp-tanner",
+  "n": 1054,
+  "k": 140,
+  "rank_x": 457,
+  "rank_z": 457,
+  "x_checks": 465,
+  "z_checks": 465,
+  "all_checks_even": true,
+  "x_check_weights": [
+    8
+  ],
+  "z_check_weights": [
+    8
+  ],
+  "matrix_hash": "dc0787845760a0ea1da4125602e9679442ba0c9541896422f414efff5e4f9472",
+  "canonical_hash": "085902a8e3711b86b0546f556ab9afbc98535eff1062bcd2e81bfc6cbb6831cd",
+  "logical_pairs": 140,
+  "metadata": {},
+  "survey_artifact": "data/reproductions/panteleev-2012-04068-lifted-product/code.npz",
+  "raw_sha256": "8d4dfbd27d0e39d4ccacc1a6bdbc1b69f400c0f843eaa0661d7d765ff61cecee",
+  "semantic_sha256": "152ba8594a1928dabb30ec9a731f7cf8c421a284dec7af3ca5c097c08b3b215b",
+  "adversarial_matrix_sha256": "189bf95dde52ce1f0b6eee14b976e58c68fa2a1c65f6aa6f255e02a1a2c14cb4"
+}

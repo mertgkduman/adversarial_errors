@@ -1,0 +1,6 @@
+4d-toric   x_bsc         p=0.02 IID=3072 certified=8
+4d-toric   x_bsc         p=0.06 IID=3072 certified=3
+4d-toric   x_bsc         p=0.1 IID=3072 certified=0
+4d-toric   depolarizing  p=0.03 IID=3072 certified=0
+4d-toric   depolarizing  p=0.09 IID=3072 certified=1
+4d-toric   depolarizing  p=0.15 IID=3072 certified=0

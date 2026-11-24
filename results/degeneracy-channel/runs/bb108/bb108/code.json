@@ -1,0 +1,56 @@
+{
+  "name": "bb-108",
+  "n": 108,
+  "k": 8,
+  "rank_x": 50,
+  "rank_z": 50,
+  "x_checks": 54,
+  "z_checks": 54,
+  "all_checks_even": true,
+  "x_check_weights": [
+    6
+  ],
+  "z_check_weights": [
+    6
+  ],
+  "matrix_hash": "836fdca61795e7ae52607512b12346ce3fbdfc5d8f53ab2700c4bf2919042140",
+  "canonical_hash": "034ffd30a5b1ce6542228f668cb8b551175a995354202fb30ad8682e95177188",
+  "logical_pairs": 8,
+  "metadata": {
+    "family": "bivariate-bicycle",
+    "ell": 9,
+    "m": 6,
+    "distance": 10,
+    "a_terms": [
+      [
+        "x",
+        3
+      ],
+      [
+        "y",
+        1
+      ],
+      [
+        "y",
+        2
+      ]
+    ],
+    "b_terms": [
+      [
+        "y",
+        3
+      ],
+      [
+        "x",
+        1
+      ],
+      [
+        "x",
+        2
+      ]
+    ],
+    "recipe": "Bravyi et al. Table 3; Hx=[A|B];Hz=[B^T|A^T]",
+    "recipe_version": 1,
+    "source": "arXiv:2308.07915v2 Table 3"
+  }
+}

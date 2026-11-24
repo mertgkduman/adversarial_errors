@@ -1,0 +1,23 @@
+{
+  "name": "hgp225",
+  "n": 225,
+  "k": 29,
+  "rank_x": 98,
+  "rank_z": 98,
+  "x_checks": 108,
+  "z_checks": 108,
+  "all_checks_even": false,
+  "x_check_weights": [
+    7
+  ],
+  "z_check_weights": [
+    7
+  ],
+  "matrix_hash": "e2836b4302b5e190497e327b6db66dbfe823fd366aa0e0369dd48d091787542e",
+  "canonical_hash": "b47de3e9c0f2da03e12c8368d4e3c70d59531a4f3df82bbd7a2380938c2c094e",
+  "logical_pairs": 29,
+  "metadata": {},
+  "survey_artifact": "data/artifacts/hgp-gallager-3-4-seed-20260923.npz",
+  "raw_sha256": "b31c99a754fb377acfb5e2cb2edc2cb7e55c4d1e78feb4aa84c171c051a78c44",
+  "semantic_sha256": "272c9498396167424bc4279d96b5ad2d6e11cebc7f01de597716a1cd2c01d668"
+}

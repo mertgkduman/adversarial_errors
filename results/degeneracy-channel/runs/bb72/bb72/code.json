@@ -1,0 +1,24 @@
+{
+  "name": "bb72",
+  "n": 72,
+  "k": 12,
+  "rank_x": 30,
+  "rank_z": 30,
+  "x_checks": 36,
+  "z_checks": 36,
+  "all_checks_even": true,
+  "x_check_weights": [
+    6
+  ],
+  "z_check_weights": [
+    6
+  ],
+  "matrix_hash": "498579890a4a1caa870367faa025a3327cd739e38188643b9250169100652d7e",
+  "canonical_hash": "ba1154e70dd24fedad55785bd994950a4d9764f0d5c93d8b633c6482caf037d9",
+  "logical_pairs": 12,
+  "metadata": {},
+  "survey_artifact": "data/artifacts/bb72-css.json",
+  "raw_sha256": "8cb3af882fecf8d16ff3b84c2c69939cdafde122fd48ab0d87a7e113d4e91227",
+  "semantic_sha256": "ff81d1e31a0fd2bb5a7ecc980298fdbaf2a65fe70a806e8a20764d047ce94aad",
+  "adversarial_matrix_sha256": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02"
+}

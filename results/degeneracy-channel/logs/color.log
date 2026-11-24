@@ -1,0 +1,6 @@
+color      x_bsc         p=0.02 IID=3072 certified=3072
+color      x_bsc         p=0.06 IID=3072 certified=3072
+color      x_bsc         p=0.1 IID=3072 certified=3072
+color      depolarizing  p=0.03 IID=3072 certified=3072
+color      depolarizing  p=0.09 IID=3072 certified=3072
+color      depolarizing  p=0.15 IID=3072 certified=3072

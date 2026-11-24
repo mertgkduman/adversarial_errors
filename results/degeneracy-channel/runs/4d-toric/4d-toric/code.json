@@ -1,0 +1,26 @@
+{
+  "name": "toric-4d-l2",
+  "n": 96,
+  "k": 6,
+  "rank_x": 45,
+  "rank_z": 45,
+  "x_checks": 64,
+  "z_checks": 64,
+  "all_checks_even": true,
+  "x_check_weights": [
+    6
+  ],
+  "z_check_weights": [
+    6
+  ],
+  "matrix_hash": "b8a8ea3efda7417a8cc9f7c4b5da9b7988b99a7606f06e44f6933b4f4b48c0e8",
+  "canonical_hash": "125a136df97f851d8613bf8b8c30a8d16ba5b61fec6e53d5e9145b4ef716a52f",
+  "logical_pairs": 6,
+  "metadata": {
+    "family": "toric",
+    "geometry": "periodic-4d-hypercubic",
+    "lattice_size": 2,
+    "qubits": "plaquettes",
+    "recipe": "4d-toric-plaquette-v1"
+  }
+}

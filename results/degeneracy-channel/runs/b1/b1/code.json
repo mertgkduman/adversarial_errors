@@ -1,0 +1,24 @@
+{
+  "name": "b1",
+  "n": 882,
+  "k": 24,
+  "rank_x": 429,
+  "rank_z": 429,
+  "x_checks": 441,
+  "z_checks": 441,
+  "all_checks_even": true,
+  "x_check_weights": [
+    6
+  ],
+  "z_check_weights": [
+    6
+  ],
+  "matrix_hash": "6efd61bcbd85e48de7cddd4c265ea0454b615f5df1cb02a7eea18e1915e9430e",
+  "canonical_hash": "7186deab8890715747ba6aeb25d0a8303ee0f51ec5a4052fb2d41fb14a817bda",
+  "logical_pairs": 24,
+  "metadata": {},
+  "survey_artifact": "data/artifacts/b1-panteleev-kalachev-v3.npz",
+  "raw_sha256": "3b3fb669daf18cb294049c2c20a457a2da997ad1a7da9f0667171d3b48eb38a6",
+  "semantic_sha256": "ea1200028ace4a446dc04fe40c9eb9607903b31e3772c2921835ed6e20430548",
+  "adversarial_matrix_sha256": "a9e058b9e9696d74cc5456af7fc1bae212d4d6ba240f27b4006675a5f55334ea"
+}
