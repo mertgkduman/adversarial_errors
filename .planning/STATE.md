@@ -4,10 +4,10 @@ current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
 stopped_at: Degeneracy research phases 04–08 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-25T03:17:22.861Z"
-last_activity: 2026-11-24
-last_activity_desc: Completed exact degeneracy-breaking trajectories and posterior-similarity range estimates
-state_head: cba0485d1597a9de7190d5cfe6357d8953459416
+last_updated: "2026-11-25T20:01:19.646+00:00"
+last_activity: 2026-11-25
+last_activity_desc: Completed exact Beam, Relay, aSCED, and PriorTilt mechanism pilot
+state_head: d2d978639acecce2a6da284b9e6b9f60d6397451
 progress:
   total_phases: 8
   completed_phases: 5
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-24 — Completed research phases 07–08 and verified their trajectory and rate evidence.
+Last activity: 2026-11-25 — Completed quick task 261125-j5y on exact controller mechanisms.
 
 Progress: [██████░░░░] 63%
 
@@ -148,6 +148,7 @@ None.
 | 261013-war | Stress GB-254 branching with an earlier root and wider beam | 2026-10-13 | e7e4a74 | [261013-war](./quick/261013-war-sweep-gb-254-beam-configurations-with-fe/) |
 | 261014-0pn | Validate 4D-toric message-sign beam advantage across nine decreasing error rates | 2026-10-14 | 80ccb1b | [261014-0pn](./quick/261014-0pn-run-a-high-statistics-4d-toric-l-2-messa/) |
 | 261122-q0z | Push the repository to mertgkduman/adversarial_errors on GitHub with Git LFS reports | 2026-11-22 | 9c91329 | [261122-q0z](./quick/261122-q0z-push-repository-to-mertgkduman-adversari/) |
+| 261125-j5y | Exhaustive controller mechanism pilot | 2026-11-25 | d2d9786 | [261125-j5y-exhaustive-controller-mechanism-pilot](./quick/261125-j5y-exhaustive-controller-mechanism-pilot/) |
 
 ## Deferred Items
 
