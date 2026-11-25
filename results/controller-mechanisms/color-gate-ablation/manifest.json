@@ -1,0 +1,40 @@
+{
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "code": "color",
+  "source": {},
+  "checks": "df6707f12b50ee601604f8717cc91a8c7adfda4ac9c32bb73abeadaf11ef0fe6",
+  "channel": "x_bsc",
+  "physical_patterns": 128,
+  "syndromes": 8,
+  "rates": [
+    {
+      "p": 0.02,
+      "path": "0.02-syndromes.jsonl.gz",
+      "sha256": "4e90356e4008b79829f2dea47bc889dd8723033fdc0aa94d413fae26973d8a27",
+      "asced_matched_qbp_cap": 93
+    },
+    {
+      "p": 0.06,
+      "path": "0.06-syndromes.jsonl.gz",
+      "sha256": "f47d2ec49cbaf4841801402c373bdcb8a79536ed9f8aefefe21dfea703425c1a",
+      "asced_matched_qbp_cap": 93
+    },
+    {
+      "p": 0.1,
+      "path": "0.1-syndromes.jsonl.gz",
+      "sha256": "fcf523c1ab24fdbd61cfa9614e56789d248cec52c65485595dcdf09f307b3fa9",
+      "asced_matched_qbp_cap": 93
+    }
+  ],
+  "relay_seeds": [
+    "mechanism-pilot-0",
+    "mechanism-pilot-1",
+    "mechanism-pilot-2",
+    "mechanism-pilot-3"
+  ],
+  "continue_after_match": true
+}

@@ -1,0 +1,27 @@
+{
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "code": "surface",
+  "source": {},
+  "checks": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+  "channel": "x_bsc",
+  "physical_patterns": 262144,
+  "syndromes": 256,
+  "rates": [
+    {
+      "p": 0.06,
+      "path": "0.06-syndromes.jsonl.gz",
+      "sha256": "cd8447308b451d63f745ba2ee40933f3d2a39f39f629c61f2be08d22c19807c2",
+      "asced_matched_qbp_cap": 84
+    }
+  ],
+  "relay_seeds": [
+    "mechanism-pilot-0",
+    "mechanism-pilot-1",
+    "mechanism-pilot-2",
+    "mechanism-pilot-3"
+  ]
+}

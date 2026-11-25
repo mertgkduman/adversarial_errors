@@ -1,0 +1,63 @@
+{
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "shards": [
+    {
+      "run": "color-.02",
+      "p": 0.02,
+      "syndromes": 8,
+      "sha256": "fe0fdef97425be43f19f141a318f0e19005ef8337bd5cee084723da39174d936"
+    },
+    {
+      "run": "color-.06",
+      "p": 0.06,
+      "syndromes": 8,
+      "sha256": "27e3a8e106298dbdd8ea5e9591d59ac5df358478ff4051638084ad48c337af4f"
+    },
+    {
+      "run": "color-.10",
+      "p": 0.1,
+      "syndromes": 8,
+      "sha256": "6f8c36f2bee6e1f910dc03dcd5945eb9680aef5e85432c981bc2ae5ca77cadf4"
+    },
+    {
+      "run": "color-gate-ablation",
+      "p": 0.02,
+      "syndromes": 8,
+      "sha256": "4e90356e4008b79829f2dea47bc889dd8723033fdc0aa94d413fae26973d8a27"
+    },
+    {
+      "run": "color-gate-ablation",
+      "p": 0.06,
+      "syndromes": 8,
+      "sha256": "f47d2ec49cbaf4841801402c373bdcb8a79536ed9f8aefefe21dfea703425c1a"
+    },
+    {
+      "run": "color-gate-ablation",
+      "p": 0.1,
+      "syndromes": 8,
+      "sha256": "fcf523c1ab24fdbd61cfa9614e56789d248cec52c65485595dcdf09f307b3fa9"
+    },
+    {
+      "run": "surface-.02",
+      "p": 0.02,
+      "syndromes": 256,
+      "sha256": "296e501a071989f636af6fc9fb867d63ab25f9ffbb378cf9ee8bc79d9ae9e6a3"
+    },
+    {
+      "run": "surface-.06",
+      "p": 0.06,
+      "syndromes": 256,
+      "sha256": "cd8447308b451d63f745ba2ee40933f3d2a39f39f629c61f2be08d22c19807c2"
+    },
+    {
+      "run": "surface-.10",
+      "p": 0.1,
+      "syndromes": 256,
+      "sha256": "b8b192106aca75bc4407459324dd41d8ff0b07e6a3c6945f03cbeddca7bd8560"
+    }
+  ]
+}
