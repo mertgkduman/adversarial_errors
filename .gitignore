@@ -17,3 +17,15 @@ results/beam-metric-report-app/
 # Large reproducible exhaustive-campaign products remain local.
 results/even_weight_candidates/*/metrics.csv
 results/even_weight_candidates/*/trace_shards/
+
+# Raw posterior-similarity experiment shards and rebuildable query index.
+/results/degeneracy-resolution/advanced/
+/results/degeneracy-resolution/color-controller-ties/
+/results/degeneracy-resolution/logs/
+/results/degeneracy-resolution/near-tie/
+/results/degeneracy-resolution/near-trajectories/
+/results/degeneracy-resolution/population/
+/results/degeneracy-resolution/preserved-ties/
+/results/degeneracy-resolution/splitter-targets/
+/results/degeneracy-resolution/trajectories/
+/results/degeneracy-resolution/similarity.sqlite*
