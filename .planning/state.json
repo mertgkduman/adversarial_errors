@@ -32,12 +32,22 @@
       "number": "6",
       "name": "Degeneracy channel evaluation and research report",
       "status": "complete"
+    },
+    {
+      "number": "7",
+      "name": "Exact degeneracy-breaking trajectory expansion",
+      "status": "complete"
+    },
+    {
+      "number": "8",
+      "name": "High-resolution posterior-similarity rates",
+      "status": "complete"
     }
   ],
   "next": {
     "command": "/gsd:progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Release Phase 01 is ready to verify. Research phases 04\u201306 are complete."
+    "reason": "Release Phase 01 is ready to verify. Research phases 04–08 are complete."
   },
-  "updated_at": "2026-11-24T08:42:52+00:00"
+  "updated_at": "2026-11-25T03:17:22.921Z"
 }

@@ -1,0 +1,7 @@
+code,decoder,syndrome,base_p,case,initial_pair_first_probability,first_separated_probability,valid_same_class,source
+color,priortilt,38,0.06,0,0.5,0.9729106289399271,False,color-controller-ties/cases.jsonl.gz
+color,beam,38,0.18,0,0.5,0.0,True,color-controller-ties/cases.jsonl.gz
+color,beam,10,0.38,1,0.5,1.0,True,color-controller-ties/cases.jsonl.gz
+color,priortilt,10,0.38,1,0.5,0.3452303696250001,False,color-controller-ties/cases.jsonl.gz
+color,priortilt,20,0.38,3,0.5,0.5966770918243107,True,color-controller-ties/cases.jsonl.gz
+color,priortilt,08,0.38,4,0.5,0.31361401309826126,True,color-controller-ties/cases.jsonl.gz

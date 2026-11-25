@@ -1,0 +1,6980 @@
+{
+  "index_sha256": "b94997cccddba9506b9f39b4730cd8cc5d6a079e5c75543923885df1f24cd6f2",
+  "dense_rate_strata": 1620,
+  "advanced_rate_strata": 1620,
+  "rate_groups": 290,
+  "exact_near_tie_scores": {
+    "color": 2048,
+    "surface": 2048,
+    "bb72": 2048,
+    "gross": 2048,
+    "bb108": 2048,
+    "4d-toric": 2048,
+    "a5": 2048,
+    "hgp225": 2048,
+    "b1": 1024,
+    "lp-tanner": 1024
+  },
+  "counts": [
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 96
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 15
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 13
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 216
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 50
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 131
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 95
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 78
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 19
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 236
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 57
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 67
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 87
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 19
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 65
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 62
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 32
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 164
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 47
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 87
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 61
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 57
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 35
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 177
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 47
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 87
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 61
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 57
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 111
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 273
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 163
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 157
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 267
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 112
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 108
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 128
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 241
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 132
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 132
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 227
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 132
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 132
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 38
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 133
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 94
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 64
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 142
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 52
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 34
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 66
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 127
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 75
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 59
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 132
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 75
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 59
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 3
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 72
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 254
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 5
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 136
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 13
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 115
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 236
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 1
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 77
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 2
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 78
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 11
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 102
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 210
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 8
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 106
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 9
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 99
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 1
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 199
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 8
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 106
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 9
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 99
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 65
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 32
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 219
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 129
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 90
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 60
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 181
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 36
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 61
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 79
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 12
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 44
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 66
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 2
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 191
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 39
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 81
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 84
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 21
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 28
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 140
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 39
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 81
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 84
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 21
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 43
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 13
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 64
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 62
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 64
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 52
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 28
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 35
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 28
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 35
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 27
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 37
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 37
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 37
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 32
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 37
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 37
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 2
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 69
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 245
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 2
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 137
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 7
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 119
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 228
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 4
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 75
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 3
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 70
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 3
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 105
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 224
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 2
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 110
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 8
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 92
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 210
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 2
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 110
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 8
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 92
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 33
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 252
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 36
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 272
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 3
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 312
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 7
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 307
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 33
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 284
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 12
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 282
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 51
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 230
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 12
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 284
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 58
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 240
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 14
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 285
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 14
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 284
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 44
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 255
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 14
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 285
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 14
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 284
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 67
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 142
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 95
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 94
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 141
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 68
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 62
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 85
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 140
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 84
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 83
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 142
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 84
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 162
+    },
+    {
+      "population": "advanced_iid",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 83
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 55
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 13
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 63
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 26
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 77
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 26
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 76
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 55
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 16
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 31
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 49
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 46
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 24
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 43
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 21
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 43
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 44
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 44
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 45
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 11
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 44
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 324
+    },
+    {
+      "population": "advanced_iid",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 44
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 5371
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 11902
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 8862
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 6890
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 5605
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 6087
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 8362
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 1557
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 5024
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 6912
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 6907
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 3790
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 5024
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 6912
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 6907
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "4d-toric",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 3790
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 1
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 15574
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 1
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 14859
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 10530
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 1
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 10139
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 12958
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 12188
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 12958
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "a5",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 12188
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 12391
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 8366
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 7533
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 4583
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 9905
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 7362
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 9905
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "b1",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 7362
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 136
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 13241
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 568
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 11608
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 103
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 7829
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 251
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 7209
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 196
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 9958
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 618
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 8346
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 196
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 9958
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 618
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb108",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 8346
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 3412
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 12021
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 8288
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 6491
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 3613
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 5946
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 6695
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 2556
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 3316
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 8142
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 8270
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 2395
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 3316
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 8142
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 8270
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "bb72",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 2395
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 5012
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 5146
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 2373
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 3019
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 2361
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 2982
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 3145
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 3245
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 3145
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 3245
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "color",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 273
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 13199
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 653
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 11586
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 199
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 7308
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 221
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 6988
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 360
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 9954
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 1048
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 8048
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 360
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 9954
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 1048
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "gross",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 8048
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 426
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 29960
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 280
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 30069
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 1675
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 27000
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 4389
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 23384
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 926
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 27829
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 582
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 28012
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 926
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 27829
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 582
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "hgp225",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 28012
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 11899
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 11436
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 8477
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 8144
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 10816
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 10582
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 10816
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 20736
+    },
+    {
+      "population": "dense",
+      "code": "lp-tanner",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 10582
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 2392
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 7489
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 2405
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 7465
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 2451
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 4682
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 3979
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "depolarizing",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 2164
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 2216
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 4462
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 2216
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 4462
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 2216
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 4462
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 2216
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 31104
+    },
+    {
+      "population": "dense",
+      "code": "surface",
+      "channel": "x_bsc",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 4462
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 37
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 25
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 33
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 189
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 599
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 76
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 26
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 47
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 189
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 599
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 76
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "4d-toric",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 19
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 3
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 429
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 25
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 429
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "a5",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 64
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 39
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 64
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 12
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 631
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 10
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 64
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 63
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 631
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "b1",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 10
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 31
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 665
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 16
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 42
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 665
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb108",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 16
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 47
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 1322
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 13
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 31
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 1322
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "bb72",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 50
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 22
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 65
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 269
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 1779
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 1142
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 66
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 269
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 1779
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 1142
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "color",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 46
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 923
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 40
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 923
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "gross",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 29
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 48
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 4
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 43
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 99
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 1069
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 28
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 987
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 12
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 62
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 99
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 1069
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 28
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "hgp225",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 987
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 64
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 23
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 64
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 6
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 528
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 45
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 64
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 33
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 528
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 1024
+    },
+    {
+      "population": "near_tie",
+      "code": "lp-tanner",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 45
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "logical_failure",
+      "count": 73
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "asced",
+      "field": "syndrome_failure",
+      "count": 13
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "logical_failure",
+      "count": 108
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "beam",
+      "field": "syndrome_failure",
+      "count": 0
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "logical_failure",
+      "count": 223
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "bp",
+      "field": "syndrome_failure",
+      "count": 1764
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "logical_failure",
+      "count": 917
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "bp_tuned",
+      "field": "syndrome_failure",
+      "count": 771
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "logical_failure",
+      "count": 71
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "n",
+      "count": 128
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "priortilt",
+      "field": "syndrome_failure",
+      "count": 7
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "logical_failure",
+      "count": 223
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "qbp",
+      "field": "syndrome_failure",
+      "count": 1764
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "logical_failure",
+      "count": 917
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "n",
+      "count": 2048
+    },
+    {
+      "population": "near_tie",
+      "code": "surface",
+      "channel": "x_product",
+      "decoder": "qbp_tuned",
+      "field": "syndrome_failure",
+      "count": 771
+    }
+  ]
+}

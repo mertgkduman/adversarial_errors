@@ -62,7 +62,7 @@ def main():
     trace_source = Path(__file__).with_name("trace_exact_degeneracy.py").resolve()
     identity = {"code":name, "channel":channel, "source_run_sha256":source_digest,
                 "survey":kernel, "seed":args.seed, "shots_per_node":selected_count,
-                "selection":"uniform without replacement, per-node deterministic seed, independent of outcomes and gap",
+                "selection":"pseudorandom without replacement, seeded with the archived node digest",
                 "producer_sha256":sha256(this_source.read_bytes()).hexdigest(),
                 "asced_adapter_sha256":sha256(trace_source.read_bytes()).hexdigest(),
                 "limitations":"canonical controlled width-2 beam; four-path qualified aSCED; canonical PriorTilt",

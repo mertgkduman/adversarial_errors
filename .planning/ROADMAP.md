@@ -17,8 +17,8 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 - [x] **Phase 4: Code-capacity degeneracy catalogue and BP overlap** - Generate syndrome and logical-class gap evidence and compare canonical BP variants.
 - [x] **Phase 5: Conditioned posteriors along decoder paths** - Measure how beam, aSCED, and PriorTilt affect the leading posterior representatives.
 - [x] **Phase 6: Degeneracy channel evaluation and research report** - Verify the cutoff sweeps, paired outcomes, and ranked catalogue.
-- [ ] **Phase 7: Exact degeneracy-breaking trajectory expansion** - Certify and trace several exact breaks per code and decoder.
-- [ ] **Phase 8: High-resolution posterior-similarity rates** - Publish arbitrary interval queries for verified code-capacity populations.
+- [x] **Phase 7: Exact degeneracy-breaking trajectory expansion** - Certify and trace several exact breaks per code and decoder. (completed 2026-11-24)
+- [x] **Phase 8: High-resolution posterior-similarity rates** - Publish arbitrary interval queries for verified code-capacity populations. (completed 2026-11-24)
 
 ## Phase Details
 
@@ -100,8 +100,8 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 | 4. Code-capacity degeneracy catalogue and BP overlap | 1/1 | Complete | 2026-11-24 |
 | 5. Conditioned posteriors along decoder paths | 1/1 | Complete | 2026-11-24 |
 | 6. Degeneracy channel evaluation and research report | 1/1 | Complete | 2026-11-24 |
-| 7. Exact degeneracy-breaking trajectory expansion | 0/1 | In Progress | - |
-| 8. High-resolution posterior-similarity rates | 0/1 | In Progress | - |
+| 7. Exact degeneracy-breaking trajectory expansion | 1/1 | Complete    | 2026-11-24 |
+| 8. High-resolution posterior-similarity rates | 1/1 | Complete    | 2026-11-24 |
 
 ### Phase 4: Code-capacity degeneracy catalogue and BP overlap
 
@@ -131,15 +131,14 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 
 **Goal:** Generate distinct exact tied leaders on every prior code, then record plain and tuned BP/Q-BP trajectories and conditional Beam, aSCED, and PriorTilt path probabilities.
 **Depends on:** Phase 6
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
-- [ ] 07-01-PLAN.md — Collect, verify and publish the requested extension.
-
+- [x] 07-01-PLAN.md — Collect, verify and publish the requested extension.
 
 ### Phase 8: High-resolution posterior-similarity rates
 
 **Goal:** Measure dense IID rate-mixture evidence plus a continuously graded exact near-tie challenge, and build an arbitrary interval query with sample counts, separate failure classes and identification bounds.
 **Depends on:** Phases 6 and 7
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
-- [ ] 08-01-PLAN.md — Collect, verify and publish the requested extension.
+- [x] 08-01-PLAN.md — Collect, verify and publish the requested extension.

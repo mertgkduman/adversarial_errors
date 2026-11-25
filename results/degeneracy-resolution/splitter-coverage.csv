@@ -1,0 +1,11 @@
+code,tied_pairs,separated_pairs,selected_same_class,separated_same_class_paths,scalar_differential_cases,scalar_selection_disagreements
+4d-toric,8,8,8,16,0,0
+a5,8,8,8,16,0,0
+b1,8,8,8,16,0,0
+bb108,8,8,8,16,0,0
+bb72,8,8,8,16,0,0
+color,6,6,0,1,6,0
+gross,8,8,8,16,0,0
+hgp225,8,8,3,5,0,0
+lp-tanner,8,8,8,16,0,0
+surface,8,8,0,0,8,0

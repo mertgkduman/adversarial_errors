@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import Counter
 import csv
 import gzip
@@ -125,6 +126,29 @@ def identify_rate(definite, optional):
     return [lower, upper]
 
 
+def homogeneous_weight_windows(rows, channel, axis, low, high, include_right):
+    """Resolve interval membership on each physical rate's weight-gap lattice."""
+    maximum = {}
+    quantum = {}
+    for p, _, upper, witness, *_ in rows:
+        if p not in quantum:
+            quantum[p] = math.log((1-p)/(p/3 if channel == "depolarizing" else p))
+        maximum[p] = max(maximum.get(p,0), round(max(upper,witness)/quantum[p]))
+    windows = {}
+    for p, largest in maximum.items():
+        step = quantum[p]
+        if axis == "similarity" and high == 0.:
+            windows[p] = step, 1, 0
+            continue
+        scores = ([w*step for w in range(largest+1)] if axis == "log_gap"
+                  else [math.exp(-w*step) for w in range(largest,-1,-1)])
+        first = bisect_left(scores,low)
+        last = (bisect_right if include_right else bisect_left)(scores,high)-1
+        weight_low, weight_high = (first,last) if axis == "log_gap" else (largest-last,largest-first)
+        windows[p] = step, weight_low, weight_high
+    return windows
+
+
 def query(db, *, code, channel, decoder, population, axis, low, high, physical_p=None, closed=False):
     """Count exact memberships and bound uncertain memberships without interpolation."""
     if not math.isfinite(low) or not math.isfinite(high) or not 0 <= low <= high:
@@ -145,27 +169,41 @@ def query(db, *, code, channel, decoder, population, axis, low, high, physical_p
         raise ValueError("this population has no outcomes for the requested selection")
     include_right = closed or (axis == "similarity" and high == 1.)
 
-    def at_or_below(value):
-        if axis == "similarity" and high == 0.:
-            return False
+    def before_high(value):
         return value <= high if include_right else value < high
 
+    windows = homogeneous_weight_windows(rows, channel, axis, low, high, include_right) if channel != "x_product" else {}
     certain, optional, estimated, exact, total = [], [], [], [], []
     realized = set()
     for p, lower, upper, witness, n, syndrome, logical in rows:
         evidence_exact = lower == upper
         counts = n, syndrome, logical
         total.append(counts)
-        if axis == "similarity":
-            lower, upper, witness = math.exp(-upper), math.exp(-lower), math.exp(-witness)
-        if witness >= low and at_or_below(witness):
+        exact_score = lower
+        if p in windows:
+            step, minimum, maximum = windows[p]
+            if minimum > maximum:
+                continue
+            lower, upper, witness = (round(value/step) for value in (lower,upper,witness))
+            inside = minimum <= lower and upper <= maximum
+            intersects = minimum <= upper and lower <= maximum
+            estimate_inside = minimum <= witness <= maximum
+        else:
+            if axis == "similarity":
+                lower, upper, witness = math.exp(-upper), math.exp(-lower), math.exp(-witness)
+            if axis == "similarity" and high == 0.:
+                continue
+            inside = lower >= low and before_high(upper)
+            intersects = upper >= low and before_high(lower)
+            estimate_inside = witness >= low and before_high(witness)
+        if estimate_inside:
             estimated.append(counts)
-        if lower >= low and at_or_below(upper):
+        if inside:
             certain.append(counts)
             if evidence_exact:
                 exact.append(counts)
-                realized.add(lower)
-        elif upper >= low and at_or_below(lower):
+                realized.add(exact_score)
+        elif intersects:
             optional.append(counts)
     certain, optional, estimated, exact, total = map(weighted_count, (certain, optional, estimated, exact, total))
     lower_rate, upper_rate = identify_rate(certain, optional)

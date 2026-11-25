@@ -6,6 +6,7 @@ import argparse
 from bisect import bisect_right
 from collections import Counter, defaultdict
 import csv
+from functools import lru_cache
 import gzip
 from hashlib import sha256
 import io
@@ -30,6 +31,11 @@ AGGREGATES = ["cases", "operational_splits", "including_fixed_cap_splits",
 
 def read_json(path):
     return json.loads(path.read_text())
+
+
+@lru_cache(maxsize=10)
+def study_code(name, survey):
+    return load_code(name, survey)[0]
 
 
 def write_csv(path, rows):
@@ -70,7 +76,6 @@ def normalize_split(probabilities):
 def summarize_trajectory_cases(root, survey):
     rows, examples, overlays, belief_trajectories = [], [], [], []
     counts = defaultdict(Counter)
-    code_cache = {}
     for shard in sorted(root.iterdir()):
         manifest_path = shard/"manifest.json"
         if not manifest_path.is_file():
@@ -80,9 +85,7 @@ def summarize_trajectory_cases(root, survey):
         source_path = shard/"cases.jsonl.gz"
         if sha256(source_path.read_bytes()).hexdigest() != manifest["cases_sha256"]:
             raise ValueError(f"trajectory source checksum mismatch: {shard}")
-        if name not in code_cache:
-            code_cache[name] = load_code(name, survey)[0]
-        code = code_cache[name]
+        code = study_code(name, survey)
         offsets, support_scope = exact_normalizations(code, channel)
         seen = set()
         with gzip.open(source_path, "rt") as source:
@@ -171,7 +174,7 @@ def check_correction(code, target, label, correction):
 def summarize_controlled_traces(root, survey, codes):
     examples, splitter_coverage, splitter_witnesses = [], [], []
     for name in sorted(codes):
-        code = load_code(name, survey)[0]
+        code = study_code(name, survey)
         near = root/"near-tie"/name
         archive = root/"near-trajectories"/name
         trace_file = archive/"examples.jsonl.gz"
@@ -262,7 +265,7 @@ def summarize_controlled_traces(root, survey, codes):
 def summarize_preserved_ties(root, survey, codes):
     summary, witnesses = [], []
     for name in sorted(codes):
-        code = load_code(name, survey)[0]
+        code = study_code(name, survey)
         directory = root/"preserved-ties"/name
         receipt = read_json(directory/"manifest.json")
         source = directory/"cases.jsonl.gz"
@@ -314,7 +317,7 @@ def summarize_color_controllers(root, survey):
     source = directory/"cases.jsonl.gz"
     if sha256(source.read_bytes()).hexdigest() != receipt["cases_sha256"]:
         raise ValueError("color controller checksum mismatch")
-    code = load_code("color", survey)[0]
+    code = study_code("color", survey)
     rows, seen, counts = [], set(), Counter()
     with gzip.open(source, "rt") as handle:
         for line in handle:
@@ -450,7 +453,7 @@ def render(summary, intervals, coverage, dense, advanced, near, certification, o
     yield "## Range estimates"
     yield ""
     yield (f"The dense population contains **{dense[1]:,} IID draws** from **{dense[0]:,} rate strata**. "
-           f"The outcome-independent advanced sample contains **{advanced[1]:,} draws** across **{advanced[0]:,} strata**. "
+           f"The archived-node-seeded advanced subset contains **{advanced[1]:,} draws** across **{advanced[0]:,} strata**. "
            f"The continuous near-tie challenge contains **{near[1]:,} exact-gap trials**.")
     dense_total, dense_exact = certification["dense"]
     yield (f"Exact gap certification covers {dense_exact:,} of the {dense_total:,} dense IID draws "
