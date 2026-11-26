@@ -5,9 +5,11 @@ from adversarial_errors.algebra import (
     css_logicals,
     gf2_nullspace,
     gf2_rank,
+    gf2_row_basis,
     in_row_space,
     phase_free_pauli_matrix,
     pauli_syndrome,
+    quotient_basis,
     stable_array_hash,
 )
 from adversarial_errors.models import CSSCode
@@ -27,6 +29,26 @@ def test_pauli_syndrome_uses_i_x_z_y_encoding() -> None:
     checks = np.array([[1, 1], [2, 2]], dtype=np.uint8)
     assert pauli_syndrome(checks, np.array([2, 0], dtype=np.uint8)).tolist() == [1, 0]
     assert pauli_syndrome(checks, np.array([1, 0], dtype=np.uint8)).tolist() == [0, 1]
+
+
+def test_incremental_quotient_basis_preserves_ordered_rank_test() -> None:
+    rng = np.random.default_rng(261126)
+    for width in range(1, 11):
+        for subspace_rows in (0, 1, 3, width + 2):
+            space = rng.integers(0, 2, (width + 1, width), dtype=np.uint8)
+            subspace = rng.integers(0, 2, (subspace_rows, width), dtype=np.uint8)
+            current = gf2_row_basis(subspace)
+            rank = len(current)
+            expected = []
+            for candidate in gf2_row_basis(space):
+                trial = np.vstack((current, candidate))
+                next_rank = gf2_rank(trial)
+                if next_rank > rank:
+                    expected.append(candidate)
+                    current, rank = trial, next_rank
+            np.testing.assert_array_equal(
+                quotient_basis(space, subspace), np.asarray(expected, dtype=np.uint8).reshape(-1, width)
+            )
 
 
 def test_css_logicals_are_paired() -> None:

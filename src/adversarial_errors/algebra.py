@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from bisect import insort
 from collections.abc import Iterable
 
 import numpy as np
@@ -100,16 +101,24 @@ def quotient_basis(space: object, subspace: object) -> BinaryArray:
     """Choose deterministic representatives spanning space/subspace."""
     candidates = gf2_row_basis(space)
     base = gf2_row_basis(subspace)
+    if candidates.size and candidates.shape[1] != base.shape[1]:
+        raise ValueError("space and subspace must have the same width")
+    echelon = {int(np.flatnonzero(row)[0]): row for row in base}
+    pivots = sorted(echelon)
     chosen: list[BinaryArray] = []
-    current = base
-    rank = gf2_rank(current)
     for candidate in candidates:
-        trial = np.vstack([current, candidate])
-        next_rank = gf2_rank(trial)
-        if next_rank > rank:
+        # Retain the original row as the representative. Its residual only
+        # determines whether it extends the span and provides the next pivot.
+        residual = candidate.copy()
+        for pivot in pivots:
+            if residual[pivot]:
+                residual ^= echelon[pivot]
+        nonzero = np.flatnonzero(residual)
+        if nonzero.size:
+            pivot = int(nonzero[0])
+            echelon[pivot] = residual
+            insort(pivots, pivot)
             chosen.append(candidate.copy())
-            current = trial
-            rank = next_rank
     width = candidates.shape[1]
     return np.asarray(chosen, dtype=np.uint8).reshape((-1, width))
 
