@@ -151,6 +151,7 @@ None.
 | 261125-j5y | Exhaustive controller mechanism pilot | 2026-11-25 | d2d9786 | [261125-j5y-exhaustive-controller-mechanism-pilot](./quick/261125-j5y-exhaustive-controller-mechanism-pilot/) |
 | 261125-now | Scale physical and logical posterior comparisons | 2026-11-25 | dc4ab87 | [261125-now-scale-physical-and-logical-posterior-com](./quick/261125-now-scale-physical-and-logical-posterior-com/) |
 | 261125-tbu | Replay BB72 Beam sibling branches | 2026-11-25 | fff21de | [261125-tbu-replay-bb72-beam-sibling-branches](./quick/261125-tbu-replay-bb72-beam-sibling-branches/) |
+| 261126-g06 | Measure bounded Beam continuation and posterior changes | 2026-11-26 | 072431b | [261126-g06](./quick/261126-g06-measure-beam-convergence-and-sibling-sea/) |
 
 ## Deferred Items
 
