@@ -11,8 +11,13 @@ import numpy as np
 from adversarial_errors.affine_posterior import AffineSpace, exact_counts, iid_mass, low_weight_support, packed
 
 
-def cells(weights, groups):
-    return np.bincount(groups, weights=weights, minlength=4)
+def log_weight_moments(log_weights):
+    """Return log(sum weights), log(sum squared weights), and the largest log."""
+    if not len(log_weights):
+        return -np.inf,-np.inf,-np.inf
+    peak = float(np.max(log_weights))
+    relative = np.exp(log_weights-peak)
+    return peak+math.log(float(relative.sum())),2*peak+math.log(float(relative@relative)),peak
 
 
 def masks(code, case):
@@ -132,11 +137,11 @@ def known_support(code, case, cutoff, definitions, refine):
 
 
 def importance_replicate(kernel, code, case, bank, definitions, extras, cutoff, rates, rng, draws):
-    n = code.n
+    reference_weight = int(case["chosen"].sum())
     counts = np.bincount(rng.integers(len(bank),size=draws),minlength=len(bank))
-    sums = np.zeros((len(rates),4))
-    squares = np.zeros_like(sums)
-    maxima = np.zeros_like(sums)
+    sums = np.full((len(rates),4),-np.inf)
+    squares = np.full_like(sums,-np.inf)
+    maxima = np.full_like(sums,-np.inf)
     included = np.zeros(4,dtype=np.int64)
     integrated_keys = np.sort(row_keys(extras))
     for index,proposal in enumerate(bank):
@@ -152,7 +157,7 @@ def importance_replicate(kernel, code, case, bank, definitions, extras, cutoff, 
                 novel &= integrated_keys[np.minimum(positions,len(integrated_keys)-1)] != keys
             if not novel.any():
                 continue
-            errors,weights = errors[novel],weights[novel]
+            errors,weights = errors[novel],weights[novel].astype(int)
             category = groups_for(errors,definitions)
             logq = np.full(len(errors),-np.inf)
             for component in bank:
@@ -163,12 +168,15 @@ def importance_replicate(kernel, code, case, bank, definitions, extras, cutoff, 
                     logq[admissible] = np.logaddexp(logq[admissible],component.log_density(errors[admissible]))
             logq -= math.log(len(bank))
             included += np.bincount(category,minlength=4)
-            for i,p in enumerate(rates):
-                logbase = math.log1p(-p)
-                likelihood = np.exp(n*logbase+weights*(math.log(p)-logbase)-logq)
-                sums[i] += cells(likelihood,category)
-                squares[i] += cells(likelihood**2,category)
-                np.maximum.at(maxima[i],category,likelihood)
+            for group in np.unique(category):
+                mask = category == group
+                delta_weights = weights[mask]-reference_weight
+                for i,p in enumerate(rates):
+                    log_likelihood = delta_weights*(math.log(p)-math.log1p(-p))-logq[mask]
+                    total,second,peak = log_weight_moments(log_likelihood)
+                    sums[i,group] = np.logaddexp(sums[i,group],total)
+                    squares[i,group] = np.logaddexp(squares[i,group],second)
+                    maxima[i,group] = max(maxima[i,group],peak)
     return sums,squares,maxima,included
 
 
@@ -281,27 +289,33 @@ def estimate_trial(kernel,code,case,rate_labels,draws,replicates,*,cutoff=None,r
     for index,label in enumerate(rate_labels):
         p = Fraction(label)
         low_mass,bounds = bound_ratios(relaxed,hist,p,weight,cutoff)
-        physical = float(p**weight*(1-p)**(code.n-weight))
-        known = np.asarray(low_mass,dtype=float)
+        physical = p**weight*(1-p)**(code.n-weight)
+        known = np.asarray([float(cell/physical) for cell in low_mass])
         stats = {}
         for name,(number,reps) in payload.items():
             sums = np.asarray([rep[0][index] for rep in reps])
-            squares = np.sum([rep[1][index] for rep in reps],axis=0)
+            total = np.logaddexp.reduce(sums,axis=0)
+            squares = np.logaddexp.reduce([rep[1][index] for rep in reps],axis=0)
             peak = np.max([rep[2][index] for rep in reps],axis=0)
-            residual = sums/(number)
+            residual = np.exp(sums-math.log(number))
             pooled = known+residual.mean(axis=0)
-            ess = np.divide(sums.sum(axis=0)**2,squares,out=np.zeros(4),where=squares>0)
+            nonempty = np.isfinite(total)
+            ess,maximum_share = np.zeros(4),np.zeros(4)
+            ess[nonempty] = np.exp(2*total[nonempty]-squares[nonempty])
+            maximum_share[nonempty] = np.exp(peak[nonempty]-total[nonempty])
+            log_residual = total-math.log(number*len(reps))
             hit = np.sum([rep[3] for rep in reps],axis=0)
-            ratio = compare_ratios(pooled,physical)
+            ratio = compare_ratios(pooled,1.)
             ratio["class_change"] = ratio["class_after"]-ratio["class_before"]
-            rrs = [compare_ratios(known+row,physical) for row in residual]
+            rrs = [compare_ratios(known+row,1.) for row in residual]
             rrs = [{**r,"class_change":r["class_after"]-r["class_before"]} for r in rrs]
             stats[name] = dict(draws_per_replicate=number,ratios=ratio,replicate_ratios=rrs,
                                residual_ess=ess.tolist(),residual_hits=hit.tolist(),
-                               residual_max_share=np.divide(peak,sums.sum(axis=0),out=np.zeros(4),
-                                                            where=sums.sum(axis=0)>0).tolist(),
+                               residual_max_share=maximum_share.tolist(),
+                               residual_log_mass_relative_to_correction=[float(x) if np.isfinite(x) else None
+                                                                         for x in log_residual],
                                exact_fraction_of_estimate=np.divide(known,pooled,out=np.zeros(4),where=pooled>0).tolist())
-        result[label] = dict(certified_bounds=bounds,low_weight_only=compare_ratios(known,physical),**stats)
+        result[label] = dict(certified_bounds=bounds,low_weight_only=compare_ratios(known,1.),**stats)
     return dict(approximate=result,exhaustive_weight_cutoff=cutoff,low_weight_solutions=len(low),refined=refine,
                 additional_verified_representatives=len(extras),relaxation=relaxation,
                 timing=dict(low_weight_seconds=lower_time,bounds_seconds=bounds_time,estimator_seconds=runtimes,

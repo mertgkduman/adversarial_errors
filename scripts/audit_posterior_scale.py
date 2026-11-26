@@ -68,6 +68,10 @@ def audit(root):
                             raise ValueError(f"exact posterior lies outside certificate in {path}/{row['case']}")
                 for method in ("single","mixture"):
                     entry = observation[method]
+                    moments = zip(entry["residual_hits"],entry["residual_ess"],
+                                  entry["residual_max_share"],strict=True)
+                    if any(hits and share > 0 and ess <= 0 for hits,ess,share in moments):
+                        raise ValueError(f"inconsistent residual weight moments in {path}/{row['case']}/{method}")
                     ratios = entry["ratios"]
                     outside = any(not bounds[key][0]-1e-12 <= ratios[key] <= bounds[key][1]+1e-12 for key in NUMBERS)
                     if ratios["physical_after"] < ratios["physical_before"]-1e-13:

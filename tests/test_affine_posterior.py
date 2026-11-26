@@ -82,3 +82,14 @@ def test_conditioned_chart_densities_are_normalized_on_their_cells():
     for proposal in proposal_bank(code,case,support,np.random.default_rng(7),refine=True):
         inside = (categories & proposal.domain) == proposal.domain
         assert math.isclose(float(np.exp(proposal.log_density(errors[inside])).sum()),1.,abs_tol=1e-12)
+
+
+def test_residual_effective_sample_size_survives_underflow():
+    from scripts.estimate_posterior_scale import log_weight_moments
+
+    logs = np.array([-600.,-601.])
+    assert np.sum(np.exp(logs)**2) == 0.
+    first,second,peak = log_weight_moments(logs)
+    expected = (1+math.exp(-1.))**2/(1+math.exp(-2.))
+    assert math.isclose(math.exp(2*first-second),expected,rel_tol=1e-12)
+    assert math.isclose(math.exp(peak-first),1/(1+math.exp(-1.)),rel_tol=1e-12)

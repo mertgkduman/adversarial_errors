@@ -24,7 +24,7 @@ For BB72 Beam case 14 at 6% noise, the returned correction has weight five and t
 | Exact physical correction Beam returned | **0.19866%** | **48.78861%** |
 | Its complete logical class | **0.19871%** | **48.79846%** |
 
-The branch retained just **0.40718%** of the syndrome mass. The exact histogram contains weight-three representatives. Even one such representative has more than 48% of the original syndrome posterior, so the returned class was below the MAP class. This is an example of a branch producing a highly plausible correction under its own hypothesis. The syndrome-only columns give the physical match probability and the logical correctness probability under the actual observation. [Exact Beam cases](bb72-exact.jsonl)
+The branch retained just **0.40718%** of the syndrome mass. The exact histogram contains weight-three representatives. Even one such representative has more than 48% of the original syndrome posterior, so the returned class was below the MAP class. This is an example of a branch producing a highly plausible correction under its own hypothesis. The syndrome-only columns give the physical match probability and the logical correctness probability under the actual observation. Completing both root branches yields a weight-three candidate. Its two minimum-weight representatives belong to distinct classes with exactly equal posterior mass. [Exact Beam cases](bb72-exact.jsonl) · [Sibling branch replay](BB72-BEAM-SIBLINGS.md)
 
 ## What controls the exact computation
 
@@ -59,7 +59,7 @@ The six matched BB72 cases measure the approximation error against exact evidenc
 | 6% | 0.560 pp | 0.211 pp | 3.868 pp | 0.734 pp |
 | 10% | 1.002 pp | 0.554 pp | 9.511 pp | 1.988 pp |
 
-On HGP225 case 10 at 6%, refinement integrated another **4,737** verified representatives and doubled the draw budget. The residual effective sample size for the selected class within the branch rose from **2.2 to 114.6**. The pooled estimate was **15.22% → 22.88%** for the returned representative and **34.51% → 48.72%** for its class. The four replicate estimates of the class increase ranged from 14.13 to 14.36 percentage points. The deterministic class-change bounds still spanned both signs. On LP Tanner, integrating **928** additional verified representatives supplied more exact mass, while both off-class residual cells still had effectively zero contribution in the sampling run. Those results support further estimator work at that size.
+On HGP225 case 10 at 6%, refinement integrated another **4,737** verified representatives and doubled the draw budget. The residual effective sample size for the selected class within the branch rose from **2.2 to 114.6**. The pooled estimate was **15.22% → 22.88%** for the returned representative and **34.51% → 48.72%** for its class. The four replicate estimates of the class increase ranged from 14.13 to 14.36 percentage points. The deterministic class-change bounds still spanned both signs. On LP Tanner, integrating **928** additional verified representatives supplied more exact mass. The off-class residual effective sample sizes were **1.0 and 2.9** after correcting an underflow in the original diagnostic. The full class posterior remains weakly bounded. [LP Tanner diagnostics](BB72-BEAM-SIBLINGS.md)
 
 ### A certified comparison on BB108
 

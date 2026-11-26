@@ -16,14 +16,14 @@
     },
     {
       "file": "b1-importance.jsonl",
-      "sha256": "35e344349a6ed96b9c0f879c578c61f4ab9a5501cdf4c9ca697793898b76da0c",
+      "sha256": "da92279c428993f4ac2d30359a1bc0f83df4f96aaf95f9707186485ecb5a067b",
       "code": "b1",
       "mode": "importance",
       "cases": 2
     },
     {
       "file": "b1-refined.jsonl",
-      "sha256": "15d78432e251c75101f0591b1c1d0a1014be1d914638213487df3c63a119a3c1",
+      "sha256": "6847742fcd36c957a08391f8d6badbbb574e53b0d2c289b094c4421c9bbd6ce6",
       "code": "b1",
       "mode": "importance",
       "cases": 2
@@ -114,14 +114,14 @@
     },
     {
       "file": "lp-tanner-importance.jsonl",
-      "sha256": "bfabb3ff6e267d1d537d50802ed777330c47a94d16537d9b35ba13310303277f",
+      "sha256": "9366bc4bc5f78d5785a8345ac709272a81ebe5040b48723ee70870bb27f1631c",
       "code": "lp-tanner",
       "mode": "importance",
       "cases": 2
     },
     {
       "file": "lp-tanner-refined.jsonl",
-      "sha256": "4eb99cd79fa56bb46ac4228a7a0288c0c5e432ac4f7616838e3c0523e3be8a72",
+      "sha256": "179965a081a98f186d8b442088d57f67f7512af14f16801dd10279fda1ee83f1",
       "code": "lp-tanner",
       "mode": "importance",
       "cases": 1
