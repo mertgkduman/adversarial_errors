@@ -1,0 +1,134 @@
+{
+  "inventory": [
+    {
+      "file": "4d-toric-importance.jsonl",
+      "sha256": "a8ac8cec6c9fa1c5c06518b1a0b7af872dff6530d64183d50170bb44ea0de856",
+      "code": "4d-toric",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "a5-importance.jsonl",
+      "sha256": "06526c5572453ac9a4fe9b71f4d0f8c8a5f0e2b89569c48a6a70fc14d0b57dda",
+      "code": "a5",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "b1-importance.jsonl",
+      "sha256": "35e344349a6ed96b9c0f879c578c61f4ab9a5501cdf4c9ca697793898b76da0c",
+      "code": "b1",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "b1-refined.jsonl",
+      "sha256": "15d78432e251c75101f0591b1c1d0a1014be1d914638213487df3c63a119a3c1",
+      "code": "b1",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "bb108-deep.jsonl",
+      "sha256": "bf2b900a4eed23db4363e09edb44564c184191fbc90e1f7e4b4609674d810677",
+      "code": "bb108",
+      "mode": "importance",
+      "cases": 1
+    },
+    {
+      "file": "bb108-importance.jsonl",
+      "sha256": "d8b258c7a3c6dc9aef973cae6a00e327489d191b511ef2c3841a9fad4701fbc9",
+      "code": "bb108",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "bb108-tight-bound.jsonl",
+      "sha256": "cc950bd8a21a8a76f3dd7363a7410a307b97f99680df880a6b757b7b04e7507d",
+      "code": "bb108",
+      "mode": "importance",
+      "cases": 1
+    },
+    {
+      "file": "bb72-asced-exact.jsonl",
+      "sha256": "ef9385db742577954707527a4511b54bb9d59c47d74342b412479db755b66947",
+      "code": "bb72",
+      "mode": "exact",
+      "cases": 2
+    },
+    {
+      "file": "bb72-exact.jsonl",
+      "sha256": "fc3065cf137acae7f58ea07ebd7ff679e215de8913f621afc417322116dbbbb9",
+      "code": "bb72",
+      "mode": "exact",
+      "cases": 6
+    },
+    {
+      "file": "bb72-importance.jsonl",
+      "sha256": "7d835bf3c46ab3cbb46d1ea8946f43fd5e4dd30d5d78f2c98938a6a81281edd5",
+      "code": "bb72",
+      "mode": "importance",
+      "cases": 6
+    },
+    {
+      "file": "bb72-refined.jsonl",
+      "sha256": "2eefbb280b6db8c54e4c11766e8363b26b00b8e7f8486ab28caed9cf31621cc8",
+      "code": "bb72",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "gross-deep.jsonl",
+      "sha256": "e6c4559b28273944166face3ccb55cedf5c1348f79ba34188d2070699d4b26a7",
+      "code": "gross",
+      "mode": "importance",
+      "cases": 1
+    },
+    {
+      "file": "gross-importance.jsonl",
+      "sha256": "d7b11c0a63492a81c03e74484efc9be9f75a02e0c62d3a9e6126d9d0950224c8",
+      "code": "gross",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "gross-tight-bound.jsonl",
+      "sha256": "88bb744311550a3d9ab82ff600718ab6994de3c5871e8bf4cf54ce7a29ef7f50",
+      "code": "gross",
+      "mode": "importance",
+      "cases": 1
+    },
+    {
+      "file": "hgp225-importance.jsonl",
+      "sha256": "52c537ebfa7f1dbba0f0436820d2024ec7f1ed03d932f5bcb066d14f2bb981c5",
+      "code": "hgp225",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "hgp225-refined.jsonl",
+      "sha256": "ead8b0d96352a9a4df5a78707e6702db9b8bb5d7df18f77552371fe547924d38",
+      "code": "hgp225",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "lp-tanner-importance.jsonl",
+      "sha256": "bfabb3ff6e267d1d537d50802ed777330c47a94d16537d9b35ba13310303277f",
+      "code": "lp-tanner",
+      "mode": "importance",
+      "cases": 2
+    },
+    {
+      "file": "lp-tanner-refined.jsonl",
+      "sha256": "4eb99cd79fa56bb46ac4228a7a0288c0c5e432ac4f7616838e3c0523e3be8a72",
+      "code": "lp-tanner",
+      "mode": "importance",
+      "cases": 1
+    }
+  ],
+  "draws_reused_across_rates": 106954752,
+  "exact_rate_rows": 24,
+  "calibrated_quantities": 192,
+  "outside_certificates": 0
+}
