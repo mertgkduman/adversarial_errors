@@ -4,10 +4,10 @@ current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
 stopped_at: Degeneracy research phases 04–08 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-26T01:42:04.704+00:00"
+last_updated: "2026-11-26T03:32:13.801+00:00"
 last_activity: 2026-11-25
-last_activity_desc: Completed exact and bounded posterior scaling experiments
-state_head: dc4ab87cf47fcccc6819dbb4f7c0fbc3cf8f3405
+last_activity_desc: Completed BB72 sibling replay and residual posterior diagnostics
+state_head: fff21dea996257715a444d3b45ad18be40448677
 progress:
   total_phases: 8
   completed_phases: 5
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-25 — Completed quick task 261125-now on physical and class posterior scaling.
+Last activity: 2026-11-25 — Completed quick task 261125-tbu on BB72 sibling replay.
 
 Progress: [██████░░░░] 63%
 
@@ -150,6 +150,7 @@ None.
 | 261122-q0z | Push the repository to mertgkduman/adversarial_errors on GitHub with Git LFS reports | 2026-11-22 | 9c91329 | [261122-q0z](./quick/261122-q0z-push-repository-to-mertgkduman-adversari/) |
 | 261125-j5y | Exhaustive controller mechanism pilot | 2026-11-25 | d2d9786 | [261125-j5y-exhaustive-controller-mechanism-pilot](./quick/261125-j5y-exhaustive-controller-mechanism-pilot/) |
 | 261125-now | Scale physical and logical posterior comparisons | 2026-11-25 | dc4ab87 | [261125-now-scale-physical-and-logical-posterior-com](./quick/261125-now-scale-physical-and-logical-posterior-com/) |
+| 261125-tbu | Replay BB72 Beam sibling branches | 2026-11-25 | fff21de | [261125-tbu-replay-bb72-beam-sibling-branches](./quick/261125-tbu-replay-bb72-beam-sibling-branches/) |
 
 ## Deferred Items
 
