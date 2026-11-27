@@ -1,6 +1,6 @@
 # Code size and the degeneracy channel
 
-[Research findings](REPORT.md) · [Definition and proofs](THEORY.md) · [Joint scaling and novelty](JOINT-SCALING.md) · [Infinite HGP and non-CSS Pauli theorems](INFINITE-PAULI-FAMILY.md) · [Surface-code size and ideal logical risk](surface-size-and-risk.png) · [Inverse cutoff across all sizes](inverse-by-size.png)
+[Theory manuscript (PDF)](degeneracy-channel.pdf) · [Editable Typst source](degeneracy-channel.typ) · [Research findings](REPORT.md) · [Definition and proofs](THEORY.md) · [Joint scaling and novelty](JOINT-SCALING.md) · [Infinite HGP and non-CSS Pauli theorems](INFINITE-PAULI-FAMILY.md) · [Surface-code size and ideal logical risk](surface-size-and-risk.png) · [Inverse cutoff across all sizes](inverse-by-size.png)
 
 ## Read the plots and tables
 
@@ -40,6 +40,8 @@ The draw is a full IID X-error vector with perfect syndrome. The gap uses the tw
 **Reading uncertainty.** The mass endpoints give the certified-in and possible-in estimates with the above weighting. Sampling uncertainty comes in addition. The confidence columns use exact one-sided Clopper–Pearson limits for the definite and possible indicators with a Bonferroni allocation of 0.05 over at most 16 endpoints per code/rate. The resulting band covers all cutoffs simultaneously at that code/rate with at least 95% probability. This guarantee is local to one code and rate. Empty conditional samples contribute their entire possible range. Analytic population bounds supersede sampling where available. Inverse bands use the same confidence envelopes. The error bars on the ideal-risk plot use 1.96 Monte Carlo standard errors.
 
 ## Reproduce from the repository root
+
+To rebuild the manuscript with its archived figures, run `typst compile results/degeneracy-size/degeneracy-channel.typ` from the repository root. The PDF was typeset with Typst 0.15.1.
 
 The programs use Python, NumPy, SciPy, Numba, Matplotlib and a C++20 compiler. The run used the environment at `../survey_bp/.venv`. The two shared libraries can be built outside the repository.
 

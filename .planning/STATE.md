@@ -158,6 +158,7 @@ None.
 | 261127-m8j | Organize Beam evidence and measure degeneracy-conditioned continuation gains | 2026-11-27 | 66d00f6 | [261127-m8j](./quick/261127-m8j-organize-beam-evidence-and-measure-degen/) |
 | 261127-ooo | Prove joint logical-risk and degeneracy scaling | 2026-11-27 | [Results](../results/degeneracy-size/JOINT-SCALING.md) | [261127-ooo](./quick/261127-ooo-prove-joint-physical-degeneracy-and-idea/) |
 | 261127-ppi | Prove infinite HGP and non-CSS Pauli scaling | 2026-11-27 | [Results](../results/degeneracy-size/INFINITE-PAULI-FAMILY.md) | [261127-ppi](./quick/261127-ppi-prove-an-infinite-hypergraph-product-coe/) |
+| 261127-q1i | Typeset the degeneracy-channel theory manuscript | 2026-11-27 | [PDF](../results/degeneracy-size/degeneracy-channel.pdf) | [261127-q1i](./quick/261127-q1i-write-and-typeset-a-coherent-manuscript-/) |
 
 ## Deferred Items
 
