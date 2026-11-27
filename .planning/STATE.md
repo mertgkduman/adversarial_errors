@@ -153,6 +153,7 @@ None.
 | 261125-tbu | Replay BB72 Beam sibling branches | 2026-11-25 | fff21de | [261125-tbu-replay-bb72-beam-sibling-branches](./quick/261125-tbu-replay-bb72-beam-sibling-branches/) |
 | 261126-g06 | Measure bounded Beam continuation and posterior changes | 2026-11-26 | 072431b | [261126-g06](./quick/261126-g06-measure-beam-convergence-and-sibling-sea/) |
 | 261126-hwn | Compare native Beam solution quotas with branch-gated search | 2026-11-26 | ebad80c | [261126-hwn](./quick/261126-hwn-compare-native-beam-solution-quota-with-/) |
+| 261127-m8j | Organize Beam evidence and measure degeneracy-conditioned continuation gains | 2026-11-27 | 66d00f6 | [261127-m8j](./quick/261127-m8j-organize-beam-evidence-and-measure-degen/) |
 
 ## Deferred Items
 
