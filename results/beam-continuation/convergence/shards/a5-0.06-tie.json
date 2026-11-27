@@ -1,0 +1,44 @@
+{
+  "code": "a5",
+  "parameters": [
+    180,
+    10,
+    null
+  ],
+  "matrix_sha256": "2bfe7c35ddb7148ae22bee320f58e3ec6519c7479029e8888d2e3d6575bfdf14",
+  "artifact": {
+    "survey_artifact": "data/artifacts/quaternary-a5.json",
+    "raw_sha256": "ccdc45572ac867ce80c13f04d1e1108996e699805a4a7a55fbcc80e98506dd1c",
+    "semantic_sha256": "2c77c863501833d722e5b52a4d225d2524663caf820fcb019431ef663ec7f53d"
+  },
+  "p": 0.06,
+  "cohort": "tie",
+  "seed": 26112624,
+  "shots": 32,
+  "differential_audits": 2,
+  "trace_rows": 32,
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "config": {
+    "initial_iterations": 10,
+    "extra_iterations_per_unit": 5,
+    "max_extra_units": 10,
+    "max_extra_c2v_updates": 36000,
+    "v2c_gamma": 1.0,
+    "beam_width": 2,
+    "beam_rounds": 3,
+    "solution_limit": 11,
+    "relay_gamma_low": -0.24,
+    "relay_gamma_high": 0.66,
+    "relay_seed": "fair-relay-memory-v1"
+  },
+  "budgets": [
+    4,
+    8,
+    16
+  ],
+  "elapsed_seconds": 15.47323513776064
+}

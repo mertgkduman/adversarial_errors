@@ -1,0 +1,45 @@
+{
+  "code": "bb72",
+  "parameters": [
+    72,
+    12,
+    6
+  ],
+  "matrix_sha256": "498579890a4a1caa870367faa025a3327cd739e38188643b9250169100652d7e",
+  "artifact": {
+    "survey_artifact": "data/artifacts/bb72-css.json",
+    "raw_sha256": "8cb3af882fecf8d16ff3b84c2c69939cdafde122fd48ab0d87a7e113d4e91227",
+    "semantic_sha256": "ff81d1e31a0fd2bb5a7ecc980298fdbaf2a65fe70a806e8a20764d047ce94aad",
+    "adversarial_matrix_sha256": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02"
+  },
+  "p": 0.04,
+  "cohort": "iid",
+  "seed": 26112693,
+  "shots": 8192,
+  "differential_audits": 0,
+  "trace_rows": 19,
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "config": {
+    "initial_iterations": 10,
+    "extra_iterations_per_unit": 5,
+    "max_extra_units": 10,
+    "max_extra_c2v_updates": 10800,
+    "v2c_gamma": 1.0,
+    "beam_width": 2,
+    "beam_rounds": 3,
+    "solution_limit": 11,
+    "relay_gamma_low": -0.24,
+    "relay_gamma_high": 0.66,
+    "relay_seed": "fair-relay-memory-v1"
+  },
+  "budgets": [
+    4,
+    8,
+    16
+  ],
+  "elapsed_seconds": 632.4803778026253
+}

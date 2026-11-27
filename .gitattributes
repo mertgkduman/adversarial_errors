@@ -1,3 +1,6 @@
 results/adversarial-errors-report.html filter=lfs diff=lfs merge=lfs -text
 results/html-report-snapshot.json filter=lfs diff=lfs merge=lfs -text
 results/general_beam_performance_suppression/general_runs.csv.gz filter=lfs diff=lfs merge=lfs -text
+# Beam checksums refer to the archived bytes, including the CSV record endings.
+results/beam-continuation/** -text
+results/beam-continuation/**/*.csv whitespace=cr-at-eol

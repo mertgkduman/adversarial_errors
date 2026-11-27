@@ -1,0 +1,1 @@
+{"dataset": "shards", "code": "4d-toric", "p": 0.09, "cohort": "archive", "shots": 384, "differential": 48, "upstream": "5100dc0520672ed2c5b3801f02e62eeb88bd3613", "scope": {"rounds": 3, "width": 2, "initial": 10, "branch": 5}}

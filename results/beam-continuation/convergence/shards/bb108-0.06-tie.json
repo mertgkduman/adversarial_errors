@@ -1,0 +1,40 @@
+{
+  "code": "bb108",
+  "parameters": [
+    108,
+    8,
+    10
+  ],
+  "matrix_sha256": "836fdca61795e7ae52607512b12346ce3fbdfc5d8f53ab2700c4bf2919042140",
+  "artifact": {},
+  "p": 0.06,
+  "cohort": "tie",
+  "seed": 26112624,
+  "shots": 32,
+  "differential_audits": 2,
+  "trace_rows": 32,
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "config": {
+    "initial_iterations": 10,
+    "extra_iterations_per_unit": 5,
+    "max_extra_units": 10,
+    "max_extra_c2v_updates": 16200,
+    "v2c_gamma": 1.0,
+    "beam_width": 2,
+    "beam_rounds": 3,
+    "solution_limit": 11,
+    "relay_gamma_low": -0.24,
+    "relay_gamma_high": 0.66,
+    "relay_seed": "fair-relay-memory-v1"
+  },
+  "budgets": [
+    4,
+    8,
+    16
+  ],
+  "elapsed_seconds": 10.908969907090068
+}

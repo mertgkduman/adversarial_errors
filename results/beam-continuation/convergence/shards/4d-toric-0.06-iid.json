@@ -1,0 +1,40 @@
+{
+  "code": "4d-toric",
+  "parameters": [
+    96,
+    6,
+    4
+  ],
+  "matrix_sha256": "b8a8ea3efda7417a8cc9f7c4b5da9b7988b99a7606f06e44f6933b4f4b48c0e8",
+  "artifact": {},
+  "p": 0.06,
+  "cohort": "iid",
+  "seed": 26112624,
+  "shots": 2048,
+  "differential_audits": 0,
+  "trace_rows": 64,
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "config": {
+    "initial_iterations": 10,
+    "extra_iterations_per_unit": 5,
+    "max_extra_units": 10,
+    "max_extra_c2v_updates": 19200,
+    "v2c_gamma": 1.0,
+    "beam_width": 2,
+    "beam_rounds": 3,
+    "solution_limit": 11,
+    "relay_gamma_low": -0.24,
+    "relay_gamma_high": 0.66,
+    "relay_seed": "fair-relay-memory-v1"
+  },
+  "budgets": [
+    4,
+    8,
+    16
+  ],
+  "elapsed_seconds": 26.633503617718816
+}

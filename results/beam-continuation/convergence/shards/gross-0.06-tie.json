@@ -1,0 +1,45 @@
+{
+  "code": "gross",
+  "parameters": [
+    144,
+    12,
+    null
+  ],
+  "matrix_sha256": "e7cf64411e78862bb6a93da018cd541ecfe6f653f77a33ce7e5e43c77cd0787b",
+  "artifact": {
+    "survey_artifact": "data/artifacts/selected-css.json",
+    "raw_sha256": "2c02a3b99bf7267acf35efe28e0a2ef0d3827e5a22b948d53da14ae8df68ceb0",
+    "semantic_sha256": "e175e67c0f9ae6f4e0968461ad2f87ba38ad5344166b793c53dd038976d4f427",
+    "adversarial_matrix_sha256": "96c83f72c43aad7ad1e24782375e7a8e804ce7141ada3c2d7f43a3a7a8883fd8"
+  },
+  "p": 0.06,
+  "cohort": "tie",
+  "seed": 26112624,
+  "shots": 32,
+  "differential_audits": 2,
+  "trace_rows": 32,
+  "kernel": {
+    "survey_source_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_checkout_revision": "0ab0db56a0f4ee3e310241a71ec5b259fe1027f1",
+    "survey_package_source_sha256": "dd0c44c003a61695d30f4db884038712e351e2dddad71c2c5d88cb5f68f5b1d4"
+  },
+  "config": {
+    "initial_iterations": 10,
+    "extra_iterations_per_unit": 5,
+    "max_extra_units": 10,
+    "max_extra_c2v_updates": 21600,
+    "v2c_gamma": 1.0,
+    "beam_width": 2,
+    "beam_rounds": 3,
+    "solution_limit": 11,
+    "relay_gamma_low": -0.24,
+    "relay_gamma_high": 0.66,
+    "relay_seed": "fair-relay-memory-v1"
+  },
+  "budgets": [
+    4,
+    8,
+    16
+  ],
+  "elapsed_seconds": 12.63256654329598
+}
