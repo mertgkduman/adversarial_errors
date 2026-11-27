@@ -1,5 +1,7 @@
 # Physical degeneracy in the drawn logical class
 
+The [joint scaling theorems](JOINT-SCALING.md) give a fixed-noise failure-conditioning bound and a dilute Poisson law for the cutoff contours, with a novelty comparison and theory roadmap.
+
 ## The probability surface
 
 Take one CSS sector under independent X flips of probability $0<p<1/2$ and perfect syndrome measurements. Write $S_X$ for the binary row space of the X stabilizers. The draw $E$ determines the coset $C=E+S_X$. Its syndrome and logical label together specify $C$. Let $w_1(C),w_2(C)$ be the two smallest weights of **distinct vectors**, counting multiplicity. With $q=p/(1-p)$, their syndrome-conditioned posterior ratio is $R=q^{g(C)}$ where $g=w_2-w_1$. Conditioning further on the logical class leaves this ratio unchanged.

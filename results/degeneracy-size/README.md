@@ -1,6 +1,6 @@
 # Code size and the degeneracy channel
 
-[Research findings](REPORT.md) · [Definition and proofs](THEORY.md) · [Surface-code size and ideal logical risk](surface-size-and-risk.png) · [Inverse cutoff across all sizes](inverse-by-size.png)
+[Research findings](REPORT.md) · [Definition and proofs](THEORY.md) · [Joint scaling and novelty](JOINT-SCALING.md) · [Surface-code size and ideal logical risk](surface-size-and-risk.png) · [Inverse cutoff across all sizes](inverse-by-size.png)
 
 ## Read the plots and tables
 
