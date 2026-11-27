@@ -4,9 +4,9 @@ current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
 stopped_at: Degeneracy research phases 04–09 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-27T22:53:06.090548+00:00"
+last_updated: "2026-11-27T23:40:55.889850+00:00"
 last_activity: 2026-11-27
-last_activity_desc: Derived fixed-noise and dilute joint degeneracy scaling
+last_activity_desc: Proved an infinite HGP coefficient and non-CSS Pauli extensions
 state_head: fff21dea996257715a444d3b45ad18be40448677
 progress:
   total_phases: 9
@@ -157,6 +157,7 @@ None.
 | 261126-hwn | Compare native Beam solution quotas with branch-gated search | 2026-11-26 | ebad80c | [261126-hwn](./quick/261126-hwn-compare-native-beam-solution-quota-with-/) |
 | 261127-m8j | Organize Beam evidence and measure degeneracy-conditioned continuation gains | 2026-11-27 | 66d00f6 | [261127-m8j](./quick/261127-m8j-organize-beam-evidence-and-measure-degen/) |
 | 261127-ooo | Prove joint logical-risk and degeneracy scaling | 2026-11-27 | [Results](../results/degeneracy-size/JOINT-SCALING.md) | [261127-ooo](./quick/261127-ooo-prove-joint-physical-degeneracy-and-idea/) |
+| 261127-ppi | Prove infinite HGP and non-CSS Pauli scaling | 2026-11-27 | [Results](../results/degeneracy-size/INFINITE-PAULI-FAMILY.md) | [261127-ppi](./quick/261127-ppi-prove-an-infinite-hypergraph-product-coe/) |
 
 ## Deferred Items
 

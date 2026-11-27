@@ -1,0 +1,216 @@
+{
+  "cyclic_hgp": [
+    {
+      "L": 15,
+      "n": 450,
+      "k": 8,
+      "seed_nonzero_weights": [
+        10,
+        10,
+        10
+      ],
+      "distinct_X_subsets": [
+        450,
+        2925,
+        4500
+      ],
+      "marked_weights_per_qubit": {
+        "1/8": 9,
+        "1/2": 54
+      },
+      "exhaustive_sector_census": {
+        "n": 450,
+        "k": 8,
+        "minimum_x_stabilizer_weight": 6,
+        "weight_six_stabilizers": 225,
+        "all_pairs": 101025,
+        "pairs_gap_two": 2925,
+        "triples": 15086400,
+        "triples_gap_zero": 4500,
+        "triple_tie_fraction": 0.0002982818962774419,
+        "number_incident_triple_pairs": 2250,
+        "canonical_hash": "1cfaf521702bf7a203b5bce85cdb8e35f3d8fb4f6fe49a834aa7cdf42c59824e"
+      }
+    },
+    {
+      "L": 18,
+      "n": 648,
+      "k": 8,
+      "seed_nonzero_weights": [
+        12,
+        12,
+        12
+      ],
+      "distinct_X_subsets": [
+        648,
+        4212,
+        6480
+      ],
+      "marked_weights_per_qubit": {
+        "1/8": 9,
+        "1/2": 54
+      }
+    }
+  ],
+  "intrinsic_non_css_inner": {
+    "all_class_forcing": {
+      "depolarizing": {
+        "syndrome_count": 108,
+        "example": 25,
+        "example_classes": [
+          [
+            3,
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            10,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            2
+          ],
+          [
+            4,
+            10,
+            1,
+            2
+          ]
+        ]
+      },
+      "heterogeneous_small_t": {
+        "syndrome_count": 0,
+        "example": null,
+        "example_classes": []
+      },
+      "single_site_X_tilt": {
+        "syndrome_count": 30,
+        "example": 31,
+        "example_classes": [
+          [
+            3,
+            3,
+            1,
+            3
+          ],
+          [
+            3,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            10,
+            1,
+            10
+          ],
+          [
+            4,
+            10,
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "stabilizer_weight_histogram": {
+      "0": 1,
+      "6": 198,
+      "8": 495,
+      "10": 330
+    },
+    "normalizer": 4096,
+    "logical_distance": 5,
+    "orbit_size_histogram": {
+      "2": 1224,
+      "3": 252
+    },
+    "typed_triples": 3204,
+    "depolarizing_coefficient": "356/33",
+    "odds_XYZ": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "mass_by_ratio_per_qubit": {
+      "1": "1231/11",
+      "3/4": "532/11",
+      "2/3": "1060/11",
+      "1/2": "2472/11",
+      "4/9": "28/11",
+      "3/8": "102/11",
+      "1/3": "1164/11",
+      "1/4": "675/11",
+      "2/9": "105/11",
+      "1/6": "752/11",
+      "1/8": "150/11",
+      "1/9": "60/11",
+      "1/12": "145/11",
+      "1/18": "76/11"
+    },
+    "nonuniform_intensity_per_qubit": {
+      "1": "1231/11",
+      "1/2": "5295/11",
+      "1/4": "7264/11"
+    }
+  }
+}

@@ -4,6 +4,8 @@ Consider one binary CSS sector, independent X errors of rate \(0<p<1/2\), and pe
 
 Two limits answer different questions. At fixed positive noise, local ties become typical on the square torus, even among the rare logical failures. When noise decreases with block length, the channel has a crossover at which one can prescribe the fraction of draws in it while logical failure still tends to zero.
 
+The [infinite-family and Pauli extension](INFINITE-PAULI-FAMILY.md) proves the cubic HGP coefficient, treats independent site-dependent Pauli priors, and gives dilute and fixed-noise results for an intrinsically non-CSS family.
+
 ## What a half stabilizer proves
 
 If \(E\) occupies half of a weight-\(2h\) stabilizer \(s\), then \(E\) and \(E+s\) have the same likelihood. For \(m\) disjoint weight-\(2h\) generators the probability of at least one exact half in the draw is \(1-[1-\binom{2h}{h}p^h(1-p)^h]^m\). Both equal-weight representatives are leaders if \(E\) is a minimum of its class. This extra hypothesis matters on the torus itself. Choose \(E\) to be the product of the stars immediately east and west of one vertex on a torus of distance at least five. It occupies exactly two edges of the central star. Both equal-weight representatives belong to the identity class, whose unique leader has weight zero.
