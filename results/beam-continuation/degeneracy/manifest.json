@@ -1,0 +1,21 @@
+{
+  "archive_iid_observations": 10752,
+  "selected_exact_ties": 293,
+  "overlap_permutation_seed": 261127,
+  "overlap_draws": 20000,
+  "small_code_exact_checks": 24,
+  "bb72_exact": 42,
+  "bb72_selection": {
+    "rescue": 21,
+    "matched_no_change": 21
+  },
+  "larger_cases": 86,
+  "larger_selections": {
+    "rescue": 41,
+    "matched_no_change": 43,
+    "regression": 2
+  },
+  "larger_milp_time_limit_seconds": 0.75,
+  "similarity_threshold_rows": 1419,
+  "checks": "paired source keys, candidate and witness syndromes and classes, affine cardinalities, exact small-code LER, ordinal gap bounds"
+}
