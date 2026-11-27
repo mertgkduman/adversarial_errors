@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Degeneracy research phases 04–08 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-26T03:32:13.801+00:00"
-last_activity: 2026-11-25
-last_activity_desc: Completed BB72 sibling replay and residual posterior diagnostics
+stopped_at: Degeneracy research phases 04–09 complete. Release Phase 01 awaits verification.
+last_updated: "2026-11-27T22:21:08.497421+00:00"
+last_activity: 2026-11-27
+last_activity_desc: Verified code-capacity degeneracy size scaling
 state_head: fff21dea996257715a444d3b45ad18be40448677
 progress:
-  total_phases: 8
-  completed_phases: 5
-  total_plans: 7
-  completed_plans: 7
-  percent: 63
+  total_phases: 9
+  completed_phases: 6
+  total_plans: 8
+  completed_plans: 8
+  percent: 67
 ---
 
 # Project State
@@ -30,11 +30,13 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-25 — Completed quick task 261125-tbu on BB72 sibling replay.
+Last activity: 2026-11-27 — Completed Phase 09 on the degeneracy probability surface by code size.
 
-Progress: [██████░░░░] 63%
+Progress: [██████░░░░] 67%
 
 ## Completed Degeneracy Research
+
+Phase 09 measured 16 code sizes and proved the toric fixed-noise tie limit. [Results and plots](../results/degeneracy-size/REPORT.md) · [Proof](../results/degeneracy-size/THEORY.md)
 
 The study covers ten codes, 159,744 IID shots, and 9,669 controller path events. [Findings](../results/degeneracy-channel/FINDINGS.md) · [Full report](../results/degeneracy-channel/report/REPORT.md)
 
@@ -165,5 +167,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Degeneracy research phases 04–08 complete. Release Phase 01 awaits verification.
+Stopped at: Degeneracy research phases 04–09 complete. Release Phase 01 awaits verification.
 Resume file: None

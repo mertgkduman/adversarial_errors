@@ -4,6 +4,8 @@
 
 If an even-weight stabilizer is split into two equal halves, the two errors differ by that stabilizer. They have the same syndrome and logical action and, under a symmetric memoryless channel, the same prior and posterior probability. A bit-wise decoder can nevertheless oscillate between their representatives or average their bit marginals toward zero. This package constructs those pairs, records every BP iteration, and measures that behavior directly.
 
+The code-capacity size study measures how often physical corrections tie within the drawn logical class across periodic surface, BB and HGP codes. [Findings and probability curves](results/degeneracy-size/REPORT.md)
+
 ## Included code suite
 
 - Periodic toric surface codes at configurable distance.

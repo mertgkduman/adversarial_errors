@@ -1,0 +1,29 @@
+{
+  "code": "toric6",
+  "n": 72,
+  "k": 2,
+  "rank_x": 35,
+  "matrix_hash": "db97a83f7db1431c9577f7ef8d0e7fe8d33ef114840ace9aaaf8b7dc22708b67",
+  "canonical_hash": "aee30add6ace90a48104f281945d35f64eab9b16c3de066e0c9dea2e11105fd6",
+  "mode": "surface",
+  "seed": 26112709,
+  "shots": 1536,
+  "rates": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.14
+  ],
+  "budget": null,
+  "numpy": "2.2.6"
+}

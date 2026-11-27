@@ -1,0 +1,20 @@
+{
+  "code": "toric9",
+  "n": 162,
+  "k": 2,
+  "rank_x": 80,
+  "matrix_hash": "e033cd90883705a968724e6de141dcfae3893e02c9763a731996745d77af07a0",
+  "canonical_hash": "46edf0dfef1bcaa8e305284c2f1ea72d1027e7280e7bef0c18b2a18c50f2e73b",
+  "mode": "surface",
+  "seed": 26112709,
+  "shots": 512,
+  "rates": [
+    0.02,
+    0.04,
+    0.06,
+    0.09,
+    0.12
+  ],
+  "budget": null,
+  "numpy": "2.2.6"
+}

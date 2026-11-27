@@ -1,0 +1,29 @@
+{
+  "code": "toric3",
+  "n": 18,
+  "k": 2,
+  "rank_x": 8,
+  "matrix_hash": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+  "canonical_hash": "a94969407025b4d447616d04f91b44b7ff6de802ad0dd86de07348274db7918a",
+  "mode": "exact",
+  "seed": null,
+  "shots": 0,
+  "rates": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.14
+  ],
+  "budget": null,
+  "numpy": "2.2.6"
+}

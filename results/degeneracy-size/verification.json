@@ -1,0 +1,20 @@
+{
+  "toric_transfer": 720,
+  "hgp_partial_or_exact": 960,
+  "archived_bb72": 252,
+  "directly_enumerated_errors": 524544,
+  "large_surface_replays": 135,
+  "code_instances": 16,
+  "iid_draws": 163840,
+  "coverage_rows": 2343,
+  "exhaustive_codes": [
+    "toric3",
+    "hgp3",
+    "toric4",
+    "toric2"
+  ],
+  "independent_search_modes_verified": [
+    "violation count",
+    "fractional cover"
+  ]
+}

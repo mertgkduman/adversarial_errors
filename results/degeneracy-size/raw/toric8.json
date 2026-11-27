@@ -1,0 +1,29 @@
+{
+  "code": "toric8",
+  "n": 128,
+  "k": 2,
+  "rank_x": 63,
+  "matrix_hash": "bb3d7f7dfbcafc5828d73c783e3c983d3c1b3e140a233851b9b8f4d1b51a7230",
+  "canonical_hash": "76b9416c3ae2c73ca139fe357e269cb02c4ce22a7d97237ba5b64ae36aa718e6",
+  "mode": "surface",
+  "seed": 26112709,
+  "shots": 768,
+  "rates": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.14
+  ],
+  "budget": null,
+  "numpy": "2.2.6"
+}

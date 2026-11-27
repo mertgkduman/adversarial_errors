@@ -8,7 +8,7 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 
 **Phase Numbering:**
 
-- Integer phases 1–3 cover the release. Phases 4–8 cover degeneracy research.
+- Integer phases 1–3 cover the release. Phases 4–9 cover degeneracy research.
 - Decimal phases: Urgent insertions, if required
 
 - [ ] **Phase 1: Binary Adversarial Trace MVP** - Run a half-stabilizer experiment end to end on validated surface and color codes with binary BP and quantitative trace diagnostics.
@@ -19,6 +19,8 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 - [x] **Phase 6: Degeneracy channel evaluation and research report** - Verify the cutoff sweeps, paired outcomes, and ranked catalogue.
 - [x] **Phase 7: Exact degeneracy-breaking trajectory expansion** - Certify and trace several exact breaks per code and decoder. (completed 2026-11-24)
 - [x] **Phase 8: High-resolution posterior-similarity rates** - Publish arbitrary interval queries for verified code-capacity populations. (completed 2026-11-24)
+
+- [x] **Phase 9: Code-capacity size scaling of the degeneracy channel**
 
 ## Phase Details
 
@@ -142,3 +144,9 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 **Plans:** 1/1 plans complete
 
 - [x] 08-01-PLAN.md — Collect, verify and publish the requested extension.
+
+### Phase 9: Code-capacity size scaling of the degeneracy channel
+
+**Goal:** Measure and invert the true-class similarity distribution across increasing code sizes under IID X noise.
+
+**Plans:** 1/1 complete. [Analysis plan](phases/09-code-capacity-size-scaling/09-PLAN.md) · [Verified results](../results/degeneracy-size/REPORT.md)

@@ -1,0 +1,29 @@
+{
+  "code": "hgp3",
+  "n": 18,
+  "k": 8,
+  "rank_x": 5,
+  "matrix_hash": "4208b3d49faca4c521f2e1a3b4c135ed83c8a77181f8f99dbfd4c3ee86053c69",
+  "canonical_hash": "c0c51ba250bbc580c775d34e627aa7044f7b73a7cf5fd71f538c7f13d892a933",
+  "mode": "exact",
+  "seed": null,
+  "shots": 0,
+  "rates": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.14
+  ],
+  "budget": null,
+  "numpy": "2.2.6"
+}
