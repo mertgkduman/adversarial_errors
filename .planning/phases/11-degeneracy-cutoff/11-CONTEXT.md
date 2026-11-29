@@ -1,0 +1,1 @@
+The requested objective is a degeneracy-defined difficulty channel for marginal decoders. A meaningful cutoff must be computed before decoding and preserve the original syndrome posterior. A monotone convergence law for one update rule need not hold for parallel interventions or across different Tanner representations.

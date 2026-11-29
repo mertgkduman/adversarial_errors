@@ -1,0 +1,331 @@
+code,block,half,depth,one_feasible
+bell,0,0,-1,True
+bell,0,1,-1,True
+bell,1,0,-1,True
+bell,1,1,-1,True
+bell,2,0,-1,True
+bell,2,1,-1,True
+bell,3,0,-1,True
+bell,3,1,-1,True
+bell,4,0,-1,True
+bell,4,1,-1,True
+bell,5,0,-1,True
+bell,5,1,-1,True
+toric5,0,0 1,-1,True
+toric5,0,0 2,-1,True
+toric5,0,0 3,-1,True
+toric5,0,1 2,-1,True
+toric5,0,1 3,-1,True
+toric5,0,2 3,-1,True
+toric5,1,0 1,-1,True
+toric5,1,0 2,-1,True
+toric5,1,0 3,-1,True
+toric5,1,1 2,-1,True
+toric5,1,1 3,-1,True
+toric5,1,2 3,-1,True
+toric5,2,0 1,-1,True
+toric5,2,0 2,-1,True
+toric5,2,0 3,-1,True
+toric5,2,1 2,-1,True
+toric5,2,1 3,-1,True
+toric5,2,2 3,-1,True
+toric5,3,0 1,-1,True
+toric5,3,0 2,-1,True
+toric5,3,0 3,-1,True
+toric5,3,1 2,-1,True
+toric5,3,1 3,-1,True
+toric5,3,2 3,-1,True
+toric5,4,0 1,-1,True
+toric5,4,0 2,-1,True
+toric5,4,0 3,-1,True
+toric5,4,1 2,-1,True
+toric5,4,1 3,-1,True
+toric5,4,2 3,-1,True
+toric7,0,0 1,-1,True
+toric7,0,0 2,-1,True
+toric7,0,0 3,-1,True
+toric7,0,1 2,-1,True
+toric7,0,1 3,-1,True
+toric7,0,2 3,-1,True
+toric7,1,0 1,-1,True
+toric7,1,0 2,-1,True
+toric7,1,0 3,-1,True
+toric7,1,1 2,-1,True
+toric7,1,1 3,-1,True
+toric7,1,2 3,-1,True
+toric7,2,0 1,-1,True
+toric7,2,0 2,-1,True
+toric7,2,0 3,-1,True
+toric7,2,1 2,-1,True
+toric7,2,1 3,-1,True
+toric7,2,2 3,-1,True
+toric7,3,0 1,-1,True
+toric7,3,0 2,-1,True
+toric7,3,0 3,-1,True
+toric7,3,1 2,-1,True
+toric7,3,1 3,-1,True
+toric7,3,2 3,-1,True
+toric7,4,0 1,-1,True
+toric7,4,0 2,-1,True
+toric7,4,0 3,-1,True
+toric7,4,1 2,-1,True
+toric7,4,1 3,-1,True
+toric7,4,2 3,-1,True
+toric7,5,0 1,-1,True
+toric7,5,0 2,-1,True
+toric7,5,0 3,-1,True
+toric7,5,1 2,-1,True
+toric7,5,1 3,-1,True
+toric7,5,2 3,-1,True
+toric7,6,0 1,-1,True
+toric7,6,0 2,-1,True
+toric7,6,0 3,-1,True
+toric7,6,1 2,-1,True
+toric7,6,1 3,-1,True
+toric7,6,2 3,-1,True
+toric7,7,0 1,-1,True
+toric7,7,0 2,-1,True
+toric7,7,0 3,-1,True
+toric7,7,1 2,-1,True
+toric7,7,1 3,-1,True
+toric7,7,2 3,-1,True
+bb72,0,0 1 2,-1,True
+bb72,0,0 1 3,-1,True
+bb72,0,0 1 4,-1,True
+bb72,0,0 1 5,-1,True
+bb72,0,0 2 3,-1,True
+bb72,0,0 2 4,-1,True
+bb72,0,0 2 5,-1,True
+bb72,0,0 3 4,-1,True
+bb72,0,0 3 5,-1,True
+bb72,0,0 4 5,-1,True
+bb72,0,1 2 3,-1,True
+bb72,0,1 2 4,-1,True
+bb72,0,1 2 5,-1,True
+bb72,0,1 3 4,-1,True
+bb72,0,1 3 5,-1,True
+bb72,0,1 4 5,-1,True
+bb72,0,2 3 4,-1,True
+bb72,0,2 3 5,-1,True
+bb72,0,2 4 5,-1,True
+bb72,0,3 4 5,-1,True
+bb72,1,0 1 2,-1,True
+bb72,1,0 1 3,-1,True
+bb72,1,0 1 4,-1,True
+bb72,1,0 1 5,-1,True
+bb72,1,0 2 3,-1,True
+bb72,1,0 2 4,-1,True
+bb72,1,0 2 5,-1,True
+bb72,1,0 3 4,-1,True
+bb72,1,0 3 5,-1,True
+bb72,1,0 4 5,-1,True
+bb72,1,1 2 3,-1,True
+bb72,1,1 2 4,-1,True
+bb72,1,1 2 5,-1,True
+bb72,1,1 3 4,-1,True
+bb72,1,1 3 5,-1,True
+bb72,1,1 4 5,-1,True
+bb72,1,2 3 4,-1,True
+bb72,1,2 3 5,-1,True
+bb72,1,2 4 5,-1,True
+bb72,1,3 4 5,-1,True
+bb72,2,0 1 2,-1,True
+bb72,2,0 1 3,-1,True
+bb72,2,0 1 4,-1,True
+bb72,2,0 1 5,-1,True
+bb72,2,0 2 3,-1,True
+bb72,2,0 2 4,-1,True
+bb72,2,0 2 5,-1,True
+bb72,2,0 3 4,-1,True
+bb72,2,0 3 5,-1,True
+bb72,2,0 4 5,-1,True
+bb72,2,1 2 3,-1,True
+bb72,2,1 2 4,-1,True
+bb72,2,1 2 5,-1,True
+bb72,2,1 3 4,-1,True
+bb72,2,1 3 5,-1,True
+bb72,2,1 4 5,-1,True
+bb72,2,2 3 4,-1,True
+bb72,2,2 3 5,-1,True
+bb72,2,2 4 5,-1,True
+bb72,2,3 4 5,-1,True
+bb72,3,0 1 2,-1,True
+bb72,3,0 1 3,-1,True
+bb72,3,0 1 4,-1,True
+bb72,3,0 1 5,-1,True
+bb72,3,0 2 3,-1,True
+bb72,3,0 2 4,-1,True
+bb72,3,0 2 5,-1,True
+bb72,3,0 3 4,-1,True
+bb72,3,0 3 5,-1,True
+bb72,3,0 4 5,-1,True
+bb72,3,1 2 3,-1,True
+bb72,3,1 2 4,-1,True
+bb72,3,1 2 5,-1,True
+bb72,3,1 3 4,-1,True
+bb72,3,1 3 5,-1,True
+bb72,3,1 4 5,-1,True
+bb72,3,2 3 4,-1,True
+bb72,3,2 3 5,-1,True
+bb72,3,2 4 5,-1,True
+bb72,3,3 4 5,-1,True
+bb144,0,0 1 2,-1,True
+bb144,0,0 1 3,-1,True
+bb144,0,0 1 4,-1,True
+bb144,0,0 1 5,-1,True
+bb144,0,0 2 3,-1,True
+bb144,0,0 2 4,-1,True
+bb144,0,0 2 5,-1,True
+bb144,0,0 3 4,-1,True
+bb144,0,0 3 5,-1,True
+bb144,0,0 4 5,-1,True
+bb144,0,1 2 3,-1,True
+bb144,0,1 2 4,-1,True
+bb144,0,1 2 5,-1,True
+bb144,0,1 3 4,-1,True
+bb144,0,1 3 5,-1,True
+bb144,0,1 4 5,-1,True
+bb144,0,2 3 4,-1,True
+bb144,0,2 3 5,-1,True
+bb144,0,2 4 5,-1,True
+bb144,0,3 4 5,-1,True
+bb144,1,0 1 2,-1,True
+bb144,1,0 1 3,-1,True
+bb144,1,0 1 4,-1,True
+bb144,1,0 1 5,-1,True
+bb144,1,0 2 3,-1,True
+bb144,1,0 2 4,-1,True
+bb144,1,0 2 5,-1,True
+bb144,1,0 3 4,-1,True
+bb144,1,0 3 5,-1,True
+bb144,1,0 4 5,-1,True
+bb144,1,1 2 3,-1,True
+bb144,1,1 2 4,-1,True
+bb144,1,1 2 5,-1,True
+bb144,1,1 3 4,-1,True
+bb144,1,1 3 5,-1,True
+bb144,1,1 4 5,-1,True
+bb144,1,2 3 4,-1,True
+bb144,1,2 3 5,-1,True
+bb144,1,2 4 5,-1,True
+bb144,1,3 4 5,-1,True
+bb144,2,0 1 2,-1,True
+bb144,2,0 1 3,-1,True
+bb144,2,0 1 4,-1,True
+bb144,2,0 1 5,-1,True
+bb144,2,0 2 3,-1,True
+bb144,2,0 2 4,-1,True
+bb144,2,0 2 5,-1,True
+bb144,2,0 3 4,-1,True
+bb144,2,0 3 5,-1,True
+bb144,2,0 4 5,-1,True
+bb144,2,1 2 3,-1,True
+bb144,2,1 2 4,-1,True
+bb144,2,1 2 5,-1,True
+bb144,2,1 3 4,-1,True
+bb144,2,1 3 5,-1,True
+bb144,2,1 4 5,-1,True
+bb144,2,2 3 4,-1,True
+bb144,2,2 3 5,-1,True
+bb144,2,2 4 5,-1,True
+bb144,2,3 4 5,-1,True
+bb144,3,0 1 2,-1,True
+bb144,3,0 1 3,-1,True
+bb144,3,0 1 4,-1,True
+bb144,3,0 1 5,-1,True
+bb144,3,0 2 3,-1,True
+bb144,3,0 2 4,-1,True
+bb144,3,0 2 5,-1,True
+bb144,3,0 3 4,-1,True
+bb144,3,0 3 5,-1,True
+bb144,3,0 4 5,-1,True
+bb144,3,1 2 3,-1,True
+bb144,3,1 2 4,-1,True
+bb144,3,1 2 5,-1,True
+bb144,3,1 3 4,-1,True
+bb144,3,1 3 5,-1,True
+bb144,3,1 4 5,-1,True
+bb144,3,2 3 4,-1,True
+bb144,3,2 3 5,-1,True
+bb144,3,2 4 5,-1,True
+bb144,3,3 4 5,-1,True
+bb144,4,0 1 2,-1,True
+bb144,4,0 1 3,-1,True
+bb144,4,0 1 4,-1,True
+bb144,4,0 1 5,-1,True
+bb144,4,0 2 3,-1,True
+bb144,4,0 2 4,-1,True
+bb144,4,0 2 5,-1,True
+bb144,4,0 3 4,-1,True
+bb144,4,0 3 5,-1,True
+bb144,4,0 4 5,-1,True
+bb144,4,1 2 3,-1,True
+bb144,4,1 2 4,-1,True
+bb144,4,1 2 5,-1,True
+bb144,4,1 3 4,-1,True
+bb144,4,1 3 5,-1,True
+bb144,4,1 4 5,-1,True
+bb144,4,2 3 4,-1,True
+bb144,4,2 3 5,-1,True
+bb144,4,2 4 5,-1,True
+bb144,4,3 4 5,-1,True
+bb144,5,0 1 2,-1,True
+bb144,5,0 1 3,-1,True
+bb144,5,0 1 4,-1,True
+bb144,5,0 1 5,-1,True
+bb144,5,0 2 3,-1,True
+bb144,5,0 2 4,-1,True
+bb144,5,0 2 5,-1,True
+bb144,5,0 3 4,-1,True
+bb144,5,0 3 5,-1,True
+bb144,5,0 4 5,-1,True
+bb144,5,1 2 3,-1,True
+bb144,5,1 2 4,-1,True
+bb144,5,1 2 5,-1,True
+bb144,5,1 3 4,-1,True
+bb144,5,1 3 5,-1,True
+bb144,5,1 4 5,-1,True
+bb144,5,2 3 4,-1,True
+bb144,5,2 3 5,-1,True
+bb144,5,2 4 5,-1,True
+bb144,5,3 4 5,-1,True
+bb144,6,0 1 2,-1,True
+bb144,6,0 1 3,-1,True
+bb144,6,0 1 4,-1,True
+bb144,6,0 1 5,-1,True
+bb144,6,0 2 3,-1,True
+bb144,6,0 2 4,-1,True
+bb144,6,0 2 5,-1,True
+bb144,6,0 3 4,-1,True
+bb144,6,0 3 5,-1,True
+bb144,6,0 4 5,-1,True
+bb144,6,1 2 3,-1,True
+bb144,6,1 2 4,-1,True
+bb144,6,1 2 5,-1,True
+bb144,6,1 3 4,-1,True
+bb144,6,1 3 5,-1,True
+bb144,6,1 4 5,-1,True
+bb144,6,2 3 4,-1,True
+bb144,6,2 3 5,-1,True
+bb144,6,2 4 5,-1,True
+bb144,6,3 4 5,-1,True
+bb144,7,0 1 2,-1,True
+bb144,7,0 1 3,-1,True
+bb144,7,0 1 4,-1,True
+bb144,7,0 1 5,-1,True
+bb144,7,0 2 3,-1,True
+bb144,7,0 2 4,-1,True
+bb144,7,0 2 5,-1,True
+bb144,7,0 3 4,-1,True
+bb144,7,0 3 5,-1,True
+bb144,7,0 4 5,-1,True
+bb144,7,1 2 3,-1,True
+bb144,7,1 2 4,-1,True
+bb144,7,1 2 5,-1,True
+bb144,7,1 3 4,-1,True
+bb144,7,1 3 5,-1,True
+bb144,7,1 4 5,-1,True
+bb144,7,2 3 4,-1,True
+bb144,7,2 3 5,-1,True
+bb144,7,2 4 5,-1,True
+bb144,7,3 4 5,-1,True

@@ -1,5 +1,6 @@
 """Render the study Markdown as a printable PDF with Pandoc and Typst."""
 import argparse
+import json
 from pathlib import Path
 import subprocess
 from tempfile import NamedTemporaryFile
@@ -24,16 +25,28 @@ HEADER = """
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--pandoc',default='pandoc')
+    parser.add_argument('--directory',type=Path)
+    parser.add_argument('--title',default='How BP interventions resolve physical ambiguity')
+    parser.add_argument('--filename',default='intervention-study.pdf')
+    parser.add_argument('--page-before',action='append',default=[],metavar='SECTION')
     args=parser.parse_args()
-    d=Path(__file__).resolve().parents[1]/'results/intervention-symmetry'
-    body=subprocess.check_output([args.pandoc,'-f','gfm','-t','typst',str(d/'REPORT.md')],text=True)
+    d=args.directory or Path(__file__).resolve().parents[1]/'results/intervention-symmetry'
+    reader='gfm+tex_math_dollars' if args.directory else 'gfm'
+    body=subprocess.check_output([args.pandoc,'-f',reader,'-t','typst',str(d/'REPORT.md')],text=True)
     body=body.replace('image("localization-and-horizon.png")','image("localization-and-horizon.png",width:100%)')
+    body=body.replace('image("cutoff-evidence.png")','image("cutoff-evidence.png",width:100%)')
+    for section in args.page_before:
+        token='\n== '+section+'\n'
+        if token not in body:
+            raise ValueError(f'missing section {section}')
+        body=body.replace(token,'\n#pagebreak()\n'+token)
+    header=HEADER.replace('"How BP interventions resolve physical ambiguity"',json.dumps(args.title))
     with NamedTemporaryFile('w',dir=d,suffix='.typ') as src:
-        src.write(HEADER+body);src.flush()
+        src.write(header+body);src.flush()
         data,warnings=typst.compile_with_warnings(src.name)
         if warnings:
             raise RuntimeError([str(w) for w in warnings])
-    (d/'intervention-study.pdf').write_bytes(data)
+    (d/args.filename).write_bytes(data)
 
 if __name__=='__main__':
     main()

@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Degeneracy research phases 04–09 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-27T23:40:55.889850+00:00"
-last_activity: 2026-11-27
-last_activity_desc: Proved an infinite HGP coefficient and non-CSS Pauli extensions
+stopped_at: Degeneracy research phases 04–11 complete. Release Phase 01 awaits verification.
+last_updated: "2026-11-29T23:59:16.300665+00:00"
+last_activity: 2026-11-29
+last_activity_desc: Verified posterior and graph cutoffs for degeneracy-driven decoding difficulty
 state_head: fff21dea996257715a444d3b45ad18be40448677
 progress:
-  total_phases: 9
-  completed_phases: 6
-  total_plans: 8
-  completed_plans: 8
-  percent: 67
+  total_phases: 11
+  completed_phases: 8
+  total_plans: 10
+  completed_plans: 10
+  percent: 73
 ---
 
 # Project State
@@ -30,11 +30,13 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-29 — Completed Phase 10 on decoder interventions, score directions and finite-horizon response.
+Last activity: 2026-11-29 — Completed Phase 11 on posterior cutoffs, symmetry obstructions and intervention depth.
 
-Progress: [██████░░░░] 67%
+Progress: [███████░░░] 73%
 
 ## Completed Degeneracy Research
+
+Phase 11 tested posterior-defined difficulty, graph certificates and intervention depth in 14,264 observations. [Report](../results/degeneracy-cutoff/REPORT.md) · [Range queries](../results/degeneracy-cutoff/README.md)
 
 Phase 09 measured 16 code sizes and proved the toric fixed-noise tie limit. [Results and plots](../results/degeneracy-size/REPORT.md) · [Proof](../results/degeneracy-size/THEORY.md)
 
@@ -170,5 +172,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Degeneracy research phases 04–09 complete. Release Phase 01 awaits verification.
+Stopped at: Degeneracy research phases 04–11 complete. Release Phase 01 awaits verification.
 Resume file: None

@@ -6,3 +6,4 @@ results/beam-continuation/** -text
 results/beam-continuation/**/*.csv whitespace=cr-at-eol
 results/degeneracy-size/degeneracy-channel.pdf binary
 results/intervention-symmetry/intervention-study.pdf binary
+results/degeneracy-cutoff/degeneracy-cutoff.pdf binary

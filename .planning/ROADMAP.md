@@ -8,7 +8,7 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 
 **Phase Numbering:**
 
-- Integer phases 1–3 cover the release. Phases 4–9 cover degeneracy research.
+- Integer phases 1–3 cover the release. Phases 4–11 cover degeneracy research.
 - Decimal phases: Urgent insertions, if required
 
 - [ ] **Phase 1: Binary Adversarial Trace MVP** - Run a half-stabilizer experiment end to end on validated surface and color codes with binary BP and quantitative trace diagnostics.
@@ -23,6 +23,8 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 - [x] **Phase 9: Code-capacity size scaling of the degeneracy channel**
 
 - [x] **Phase 10: Decoder intervention symmetry** — Score localization, actual intervention trajectories and finite-horizon response on stabilizer states and encoded codes.
+
+- [x] **Phase 11: Degeneracy cutoff and decoding difficulty** — Validate monotonicity and homogeneity of a posterior-defined channel.
 
 ## Phase Details
 
@@ -158,3 +160,9 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 **Goal:** Localize ambiguous qubits, isolate separating score directions, and measure finite-horizon response in five canonical controllers.
 
 **Plans:** 1/1 complete. [Plan](phases/10-decoder-intervention-symmetry/10-PLAN.md) · [Study](../results/intervention-symmetry/REPORT.md) · [Verification](phases/10-decoder-intervention-symmetry/10-VERIFICATION.md)
+
+### Phase 11: Degeneracy cutoff and decoding difficulty
+
+**Goal:** Define a normalized channel with a measurable marginal-consistency cutoff. Evaluate ordering, within-cutoff heterogeneity and serial intervention depth across stabilizer states and encoded codes.
+
+**Plans:** 1/1 complete. [Plan](phases/11-degeneracy-cutoff/11-PLAN.md) · [Study](../results/degeneracy-cutoff/REPORT.md) · [Verification](phases/11-degeneracy-cutoff/11-VERIFICATION.md)
