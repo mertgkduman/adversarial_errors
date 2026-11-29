@@ -1,5 +1,7 @@
 # Adversarial Errors
 
+[Decoder interventions and physical ambiguity — k=0, encoded codes and memory circuits](results/intervention-symmetry/REPORT.md) · [PDF](results/intervention-symmetry/intervention-study.pdf)
+
 `adversarial-errors` is a reproducible Python research toolkit for exposing a characteristic failure mode of bit-wise quantum belief-propagation decoders.
 
 If an even-weight stabilizer is split into two equal halves, the two errors differ by that stabilizer. They have the same syndrome and logical action and, under a symmetric memoryless channel, the same prior and posterior probability. A bit-wise decoder can nevertheless oscillate between their representatives or average their bit marginals toward zero. This package constructs those pairs, records every BP iteration, and measures that behavior directly.

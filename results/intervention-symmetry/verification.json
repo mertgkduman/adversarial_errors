@@ -1,0 +1,45 @@
+{
+  "syndrome_cases": {
+    "bb72-0.06.jsonl.gz": 32,
+    "bell-0.02.jsonl.gz": 64,
+    "bell-0.06.jsonl.gz": 64,
+    "bell-0.10.jsonl.gz": 64,
+    "color-0.02.jsonl.gz": 8,
+    "color-0.06.jsonl.gz": 8,
+    "color-0.10.jsonl.gz": 8,
+    "cube-0.02.jsonl.gz": 32,
+    "cube-0.06.jsonl.gz": 32,
+    "cube-0.10.jsonl.gz": 32,
+    "toric-0.02.jsonl.gz": 256,
+    "toric-0.06.jsonl.gz": 256,
+    "toric-0.10.jsonl.gz": 256,
+    "toric-state-0.02.jsonl.gz": 256,
+    "toric-state-0.06.jsonl.gz": 256,
+    "toric-state-0.10.jsonl.gz": 256
+  },
+  "paired_toric_replays": 768,
+  "circuit_challenges": {
+    "circuit-BB144-background.json": 96,
+    "circuit-GB102-background.json": 96,
+    "circuit-GB102.json": 12,
+    "circuit-BB70.json": 12,
+    "circuit-BB144.json": 12,
+    "circuit-BB70-background.json": 96
+  },
+  "python": "3.12.2",
+  "numpy": "2.2.6",
+  "numba": "0.64.0",
+  "stim": "1.15.0",
+  "survey_commit": "587b2ae1b11466b58b9a31832ec508a2a4f68487",
+  "survey_module_sha256": {
+    "canonical/compiled.py": "1ef8f80a4f068131573f8f29f04659ca21e974aed9b678a355049d68f09b22cf",
+    "canonical/fair_legs.py": "7f16dbf05f87e57ebac1cadfbc487740aa7cd031ab73b490840bc084ba4bf5aa",
+    "canonical/prior_tilt.py": "56dfc538232576d28f85779f844d67287476ad6c07f04e05418033207070524a",
+    "canonical/schedules.py": "f562c1507bfa48b4d8c1fff8a54b4285bdc6c3718036a5057b01f98902659015",
+    "canonical/updates.py": "50a39cb916055e37719e2a2ba987a127ec535c54f0f4020b99ad5a46a649276b",
+    "quaternary/compiled.py": "f4e1a61a67f976ae42cd32bccf41ca8941bef174d066a2892e791132e556b4a0",
+    "quaternary/asced.py": "53623d6cbe78216a8c77262ed0b3b467d9b7664877e61f2fdefecd2e4f9fe250",
+    "circuit/dem.py": "aa5c4cbc1430301828c468c877c42e18424182b2517b9b8e743f9bae26932be0",
+    "circuit/paper_decoders.py": "fafab66432eb8e349c4fac32d224dd85a910c6f4a8fdac8cdb016ff672699d99"
+  }
+}

@@ -22,6 +22,8 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 
 - [x] **Phase 9: Code-capacity size scaling of the degeneracy channel**
 
+- [x] **Phase 10: Decoder intervention symmetry** — Score localization, actual intervention trajectories and finite-horizon response on stabilizer states and encoded codes.
+
 ## Phase Details
 
 ### Phase 1: Binary Adversarial Trace MVP
@@ -150,3 +152,9 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 **Goal:** Measure and invert the true-class similarity distribution across increasing code sizes under IID X noise.
 
 **Plans:** 1/1 complete. [Analysis plan](phases/09-code-capacity-size-scaling/09-PLAN.md) · [Verified results](../results/degeneracy-size/REPORT.md)
+
+### Phase 10: Decoder intervention symmetry
+
+**Goal:** Localize ambiguous qubits, isolate separating score directions, and measure finite-horizon response in five canonical controllers.
+
+**Plans:** 1/1 complete. [Plan](phases/10-decoder-intervention-symmetry/10-PLAN.md) · [Study](../results/intervention-symmetry/REPORT.md) · [Verification](phases/10-decoder-intervention-symmetry/10-VERIFICATION.md)

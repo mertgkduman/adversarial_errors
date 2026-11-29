@@ -1,0 +1,5528 @@
+{
+ "code": "GB102",
+ "p": 0.002,
+ "basis": "memory_X",
+ "circuits_sha256": "82d26daee2057c026eddac0e49308c77b11b75fc0d9399554dd0fcdd287a58a9",
+ "model_sha256": "3a378a2df8a832b564d43fba75028b6a688097a9ae20f5d3b07be14f851ad47c",
+ "n_mechanisms": 6528,
+ "n_detectors": 510,
+ "seed": 261129,
+ "phase": [
+  0.4213,
+  0.59,
+  0.2744,
+  0.98
+ ],
+ "background": true,
+ "rows": [
+  {
+   "shot": 0,
+   "syndrome_hex": "000000000000000000040403000000240002214600202000000000080608000000024000220000000000000040101a480001200d2c0071140000003004000420",
+   "observable_hex": "973219",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    1243,
+    1313,
+    1497,
+    1916,
+    2058,
+    3258,
+    3876,
+    5048,
+    5340,
+    5718,
+    6051
+   ],
+   "root_beam_iters": 12,
+   "root_tilt_iters": 12,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     12,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 1,
+   "syndrome_hex": "028000000000000000830410404c0008424400008002000000488610c10100000004000010000000000000002010a00000000400300430002000000000000200",
+   "observable_hex": "afb32b",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    415,
+    1436,
+    1685,
+    2538,
+    2571,
+    3194,
+    3348,
+    5007,
+    5216,
+    5454,
+    6218
+   ],
+   "root_beam_iters": 9,
+   "root_tilt_iters": 9,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     9,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 2,
+   "syndrome_hex": "000000000000100002100000c00846318024a00400002804000006000240189a084200002000801a50800920000000010040044000000680a045002a40080000",
+   "observable_hex": "5a632d",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    1453,
+    1480,
+    1756,
+    2207,
+    2761,
+    3071,
+    3585,
+    3714,
+    4463,
+    4506,
+    5668,
+    5691,
+    6266,
+    6271,
+    6451,
+    6452
+   ],
+   "root_beam_iters": 22,
+   "root_tilt_iters": 22,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     22,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 3,
+   "syndrome_hex": "080000000000000203000240401000200200003009800864130c0082400020266811b4e100080100000000000000000000000000880210a01060403200001000",
+   "observable_hex": "c6f700",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    134,
+    931,
+    941,
+    1458,
+    2267,
+    2366,
+    2430,
+    3312,
+    3313,
+    3712,
+    3827,
+    3845,
+    6050,
+    6118,
+    6156,
+    6355,
+    6451
+   ],
+   "root_beam_iters": 22,
+   "root_tilt_iters": 22,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     22,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 4,
+   "syndrome_hex": "0212430082020000000002410100004000000200000002000000024000220000800000000000000400000200200000005020001004280a038801018800004000",
+   "observable_hex": "44ae1e",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    52,
+    283,
+    440,
+    1398,
+    1969,
+    3035,
+    3837,
+    4888,
+    5618,
+    6016,
+    6178,
+    6464
+   ],
+   "root_beam_iters": 9,
+   "root_tilt_iters": 9,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     9,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 5,
+   "syndrome_hex": "00000000000000000000010000418405000628810011602400932100401111488240012224152200000000020000100000800088226108100001000000000000",
+   "observable_hex": "bd2d2b",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    1303,
+    1519,
+    1695,
+    1776,
+    2140,
+    2665,
+    2759,
+    3413,
+    4006,
+    4131,
+    5410,
+    5674,
+    5987
+   ],
+   "root_beam_iters": 27,
+   "root_tilt_iters": 27,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     27,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 6,
+   "syndrome_hex": "000281804603000d4080005020008082000080001000081400142008040006000004200000000104209060000446018106010400d48102040000000000000000",
+   "observable_hex": "17151c",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    271,
+    308,
+    883,
+    1891,
+    1992,
+    2137,
+    2479,
+    2760,
+    3898,
+    4758,
+    4867,
+    5134,
+    5292,
+    5359,
+    6018
+   ],
+   "root_beam_iters": 9,
+   "root_tilt_iters": 9,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     9,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 7,
+   "syndrome_hex": "09000040100020821424003e00004000110000010000000000002210001000020080800040000002000402124013802000040800640000200004000000000000",
+   "observable_hex": "ca980f",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    7,
+    801,
+    1130,
+    1143,
+    3028,
+    3285,
+    4111,
+    4230,
+    4526,
+    5042,
+    6011
+   ],
+   "root_beam_iters": 18,
+   "root_tilt_iters": 18,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     18,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 8,
+   "syndrome_hex": "000000000000000000000000000000000000080020180028002418009000c01000048100040080200020000300000a0400800000000000000000000000000000",
+   "observable_hex": "54320c",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    2121,
+    2488,
+    2637,
+    2639,
+    2905,
+    3900,
+    4460
+   ],
+   "root_beam_iters": 16,
+   "root_tilt_iters": 16,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     16,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 9,
+   "syndrome_hex": "0200000120000900000000000030400010000886000020640120401908408c00022200013000070010301020102928643420040a0002002002200850000ac004",
+   "observable_hex": "307527",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    61,
+    752,
+    2021,
+    2908,
+    3162,
+    3663,
+    3869,
+    4322,
+    4738,
+    4845,
+    4850,
+    5219,
+    5779,
+    5846,
+    6444,
+    6509
+   ],
+   "root_beam_iters": 9,
+   "root_tilt_iters": 9,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     9,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 10,
+   "syndrome_hex": "00002000000000000001100000000040006080000800804102000004000000400000000000000000040001806008001860060000000800014000000005800000",
+   "observable_hex": "516810",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    502,
+    1335,
+    1970,
+    2455,
+    4714,
+    4877
+   ],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 11,
+   "syndrome_hex": "846008200004000240040002800444018030010000400018e3000001024000320010000210011000005001a0c122080800018000883009003440000000020000",
+   "observable_hex": "874929",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    96,
+    227,
+    474,
+    1368,
+    1480,
+    2047,
+    2406,
+    3351,
+    3941,
+    4370,
+    4692,
+    5039,
+    5252,
+    6188
+   ],
+   "root_beam_iters": 15,
+   "root_tilt_iters": 15,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     15,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 12,
+   "syndrome_hex": "000000000008001080084050c4022000008001400c91200100000000040800088612100104000000608000008000001000080241410060827214210080001000",
+   "observable_hex": "ceeb0b",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    684,
+    994,
+    1345,
+    1563,
+    1843,
+    2547,
+    3555,
+    3874,
+    3951,
+    5097,
+    5528,
+    5685,
+    5925,
+    6435
+   ],
+   "root_beam_iters": 25,
+   "root_tilt_iters": 25,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     25,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 13,
+   "syndrome_hex": "02000000000090002080241111041b10000822480404010240c80000000000088008000004000040000000000400020000000006100000304000600200020122",
+   "observable_hex": "14340c",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    760,
+    1170,
+    1339,
+    1750,
+    2314,
+    2931,
+    3834,
+    5359,
+    5755,
+    6303,
+    6308,
+    6486
+   ],
+   "root_beam_iters": 10,
+   "root_tilt_iters": 10,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     10,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 14,
+   "syndrome_hex": "400022000010100002120000000800118000000000008000000000400008530090001400686000002000000004000040000000000002c0012000000000000000",
+   "observable_hex": "a94a2e",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    205,
+    1230,
+    2737,
+    3520,
+    3829,
+    4044,
+    5552,
+    6148
+   ],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 15,
+   "syndrome_hex": "000000000000000000000000000000000000000084a020040000000242052008800044080060a00414103806d080024c00008000080000000000000000000000",
+   "observable_hex": "51df0a",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    2531,
+    2722,
+    3557,
+    3825,
+    4149,
+    4409,
+    4463,
+    4553,
+    5039,
+    5302
+   ],
+   "root_beam_iters": 15,
+   "root_tilt_iters": 15,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     15,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 16,
+   "syndrome_hex": "00000000000040008004800040820040000000000000000000000000000c0000100800e1880000081400008020102162902800118000480800c000010080010a",
+   "observable_hex": "766a0f",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    846,
+    1199,
+    1237,
+    3389,
+    3396,
+    3758,
+    4713,
+    4741,
+    5205,
+    5231,
+    5333,
+    6309,
+    6448
+   ],
+   "root_beam_iters": 15,
+   "root_tilt_iters": 15,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     15,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 17,
+   "syndrome_hex": "000000000000008000440000a0840011300800c00c838a40060080010201080000401000000c00008000004000000000020001100000800c0006000000000000",
+   "observable_hex": "ff8620",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    1063,
+    1473,
+    1552,
+    1722,
+    1944,
+    2337,
+    2513,
+    4072,
+    4259,
+    5575
+   ],
+   "root_beam_iters": 5,
+   "root_tilt_iters": 5,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     5,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 18,
+   "syndrome_hex": "000020001000008000d8806008000000004000000000000000000000c00041000a40242408020116000802000424020002c16010061282018000408008001000",
+   "observable_hex": "906206",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    497,
+    1066,
+    3333,
+    3345,
+    3534,
+    3656,
+    3724,
+    5167,
+    5238,
+    5858,
+    5993,
+    6257
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 47,
+   "beam_pin": 4553,
+   "pin_hits": true,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4553,
+     0,
+     7,
+     32534,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 19,
+   "syndrome_hex": "002211002128200200200130000080001080080004030c02000d100020800000000400000000c040180280101805080044001e0c200240820402040000006000",
+   "observable_hex": "beb125",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    172,
+    177,
+    375,
+    793,
+    1864,
+    2419,
+    2685,
+    3909,
+    4422,
+    4883,
+    4935,
+    5177,
+    5796,
+    5840,
+    6326,
+    6390
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 44,
+   "beam_pin": 4736,
+   "pin_hits": true,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4736,
+     0,
+     2,
+     32534,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 20,
+   "syndrome_hex": "00000040300010001a0000c06209200082805aa1040100200800004910000eb20060006200b360008621420108c10841008000c1000100000000100100800010",
+   "observable_hex": "282b3b",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    591,
+    785,
+    1098,
+    1455,
+    1836,
+    2358,
+    2556,
+    3231,
+    3393,
+    3508,
+    3985,
+    4274,
+    4648,
+    5110,
+    5721,
+    6482
+   ],
+   "root_beam_iters": 34,
+   "root_tilt_iters": 34,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     34,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 21,
+   "syndrome_hex": "0080804100a041020842100000000980018840000505a0084500801a6000a2080020000420030001000000000600800000000000000003040000000000000000",
+   "observable_hex": "a2402d",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    412,
+    518,
+    1215,
+    1799,
+    2381,
+    2421,
+    2578,
+    3227,
+    3960,
+    4240,
+    5458
+   ],
+   "root_beam_iters": 16,
+   "root_tilt_iters": 16,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     16,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 22,
+   "syndrome_hex": "1804001a0000000041000841042000000000c10000000082010288011040000800088000000000000c02000d0000008000008000000800014000000005800000",
+   "observable_hex": "b18033",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    105,
+    1180,
+    1668,
+    2748,
+    3081,
+    3217,
+    3397,
+    4700
+   ],
+   "root_beam_iters": 10,
+   "root_tilt_iters": 10,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     10,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 23,
+   "syndrome_hex": "000000000000080000040000400400210000010002040301a000080001a000000000000000005400003001040002000100800000120c00100000000180000010",
+   "observable_hex": "a9ed37",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    749,
+    1243,
+    2575,
+    2744,
+    4292,
+    4370,
+    4697,
+    6001,
+    6058
+   ],
+   "root_beam_iters": 11,
+   "root_tilt_iters": 11,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     11,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 24,
+   "syndrome_hex": "000000000800c030300a4035d0200180228800480000200000003040000000000840040002020c0000001080808900000480201020c100010000040000002018",
+   "observable_hex": "ce9a3c",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    636,
+    826,
+    868,
+    1145,
+    1362,
+    2246,
+    3717,
+    4198,
+    4288,
+    5077,
+    5129,
+    6129,
+    6476
+   ],
+   "root_beam_iters": 7,
+   "root_tilt_iters": 7,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     7,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 25,
+   "syndrome_hex": "020000000000000910818b002110200182000824080000000300000800018000000000410060392600049002440128c61498828824c10e706002098104000000",
+   "observable_hex": "72c71e",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    900,
+    971,
+    1150,
+    1426,
+    1458,
+    1462,
+    2801,
+    4116,
+    4269,
+    4613,
+    5052,
+    5123,
+    5422,
+    5487,
+    5499,
+    5648,
+    5674,
+    6092,
+    6138,
+    6183
+   ],
+   "root_beam_iters": 17,
+   "root_tilt_iters": 17,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     17,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 26,
+   "syndrome_hex": "000000000000100002100000000802154100c10001280002000400003200188b9600008004900200200004200000403000001040002000020400802101000019",
+   "observable_hex": "acc205",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    1755,
+    1916,
+    2038,
+    2048,
+    2102,
+    2399,
+    2596,
+    3542,
+    3555,
+    4751,
+    5431,
+    5928,
+    6214
+   ],
+   "root_beam_iters": 16,
+   "root_tilt_iters": 16,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     16,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 27,
+   "syndrome_hex": "6000000000000400064000824084000a0002100004800005000040004000300409c0200800340100000000006010406800000020048421240820000000008000",
+   "observable_hex": "794d11",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    168,
+    1105,
+    1401,
+    1580,
+    1937,
+    3154,
+    3732,
+    3978,
+    4998,
+    5440,
+    6356
+   ],
+   "root_beam_iters": 33,
+   "root_tilt_iters": 33,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     33,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 28,
+   "syndrome_hex": "000040100048800000002400904a201804820000af104002000200280001a0862800900000000048002008002000000000200010000808040000000032001802",
+   "observable_hex": "052618",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    507,
+    1475,
+    1563,
+    1692,
+    1831,
+    2363,
+    3264,
+    3582,
+    6181
+   ],
+   "root_beam_iters": 20,
+   "root_tilt_iters": 20,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     20,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 29,
+   "syndrome_hex": "442002000001688001068000001004080000001064002004002000100009088111c90808440506000012001c02220200000120000800018a0004100002000120",
+   "observable_hex": "d6d809",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    84,
+    220,
+    719,
+    1639,
+    2268,
+    2927,
+    3543,
+    3622,
+    4053,
+    4313,
+    5248,
+    6041,
+    6330,
+    6425
+   ],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 30,
+   "syndrome_hex": "0000000000000000000000020002000000010c020144101828900010486460f804000800480800072000190000000e1020010100000006088000000000000000",
+   "observable_hex": "41ac03",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    1365,
+    2056,
+    2152,
+    2347,
+    2711,
+    2775,
+    3381,
+    3417,
+    4054,
+    4491,
+    4529,
+    5465,
+    5473
+   ],
+   "root_beam_iters": 16,
+   "root_tilt_iters": 16,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     16,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 31,
+   "syndrome_hex": "000000000000000000000000802800110480080210010080000000020000000008603d980001208016000020680080420000001000500c090104000000102000",
+   "observable_hex": "293b2f",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    1475,
+    1658,
+    2157,
+    3237,
+    3719,
+    3965,
+    3973,
+    4649,
+    5035,
+    5486,
+    5694,
+    6270
+   ],
+   "root_beam_iters": 25,
+   "root_tilt_iters": 25,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     25,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 32,
+   "syndrome_hex": "00002018000000040004000142a02008182094a922a0000100043543c61400004890040c5a02018705a090410000080000800000400008400400100100800010",
+   "observable_hex": "c10d31",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    492,
+    956,
+    1244,
+    1411,
+    1442,
+    1833,
+    2137,
+    2225,
+    2304,
+    2346,
+    2628,
+    3060,
+    3451,
+    3573,
+    3608,
+    3627,
+    3728,
+    3806,
+    6102,
+    6482
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 60,
+   "beam_pin": 3216,
+   "pin_hits": false,
+   "beam_valid": false,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3216,
+     0,
+     30,
+     32534,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3216,
+     1,
+     30,
+     32534,
+     0,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": false,
+   "tilt_valid": false,
+   "tilt_correct": false,
+   "tilt_eligible": [
+    492,
+    956,
+    1244,
+    1411,
+    1442,
+    1833,
+    2137,
+    2225,
+    2304,
+    2346,
+    2628,
+    3076,
+    3451,
+    3573,
+    3608,
+    3622,
+    3728,
+    3806,
+    4675,
+    4683,
+    6102,
+    6482
+   ],
+   "offset_gap": -18.027791009554623,
+   "probes": {
+    "zero": {
+     "first": 1,
+     "correct": true,
+     "gap": [
+      181.27655328979102,
+      283.8306279194261,
+      367.661550743705,
+      480.0884809705369,
+      610.5343997438217,
+      727.9503063335846
+     ]
+    },
+    "source": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      163.2487622802364,
+      235.27430785262624,
+      224.344776648819,
+      274.85691064677115,
+      373.5031091847982,
+      528.1006175709816
+     ]
+    },
+    "aligned": {
+     "first": 1,
+     "correct": true,
+     "gap": [
+      183.27655328979102,
+      287.3306279194261,
+      371.4717875196893,
+      483.8691100502282,
+      614.5343997438217,
+      731.9503063335846
+     ]
+    },
+    "balanced": {
+     "first": 1,
+     "correct": true,
+     "gap": [
+      181.27655328979102,
+      283.3306279194261,
+      367.4717875196893,
+      479.8691100502282,
+      610.5343997438217,
+      727.9503063335846
+     ]
+    }
+   }
+  },
+  {
+   "shot": 33,
+   "syndrome_hex": "080600000000400040200004208044100020184600430030054a0d08a000852010c1002001600000900040100000000000008000000000000004000000000000",
+   "observable_hex": "bbb610",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    113,
+    839,
+    1702,
+    1857,
+    1940,
+    2189,
+    2784,
+    2949,
+    2995,
+    3520,
+    3848,
+    5711
+   ],
+   "root_beam_iters": 14,
+   "root_tilt_iters": 14,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     14,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 34,
+   "syndrome_hex": "806000000000080c018404004040500200410000a018000000000000000100000011000008000120024020020082006000900180310b2028d202020015800801",
+   "observable_hex": "6c3707",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    227,
+    749,
+    942,
+    981,
+    1827,
+    2488,
+    3845,
+    4618,
+    4691,
+    5162,
+    5308,
+    5674,
+    6068,
+    6295,
+    6379
+   ],
+   "root_beam_iters": 20,
+   "root_tilt_iters": 20,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     20,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 35,
+   "syndrome_hex": "a80700000c0200005000008000040001000001000a0001aca9201008000118204061004004400000100800008800800000080000000000000000000000000000",
+   "observable_hex": "89cc2b",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    113,
+    170,
+    2448,
+    2758,
+    2780,
+    3124,
+    3262,
+    3802,
+    4743,
+    4834
+   ],
+   "root_beam_iters": 38,
+   "root_tilt_iters": 38,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     38,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 36,
+   "syndrome_hex": "000000000010082100002801a1290101888006891001280000010008000400002082600001200400042047000008020000800c30000424010460800000000004",
+   "observable_hex": "42b609",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    686,
+    1029,
+    1342,
+    1359,
+    1607,
+    1667,
+    2140,
+    2236,
+    3747,
+    3752,
+    3770,
+    4291,
+    4402,
+    5653,
+    5891,
+    6267,
+    6441
+   ],
+   "root_beam_iters": 30,
+   "root_tilt_iters": 30,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     30,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 37,
+   "syndrome_hex": "430020010000009000c49010440000000080000032140120b823000000200800980000400068a118800403040000030102000018100150a00010000108000a0c",
+   "observable_hex": "783a39",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    12,
+    1237,
+    1618,
+    2397,
+    2779,
+    3472,
+    3712,
+    3759,
+    4397,
+    4479,
+    4786,
+    4816,
+    5578,
+    5757,
+    5764,
+    6317,
+    6439
+   ],
+   "root_beam_iters": 35,
+   "root_tilt_iters": 35,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     35,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 38,
+   "syndrome_hex": "0c000040008010800310020906002001808008000001080040000000080086010300803210980200000000000008400600000210003900000807200820448000",
+   "observable_hex": "b2081c",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    75,
+    596,
+    1089,
+    1375,
+    1842,
+    1992,
+    2121,
+    3380,
+    3499,
+    3631,
+    5203,
+    5486,
+    5876,
+    6141,
+    6187,
+    6211,
+    6391
+   ],
+   "root_beam_iters": 27,
+   "root_tilt_iters": 27,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     27,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 39,
+   "syndrome_hex": "00000000000000000000002000840000000001201aa0000520000002400020000000020000020000000002000140000840000088002048202c40021001128008",
+   "observable_hex": "1e4113",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    1392,
+    1593,
+    1719,
+    2284,
+    4025,
+    5281,
+    5823,
+    6205,
+    6469
+   ],
+   "root_beam_iters": 12,
+   "root_tilt_iters": 12,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     12,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 40,
+   "syndrome_hex": "00000000000080008080000000008004400000000400002400000000008003840060030020012200102000002040000000200010000008000000000c10000000",
+   "observable_hex": "edc110",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    870,
+    1202,
+    2429,
+    2784,
+    3366,
+    3590,
+    3965,
+    5289,
+    6006
+   ],
+   "root_beam_iters": 21,
+   "root_tilt_iters": 21,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     21,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 41,
+   "syndrome_hex": "000000000000806000000000000000040000000000020000000000830c510b000048200188240400020000000048800401000400040800000020000010000210",
+   "observable_hex": "afd52f",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    858,
+    2572,
+    3197,
+    3921,
+    4307,
+    5113,
+    5228,
+    6446
+   ],
+   "root_beam_iters": 14,
+   "root_tilt_iters": 14,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     14,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 42,
+   "syndrome_hex": "00000000008200020200001048010021000400002000000100600000000820040004040000010004009820000400021002021405000010500000180200009001",
+   "observable_hex": "71fc18",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    668,
+    1109,
+    1433,
+    2746,
+    2899,
+    3528,
+    4045,
+    4873,
+    5523,
+    5578,
+    5811
+   ],
+   "root_beam_iters": 14,
+   "root_tilt_iters": 14,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     14,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 43,
+   "syndrome_hex": "0000000000000000c1000000000000004800000008200084a1004000000000000000000000200000060182160000824000004800100000000000000000000000",
+   "observable_hex": "e4c312",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    1082,
+    2039,
+    2457,
+    2839,
+    3553,
+    4685,
+    5359
+   ],
+   "root_beam_iters": 22,
+   "root_tilt_iters": 22,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     22,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 44,
+   "syndrome_hex": "00000000000000000000080000004800c04082240010040402400000000004008400820600580000002040018808080004004004200200000100000000000000",
+   "observable_hex": "25ee02",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    1326,
+    1794,
+    2048,
+    2094,
+    2960,
+    3507,
+    3855,
+    4993,
+    5077,
+    5796
+   ],
+   "root_beam_iters": 9,
+   "root_tilt_iters": 9,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     9,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 45,
+   "syndrome_hex": "400002000010501804590900044324409036000262303814024c2308001a85000020000000010000100002100140020000100401802002000001000010000000",
+   "observable_hex": "be6912",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    206,
+    768,
+    828,
+    966,
+    1323,
+    2049,
+    2169,
+    2392,
+    2510,
+    2933,
+    4735,
+    5272,
+    6265
+   ],
+   "root_beam_iters": 29,
+   "root_tilt_iters": 29,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     29,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 46,
+   "syndrome_hex": "000000000000000010000000104c9b100543d004728200900020078420008048c018020100101200000000010000000000000800002800010001200015800000",
+   "observable_hex": "54720b",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    1158,
+    1422,
+    1691,
+    1726,
+    1755,
+    2004,
+    2391,
+    2519,
+    3074,
+    3538,
+    4120,
+    5695,
+    6211
+   ],
+   "root_beam_iters": 17,
+   "root_tilt_iters": 17,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     17,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 47,
+   "syndrome_hex": "0020000000002820140090090026180b1209910102900000200048c0494bd000013400080240200000320000c003101800040000200000010100000000000000",
+   "observable_hex": "49a23d",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    379,
+    737,
+    1001,
+    1003,
+    1027,
+    1635,
+    2125,
+    2614,
+    2656,
+    3302,
+    3890,
+    4410,
+    4846,
+    5043,
+    5416
+   ],
+   "root_beam_iters": 15,
+   "root_tilt_iters": 15,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     15,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 48,
+   "syndrome_hex": "d000080006090000080008408410024840a20040003023801100008000008000a00108838c4bc80410d206800b00010004830102000000c10000000000000008",
+   "observable_hex": "2da919",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    140,
+    470,
+    1633,
+    1757,
+    1867,
+    2117,
+    2612,
+    3322,
+    3768,
+    4031,
+    4036,
+    4119,
+    4366,
+    4422,
+    5635,
+    6319
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 54,
+   "beam_pin": 4036,
+   "pin_hits": false,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4036,
+     0,
+     15,
+     32534,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 49,
+   "syndrome_hex": "82000400002020001102609c0080200044400a0400002000a401000000000001000000000000000200000000001000000000000c01880000c000800000000000",
+   "observable_hex": "a93f35",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    231,
+    798,
+    1288,
+    1373,
+    1600,
+    2091,
+    2563,
+    2564,
+    4526,
+    5787,
+    5967
+   ],
+   "root_beam_iters": 35,
+   "root_tilt_iters": 35,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     35,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 50,
+   "syndrome_hex": "040000000000200202100120022c9305e40a00010000000000000000000000000c0000000080008000000000000c100000008001008000108000000000000000",
+   "observable_hex": "42902e",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    103,
+    757,
+    1577,
+    1660,
+    1727,
+    3677,
+    5165,
+    5737
+   ],
+   "root_beam_iters": 29,
+   "root_tilt_iters": 29,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     29,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 51,
+   "syndrome_hex": "001014800820000070820210012420020000018003c0003408403002420020028000410000004021a180215000010200082018a040ab001150240060a0000000",
+   "observable_hex": "23963a",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    231,
+    232,
+    362,
+    1150,
+    1575,
+    1670,
+    2340,
+    2644,
+    2936,
+    3831,
+    4013,
+    4431,
+    5126,
+    5359,
+    5659,
+    5967,
+    5969,
+    6074,
+    6096
+   ],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 52,
+   "syndrome_hex": "00000002000000000010000000000d00006010000080000000040000000000001000000080680000000000400000201000200402848908000400000000000000",
+   "observable_hex": "9b5a3a",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    553,
+    1725,
+    3759,
+    4259,
+    5032,
+    5427,
+    5527,
+    5859
+   ],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 53,
+   "syndrome_hex": "00004000000080000002048000400000002000000001200010000000000108000048800000040840040843020000000000000000000000008000000000000004",
+   "observable_hex": "000018",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    516,
+    871,
+    2087,
+    3930,
+    4110,
+    6413
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 54,
+   "beam_pin": 3515,
+   "pin_hits": true,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3515,
+     0,
+     3,
+     32534,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 54,
+   "syndrome_hex": "040000200004800400003008000040000000c380111c800800000401000400000041020041800084000040000800060000012000200000000001400022000010",
+   "observable_hex": "b59d15",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    96,
+    854,
+    2101,
+    2349,
+    2466,
+    3059,
+    3863,
+    4275,
+    5378,
+    5703,
+    6491
+   ],
+   "root_beam_iters": 15,
+   "root_tilt_iters": 15,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     15,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 55,
+   "syndrome_hex": "1004000000000041a000110000d0000008000100200804200200210000220200020008022060800400832a00184a8009c82448220c0130005a08010000c80024",
+   "observable_hex": "04f501",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    146,
+    893,
+    1625,
+    2493,
+    3012,
+    3138,
+    3362,
+    3661,
+    4082,
+    4086,
+    4128,
+    4993,
+    5158,
+    5205,
+    5280,
+    5759,
+    6297,
+    6413
+   ],
+   "root_beam_iters": 39,
+   "root_tilt_iters": 39,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     39,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 56,
+   "syndrome_hex": "000000000010000088600080000800850004028090308c83010000200800000804040200820020000084004b1004080039828c01004480004202400020000000",
+   "observable_hex": "7ae539",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    689,
+    1142,
+    1192,
+    1885,
+    1980,
+    2471,
+    2505,
+    3300,
+    3702,
+    3894,
+    4194,
+    4821,
+    4869,
+    5631,
+    6163,
+    6225
+   ],
+   "root_beam_iters": 21,
+   "root_tilt_iters": 21,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     21,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 57,
+   "syndrome_hex": "00000000000000004000000000000080014210400080200001058008400080000000000000000800000000004000000000000000000000001008100000000020",
+   "observable_hex": "22a33b",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    1189,
+    2090,
+    2655,
+    4353,
+    6399
+   ],
+   "root_beam_iters": 23,
+   "root_tilt_iters": 23,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     23,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 58,
+   "syndrome_hex": "0000000000000000010c02084d118068418010090c004082210100200004001b60002200105c1000806000002218200000040000000800014000000005800000",
+   "observable_hex": "22413c",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    1090,
+    1232,
+    1439,
+    1641,
+    1988,
+    2041,
+    2831,
+    3294,
+    3800,
+    4213,
+    4271,
+    4776,
+    5007
+   ],
+   "root_beam_iters": 10,
+   "root_tilt_iters": 10,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     10,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 59,
+   "syndrome_hex": "00000040000000000000800002050001200007aa43e402002208e001812000201836000012400200000200000000000000200280080000049102000000000010",
+   "observable_hex": "7d0705",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    597,
+    1359,
+    2030,
+    2154,
+    2226,
+    2307,
+    2651,
+    3563,
+    3890,
+    5664,
+    5687,
+    5937,
+    6421
+   ],
+   "root_beam_iters": 35,
+   "root_tilt_iters": 35,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     35,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 60,
+   "syndrome_hex": "000000000000000604802044841022000080025000c230001000012000000010800001404088d00a00001400010841012cc00500012480114003040000000000",
+   "observable_hex": "101c37",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    931,
+    952,
+    1120,
+    1840,
+    2112,
+    3020,
+    3300,
+    3561,
+    4228,
+    4387,
+    4456,
+    4523,
+    5434,
+    5464,
+    5969,
+    6165
+   ],
+   "root_beam_iters": 10,
+   "root_tilt_iters": 10,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     10,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 61,
+   "syndrome_hex": "020000000000000000820010002c00120000000218000ce000111c0d1800c9080080000000000000008304000000000004000008220004200200204000000000",
+   "observable_hex": "17300e",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    1230,
+    1583,
+    1670,
+    2174,
+    2740,
+    2881,
+    3107,
+    4000,
+    4872,
+    5827,
+    6083
+   ],
+   "root_beam_iters": 25,
+   "root_tilt_iters": 25,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     25,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 62,
+   "syndrome_hex": "000000000000500002100000001a0d018000000008820000000000100000000006000000004100c0080001800040042200001010006800000400000000040000",
+   "observable_hex": "bb5c17",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    846,
+    1630,
+    1743,
+    2571,
+    3645,
+    4241,
+    4664,
+    5278,
+    5864
+   ],
+   "root_beam_iters": 7,
+   "root_tilt_iters": 7,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     7,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 63,
+   "syndrome_hex": "000000080000000000c06080001000023011101005200004600800124000a0001000080000000000000000000000000000000000000000000000000000000000",
+   "observable_hex": "120d1e",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    572,
+    1288,
+    1635,
+    2030,
+    2079,
+    2124,
+    3282
+   ],
+   "root_beam_iters": 20,
+   "root_tilt_iters": 20,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     20,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 64,
+   "syndrome_hex": "00000000000040300000000400010802006000008804004000d80000082001000008000001040004200006002230000440212610000808048002048030040004",
+   "observable_hex": "54891f",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    827,
+    1374,
+    1513,
+    2441,
+    2861,
+    3476,
+    4252,
+    4752,
+    4886,
+    5479,
+    5496,
+    6184,
+    6413
+   ],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 65,
+   "syndrome_hex": "000000000000000000000000080000c00220400280009481c8006010006908000040040008060800000000002000d0000000060800020800000000000c100000",
+   "observable_hex": "73f93e",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    1419,
+    1965,
+    1981,
+    2000,
+    2532,
+    3127,
+    4207,
+    5019,
+    6157
+   ],
+   "root_beam_iters": 27,
+   "root_tilt_iters": 27,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     27,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 66,
+   "syndrome_hex": "400000100000000200818000000000601e0043000000000001800000800000040080000000206084000002000000826000010011808000148400004000000000",
+   "observable_hex": "ac162c",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    217,
+    580,
+    1211,
+    1948,
+    2982,
+    3553,
+    4174,
+    4390,
+    5446,
+    5737,
+    5860
+   ],
+   "root_beam_iters": 32,
+   "root_tilt_iters": 32,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     32,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 67,
+   "syndrome_hex": "000000000000000000000000004000a001001000c02800c000000040080000082040003200020000000002102000800000000810000008000100000000000000",
+   "observable_hex": "06e61e",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    1688,
+    2505,
+    2601,
+    3649,
+    3656,
+    5035
+   ],
+   "root_beam_iters": 11,
+   "root_tilt_iters": 11,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     11,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 68,
+   "syndrome_hex": "000000000000001001008000100000201820000000000000001000008000100008400008400434000022400100c06a00d0800002200a00300400000020001000",
+   "observable_hex": "fb611c",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    989,
+    1947,
+    2885,
+    3976,
+    4289,
+    5269,
+    5442,
+    5778,
+    6087
+   ],
+   "root_beam_iters": 7,
+   "root_tilt_iters": 7,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     7,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 69,
+   "syndrome_hex": "08d00000483021081a0800e020ad80011100c0203004200061034008000080000000100100844b04000082000050060000200900940040224004002201802000",
+   "observable_hex": "617810",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    129,
+    342,
+    797,
+    1098,
+    1390,
+    1590,
+    1618,
+    1865,
+    3171,
+    3874,
+    4249,
+    4330,
+    5289,
+    5359,
+    5695,
+    5990,
+    6024
+   ],
+   "root_beam_iters": 29,
+   "root_tilt_iters": 29,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     29,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 70,
+   "syndrome_hex": "08100188000000800000000000080000000100420000412800110240002000000ca3024483018000200000a0000400000020046202005004a200000005800000",
+   "observable_hex": "90ba1d",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    118,
+    361,
+    1620,
+    2056,
+    2167,
+    2728,
+    2893,
+    3686,
+    3841,
+    4476,
+    4977,
+    5661,
+    5884,
+    5919
+   ],
+   "root_beam_iters": 27,
+   "root_tilt_iters": 27,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     27,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 71,
+   "syndrome_hex": "0180000000024004004300000c040001000001008a000040a00808c051e800100c010000cc000040000840040080001180080800000840006018020000900100",
+   "observable_hex": "1bf32a",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    23,
+    670,
+    2441,
+    3088,
+    3303,
+    3319,
+    3473,
+    4635,
+    5304,
+    5469,
+    5967,
+    6305
+   ],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 72,
+   "syndrome_hex": "00000020000018084004c0008220010420820000100068000000002404900444000000000000002000042008000c000000302802100100800000048000440000",
+   "observable_hex": "0cb316",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    589,
+    718,
+    969,
+    1660,
+    2317,
+    3365,
+    4614,
+    4954,
+    5187,
+    5764,
+    6475
+   ],
+   "root_beam_iters": 14,
+   "root_tilt_iters": 14,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     14,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 73,
+   "syndrome_hex": "02000000000000000080001000080000000000020000180400022000c00a19010010000000000080000000000000002008002445000002120002000020008421",
+   "observable_hex": "c82526",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    2170,
+    2706,
+    2974,
+    3277,
+    3950,
+    5532,
+    5805,
+    6365
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 41,
+   "beam_pin": 2703,
+   "pin_hits": false,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2703,
+     0,
+     8,
+     32534,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 74,
+   "syndrome_hex": "010080001080301a1310c028000880288091800000004800e1080110000210010004030000000040000200001000000000000018040300000001440120200004",
+   "observable_hex": "da401f",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    25,
+    798,
+    912,
+    1862,
+    1923,
+    2797,
+    3277,
+    3894,
+    4633,
+    5819,
+    6013,
+    6472
+   ],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 75,
+   "syndrome_hex": "000000000000400000002200000001a38250010c4011324480816002400028820042d120008000000000c8000111000000010543080001b20000000000000000",
+   "observable_hex": "dd5a2d",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    842,
+    1025,
+    1029,
+    1671,
+    1874,
+    2000,
+    2046,
+    2242,
+    2393,
+    3130,
+    3171,
+    4003,
+    4167,
+    5109,
+    5591,
+    5632
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 54,
+   "beam_pin": 1874,
+   "pin_hits": false,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1874,
+     0,
+     14,
+     32530,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 76,
+   "syndrome_hex": "00000000000000000800000008640070040800000000500000000100900a0210a900002800080000200015882020080000200010800809000000004000000000",
+   "observable_hex": "f8450a",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    1141,
+    1416,
+    1476,
+    2714,
+    2730,
+    3014,
+    3392,
+    3726,
+    3782,
+    4720,
+    5252,
+    6186
+   ],
+   "root_beam_iters": 16,
+   "root_tilt_iters": 16,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     16,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 77,
+   "syndrome_hex": "0014010401000010e08c10860000241000084112010802001000408624d10420100028012080002002000400002221201820020000c800600800000000000000",
+   "observable_hex": "f11428",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    300,
+    362,
+    439,
+    1001,
+    1772,
+    2383,
+    3167,
+    3365,
+    3409,
+    3463,
+    3752,
+    3984,
+    4622,
+    5140,
+    5422,
+    5530
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 60,
+   "beam_pin": 3752,
+   "pin_hits": false,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3752,
+     0,
+     30,
+     32532,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3752,
+     1,
+     9,
+     32532,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": false,
+   "tilt_correct": false,
+   "tilt_eligible": [
+    300,
+    325,
+    334,
+    362,
+    1001,
+    1772,
+    2383,
+    3167,
+    3263,
+    3365,
+    3409,
+    3463,
+    3752,
+    3984,
+    4622,
+    5140,
+    5422,
+    5530
+   ],
+   "offset_gap": -3.8676773408674547,
+   "probes": {
+    "zero": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      6.965548554461502,
+      5.137160267944044,
+      5.114465322540921,
+      1.6819000051889281,
+      3.9990485963826865,
+      -2.2281008621808125
+     ]
+    },
+    "source": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      3.097871213594046,
+      -7.117524266061162,
+      -6.739905877192992,
+      -6.550355119124793,
+      -3.654038333197029,
+      -13.58303020526128
+     ]
+    },
+    "aligned": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      8.965548554461503,
+      9.675803853038982,
+      13.171660885545315,
+      10.562959606216463,
+      9.725594181630234,
+      -5.584463605708815
+     ]
+    },
+    "balanced": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      6.965548554461502,
+      3.675803853038982,
+      3.1118811064773224,
+      -1.3961904111865664,
+      2.078315732270732,
+      -0.10772575719955135
+     ]
+    }
+   }
+  },
+  {
+   "shot": 78,
+   "syndrome_hex": "00000010000000000000608000020080020000000002040100000000000000000002100104800024000400020400022008010001100082100c10860000006400",
+   "observable_hex": "428a20",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    581,
+    1554,
+    1981,
+    3874,
+    4204,
+    5533,
+    5744,
+    6065
+   ],
+   "root_beam_iters": 27,
+   "root_tilt_iters": 27,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     27,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 79,
+   "syndrome_hex": "02000d008000008000800000800040000020000000010000008041882302000010e101208020200010c902900282810000080820119008010040180020000401",
+   "observable_hex": "755d30",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    57,
+    1074,
+    2556,
+    2962,
+    3160,
+    3223,
+    3759,
+    3847,
+    3965,
+    4007,
+    4271,
+    4790,
+    5142,
+    5900,
+    5979,
+    6061,
+    6423
+   ],
+   "root_beam_iters": 27,
+   "root_tilt_iters": 27,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     27,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 80,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000000000800000000001000400004408202001240228100580020080c000100010010048047008",
+   "observable_hex": "2b2909",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    3492,
+    4014,
+    4534,
+    5006,
+    5419,
+    5527,
+    6115,
+    6209,
+    6435
+   ],
+   "root_beam_iters": 12,
+   "root_tilt_iters": 12,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     12,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 81,
+   "syndrome_hex": "000000000000002000002500000301a8281048a6040160000110810a1c01800010024a500c4035c40021c0208a01218810010800000000010004000000000608",
+   "observable_hex": "4b4504",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    1025,
+    1302,
+    1318,
+    1531,
+    1561,
+    1732,
+    2119,
+    2873,
+    2938,
+    2939,
+    3021,
+    3183,
+    3564,
+    3728,
+    3858,
+    4095,
+    4358,
+    4797,
+    4854,
+    4927,
+    5508,
+    6325
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 60,
+   "beam_pin": 4270,
+   "pin_hits": false,
+   "beam_valid": false,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4270,
+     0,
+     30,
+     32534,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4270,
+     1,
+     30,
+     32534,
+     0,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": false,
+   "tilt_valid": false,
+   "tilt_correct": false,
+   "tilt_eligible": [
+    1025,
+    1302,
+    1318,
+    1531,
+    1561,
+    1732,
+    2119,
+    2801,
+    2873,
+    3753,
+    3858,
+    4270,
+    4797,
+    4854,
+    4927,
+    5508,
+    6325
+   ],
+   "offset_gap": 4.133661664362427,
+   "probes": {
+    "zero": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      -0.41405714890607737,
+      -14.627870488997337,
+      -14.271381949729495,
+      -8.772668773850077,
+      -3.3632537854990856,
+      3.9825530561697535
+     ]
+    },
+    "source": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      3.71960451545635,
+      7.050528546348991,
+      11.06740040011811,
+      10.330087321717052,
+      6.798169022938095,
+      4.54725259424195
+     ]
+    },
+    "aligned": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      1.5859428510939226,
+      -11.378519689900715,
+      -9.625584057715656,
+      -5.851890542085989,
+      3.759189171833591,
+      9.106065892114707
+     ]
+    },
+    "balanced": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      -0.4140571489060765,
+      -15.192962144412189,
+      -13.871662699540412,
+      -8.529784910869392,
+      -2.4963254810222404,
+      4.865431965027515
+     ]
+    }
+   }
+  },
+  {
+   "shot": 82,
+   "syndrome_hex": "000000000000000000000000000008060000000000004000000000000000100000001010800000000074eb800022302202a08304020908034122001004a18401",
+   "observable_hex": "5fb43f",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    1796,
+    3522,
+    4073,
+    4159,
+    4817,
+    4849,
+    4904,
+    5147,
+    5249,
+    5382,
+    5487,
+    5987,
+    6091,
+    6137,
+    6331
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 60,
+   "beam_pin": 5382,
+   "pin_hits": false,
+   "beam_valid": false,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5382,
+     0,
+     30,
+     32530,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     5382,
+     1,
+     30,
+     32530,
+     0,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": false,
+   "tilt_valid": false,
+   "tilt_correct": false,
+   "tilt_eligible": [
+    1796,
+    3522,
+    4073,
+    4159,
+    4817,
+    4840,
+    5148,
+    5249,
+    5382,
+    5487,
+    6088,
+    6137,
+    6331
+   ],
+   "offset_gap": 0.0,
+   "probes": {
+    "zero": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      -4.676613072781458,
+      -2.1520961592437216,
+      -4.477323102819331,
+      -1.2368537605643768,
+      4.519807717681508,
+      6.8765328472659935
+     ]
+    },
+    "source": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      -4.676613072781458,
+      -2.393127807797402,
+      -4.27796163841627,
+      -4.09495725651584,
+      3.0145091220575875,
+      0.6956300844528993
+     ]
+    },
+    "aligned": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      -2.676613072781458,
+      1.6068721922025988,
+      0.4395666397118374,
+      3.694702581986138,
+      6.892492501884318,
+      10.519274280651747
+     ]
+    },
+    "balanced": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      -4.676613072781459,
+      -1.0427774885475696,
+      -2.156832393467459,
+      0.7098912267516324,
+      4.429063263860389,
+      6.810204021190604
+     ]
+    }
+   }
+  },
+  {
+   "shot": 83,
+   "syndrome_hex": "0000000000101c1200801000000c00010888010dd2004000a2c0000010042882000304640030000000000000001668001c288000900104808000000000000000",
+   "observable_hex": "c64d00",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    685,
+    779,
+    928,
+    1740,
+    2016,
+    2123,
+    2518,
+    2991,
+    3292,
+    3393,
+    5137,
+    5164,
+    5359,
+    5381,
+    5597
+   ],
+   "root_beam_iters": 15,
+   "root_tilt_iters": 15,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     15,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 84,
+   "syndrome_hex": "00000000000001000000000088000000008000400080200000108c00400000210080000000086000000000410400040000000400060804800044000000000000",
+   "observable_hex": "576221",
+   "certified_clean_leaders": [
+    [
+     1492,
+     2008
+    ],
+    [
+     1499,
+     2100
+    ]
+   ],
+   "background_faults": [
+    705,
+    2657,
+    2866,
+    3545,
+    4391,
+    4934,
+    5133,
+    6271
+   ],
+   "root_beam_iters": 12,
+   "root_tilt_iters": 12,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     12,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 85,
+   "syndrome_hex": "9382400b00210000089020100008000100000000000c000000004000b82100102000110010080000024000228000800000800000030480064300000001200c21",
+   "observable_hex": "564e39",
+   "certified_clean_leaders": [
+    [
+     69,
+     778
+    ],
+    [
+     71,
+     906
+    ]
+   ],
+   "background_faults": [
+    8,
+    235,
+    279,
+    1887,
+    2587,
+    3165,
+    3775,
+    4690,
+    5102,
+    5453,
+    6331,
+    6335
+   ],
+   "root_beam_iters": 9,
+   "root_tilt_iters": 9,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     9,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 86,
+   "syndrome_hex": "00100068000004880254a002330902098001c8800800000480000880600488400000000204000000000000002000d00000080000000008000000000000000000",
+   "observable_hex": "e7a115",
+   "certified_clean_leaders": [
+    [
+     768,
+     1300
+    ],
+    [
+     769,
+     1607
+    ]
+   ],
+   "background_faults": [
+    354,
+    782,
+    973,
+    1063,
+    1209,
+    1923,
+    2342,
+    2967,
+    2981,
+    3321,
+    5018
+   ],
+   "root_beam_iters": 21,
+   "root_tilt_iters": 21,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     21,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 87,
+   "syndrome_hex": "0000008060000001800600003440000040000000048044070041004342020010204180200002400020000200c1102008800c0000008010050000000000408000",
+   "observable_hex": "408f19",
+   "certified_clean_leaders": [
+    [
+     2424,
+     2788
+    ],
+    [
+     2425,
+     3227
+    ]
+   ],
+   "background_faults": [
+    599,
+    897,
+    2687,
+    2730,
+    2842,
+    2979,
+    3981,
+    4885,
+    5418,
+    6288
+   ],
+   "root_beam_iters": 17,
+   "root_tilt_iters": 17,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     17,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 88,
+   "syndrome_hex": "000000000000c1000100100000000000800000080200000000002040000000000001000001000008020188002000000c10240030004008000000c21000008000",
+   "observable_hex": "db843a",
+   "certified_clean_leaders": [
+    [
+     5027,
+     5570
+    ],
+    [
+     5035,
+     5664
+    ]
+   ],
+   "background_faults": [
+    704,
+    1334,
+    2225,
+    3857,
+    4562,
+    4879,
+    5514,
+    5905
+   ],
+   "root_beam_iters": 40,
+   "root_tilt_iters": 60,
+   "beam_pin": 3857,
+   "pin_hits": false,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     40,
+     32538,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3857,
+     0,
+     30,
+     32534,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3857,
+     1,
+     7,
+     32534,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": false,
+   "tilt_correct": false,
+   "tilt_eligible": [
+    704,
+    1334,
+    2225,
+    3861,
+    4190,
+    4566,
+    4567,
+    4699,
+    5027,
+    5514,
+    5570,
+    5905
+   ],
+   "offset_gap": -302.2717739704266,
+   "probes": {
+    "zero": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      2461.9754207105425,
+      2699.320415156906,
+      2983.706762306987,
+      3359.6124252370582,
+      3846.895550293722,
+      4300.461015262928
+     ]
+    },
+    "source": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      2159.703646740116,
+      1912.1960659826996,
+      2171.9024402484606,
+      2151.367265213292,
+      1926.697534194688,
+      2215.8913471833025
+     ]
+    },
+    "aligned": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      2463.9754207105425,
+      2702.320415156906,
+      2986.706762306987,
+      3362.6124252370582,
+      3849.895550293722,
+      4303.461015262928
+     ]
+    },
+    "balanced": {
+     "first": 0,
+     "correct": false,
+     "gap": [
+      2461.9754207105425,
+      2699.320415156906,
+      2983.706762306987,
+      3359.6124252370582,
+      3846.895550293722,
+      4300.461015262928
+     ]
+    }
+   }
+  },
+  {
+   "shot": 89,
+   "syndrome_hex": "0000000000000000c0000880040090000060465910a210010000020000010800804c008008040000000000201864000020201c20000000000000000000000000",
+   "observable_hex": "f65b07",
+   "certified_clean_leaders": [
+    [
+     3263,
+     3270
+    ],
+    [
+     3436,
+     3515
+    ]
+   ],
+   "background_faults": [
+    1180,
+    1198,
+    1398,
+    1813,
+    2043,
+    2260,
+    2469,
+    3051,
+    3827,
+    4963,
+    5170,
+    5659
+   ],
+   "root_beam_iters": 35,
+   "root_tilt_iters": 35,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     35,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 90,
+   "syndrome_hex": "2038880034800800001300080200000180600000018000004004a802004001280000000000000625000800010400014400010000000000000004030400000000",
+   "observable_hex": "8e8b2b",
+   "certified_clean_leaders": [
+    [
+     4547,
+     4920
+    ],
+    [
+     4553,
+     4989
+    ]
+   ],
+   "background_faults": [
+    174,
+    369,
+    523,
+    1886,
+    2043,
+    3081,
+    3131,
+    4280,
+    4479,
+    4837,
+    6424
+   ],
+   "root_beam_iters": 14,
+   "root_tilt_iters": 14,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     14,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 91,
+   "syndrome_hex": "000c02010d0000008008008000000000820000000012040b940010200414200290018c8005050020081002560a0080800000080130001b1000001080580c1804",
+   "observable_hex": "9b0d26",
+   "certified_clean_leaders": [
+    [
+     4736,
+     4743
+    ],
+    [
+     4888,
+     4961
+    ]
+   ],
+   "background_faults": [
+    295,
+    541,
+    1996,
+    2572,
+    2613,
+    2686,
+    3292,
+    3741,
+    3850,
+    4036,
+    4191,
+    4848,
+    5729,
+    6068,
+    6266,
+    6284,
+    6484
+   ],
+   "root_beam_iters": 31,
+   "root_tilt_iters": 31,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     31,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 92,
+   "syndrome_hex": "0200001000000041002200101000800000020002401400000ce00000018001068404000000042302002001210000080804800980240000106914084b02000012",
+   "observable_hex": "f5443e",
+   "certified_clean_leaders": [
+    [
+     4675,
+     4683
+    ],
+    [
+     4856,
+     4936
+    ]
+   ],
+   "background_faults": [
+    65,
+    1041,
+    1872,
+    2061,
+    2512,
+    2899,
+    2988,
+    3438,
+    3835,
+    4395,
+    5510,
+    5587,
+    5682,
+    5955,
+    6010
+   ],
+   "root_beam_iters": 17,
+   "root_tilt_iters": 17,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     17,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 93,
+   "syndrome_hex": "02108808004084046882c10000008081219a08100068a0044002040800149c202200001000820000000000004001280203090020008084008000000000000000",
+   "observable_hex": "14712c",
+   "certified_clean_leaders": [
+    [
+     2549,
+     2556
+    ],
+    [
+     2722,
+     2801
+    ]
+   ],
+   "background_faults": [
+    59,
+    349,
+    429,
+    1173,
+    1189,
+    1297,
+    1868,
+    2027,
+    2264,
+    2758,
+    3463,
+    3649,
+    5063,
+    5117,
+    5386
+   ],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 94,
+   "syndrome_hex": "00000000000008424500084a04118000080008000004803044000000000000000000024000220000000000100c1008000042000a000c00094c00000005c00000",
+   "observable_hex": "810b1c",
+   "certified_clean_leaders": [
+    [
+     5968,
+     5974
+    ],
+    [
+     6183,
+     6322
+    ]
+   ],
+   "background_faults": [
+    729,
+    931,
+    1090,
+    1180,
+    2015,
+    2121,
+    4021,
+    4957,
+    5393,
+    5637,
+    6348
+   ],
+   "root_beam_iters": 12,
+   "root_tilt_iters": 12,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     12,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 95,
+   "syndrome_hex": "000000000000800000000c0000408007c431012002800400260001004000000040b4284014410000004a00201800000000000000021200809000020489004000",
+   "observable_hex": "5ad022",
+   "certified_clean_leaders": [
+    [
+     1586,
+     1880
+    ],
+    [
+     1592,
+     1883
+    ]
+   ],
+   "background_faults": [
+    872,
+    1325,
+    1577,
+    1897,
+    2304,
+    2706,
+    3802,
+    3891,
+    3989,
+    5993,
+    6153,
+    6371
+   ],
+   "root_beam_iters": 17,
+   "root_tilt_iters": 17,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     17,
+     32538,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  }
+ ]
+}

@@ -1,0 +1,487 @@
+{
+ "code": "BB70",
+ "p": 0.001,
+ "basis": "memory_X",
+ "circuits_sha256": "7aea1c7bbfc0c486741c16430b16be0a7b764f049e1f15ddd9288854d5b1a410",
+ "model_sha256": "c142a85a4696a1e09bef9e39fe265c8d725813ced4b8e3ddbaa6c0ca09e472d2",
+ "n_mechanisms": 3850,
+ "n_detectors": 350,
+ "seed": 261129,
+ "phase": [
+  0.5459,
+  0.59,
+  0.56,
+  2.0
+ ],
+ "background": false,
+ "rows": [
+  {
+   "shot": 0,
+   "syndrome_hex": "0000000000000000000000000008000010120200080000000000000000000000000000000000000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     1326,
+     1495
+    ],
+    [
+     1336,
+     1683
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 8,
+   "root_tilt_iters": 8,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     8,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 1,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000000000000000004000008010004000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     3318,
+     3466
+    ],
+    [
+     3319,
+     3655
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 18,
+   "root_tilt_iters": 18,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     18,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 2,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000000000000000000800001002000000000002",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     3299,
+     3763
+    ],
+    [
+     3300,
+     3615
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 18,
+   "root_tilt_iters": 18,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     18,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 3,
+   "syndrome_hex": "0000000000000000000000000000000000000400000001000040000020000000000000000000000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     1847,
+     2438
+    ],
+    [
+     1848,
+     2136
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 4,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000000040000080100000000000000200000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     2865,
+     3355
+    ],
+    [
+     2866,
+     3167
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 5,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000000000000010420000088010000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     3114,
+     3318
+    ],
+    [
+     3115,
+     3456
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 8,
+   "root_tilt_iters": 8,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     8,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 6,
+   "syndrome_hex": "0000000000000000000000000000000000000000040000080100000000000100000000000000000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     2039,
+     2503
+    ],
+    [
+     2040,
+     2355
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 7,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000100000202404001000000000000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     2586,
+     2755
+    ],
+    [
+     2596,
+     2943
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 8,
+   "root_tilt_iters": 8,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     8,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 8,
+   "syndrome_hex": "0000000000000000000000000000002080001000200000000000000000000000000000000000000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     1600,
+     1639
+    ],
+    [
+     1606,
+     1662
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 9,
+   "syndrome_hex": "0000000000000000000000000000000000000000000000000000000820000000080001000000000000000000",
+   "observable_hex": "34",
+   "certified_clean_leaders": [
+    [
+     2731,
+     2813
+    ],
+    [
+     2743,
+     2857
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 13,
+   "root_tilt_iters": 13,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     13,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 10,
+   "syndrome_hex": "0000000040000080901000400000000000000000000000000000000000000000000000000000000000000000",
+   "observable_hex": "00",
+   "certified_clean_leaders": [
+    [
+     512,
+     670
+    ],
+    [
+     522,
+     872
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 8,
+   "root_tilt_iters": 8,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     8,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  },
+  {
+   "shot": 11,
+   "syndrome_hex": "0000000000000000000000000000000000000080000000210000000000200000000000000000000000000000",
+   "observable_hex": "34",
+   "certified_clean_leaders": [
+    [
+     2017,
+     2489
+    ],
+    [
+     2018,
+     2311
+    ]
+   ],
+   "background_faults": [],
+   "root_beam_iters": 19,
+   "root_tilt_iters": 19,
+   "beam_pin": null,
+   "pin_hits": null,
+   "beam_valid": true,
+   "beam_trace": [
+    [
+     -1,
+     -1,
+     -1,
+     19,
+     15680,
+     1,
+     0,
+     0
+    ]
+   ],
+   "beam_correct": true,
+   "tilt_valid": true,
+   "tilt_correct": true,
+   "tilt_eligible": [],
+   "offset_gap": null,
+   "probes": {}
+  }
+ ]
+}

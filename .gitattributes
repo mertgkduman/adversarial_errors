@@ -5,3 +5,4 @@ results/general_beam_performance_suppression/general_runs.csv.gz filter=lfs diff
 results/beam-continuation/** -text
 results/beam-continuation/**/*.csv whitespace=cr-at-eol
 results/degeneracy-size/degeneracy-channel.pdf binary
+results/intervention-symmetry/intervention-study.pdf binary

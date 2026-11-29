@@ -1,0 +1,1 @@
+Study how operational score selection, intervention orientation and finite-time response relate to exact within-class physical ties. Use code-capacity X noise to compare to the existing Beam and PriorTilt campaign. At k=0 every syndrome-valid correction recovers the logical state.

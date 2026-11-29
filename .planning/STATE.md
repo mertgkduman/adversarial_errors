@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-27 — Completed Phase 09 on the degeneracy probability surface by code size.
+Last activity: 2026-11-29 — Completed Phase 10 on decoder interventions, score directions and finite-horizon response.
 
 Progress: [██████░░░░] 67%
 
