@@ -1,0 +1,53 @@
+{
+  "seed": 1213,
+  "rates": [
+    0.02,
+    0.06,
+    0.1
+  ],
+  "max_n": 18,
+  "alphabet_cap": 262144,
+  "spa_sweeps": 50,
+  "codes": [
+    "bell",
+    "cube",
+    "toric",
+    "toric-state",
+    "color",
+    "hgp3",
+    "bb18"
+  ],
+  "survey_commit": "0221ba3afd7035e8e50ab041b9b4d7df30d02ce7",
+  "matrix_hashes": {
+    "bell": "d67e6c01d7e6ef171c36424d4249707497e9bc17d467bdae6b95412efd238350",
+    "cube": "55f8101af6ce41db9dc6845575cb223a57adc7c6ed10735cf8a44fd048e87555",
+    "toric": "beac26100cbbdaf704aa22cc633b3d6df66b1808d54a2b576e53b2c0af7e5e45",
+    "toric-state": "977bffe9488c3217fa8ee1e90a9b7bb846903bcbdb4e6054a468fb529cb30e64",
+    "color": "df6707f12b50ee601604f8717cc91a8c7adfda4ac9c32bb73abeadaf11ef0fe6",
+    "hgp3": "4208b3d49faca4c521f2e1a3b4c135ed83c8a77181f8f99dbfd4c3ee86053c69",
+    "bb18": "fc977f0308f0018be725fc786dd6a0f2737c84c85f38a5a723ab08f63253ffbc"
+  },
+  "class_map_tie": "exact integer BSC weight spectrum; lex packed label",
+  "confidence_gates": [
+    0.9,
+    0.99
+  ],
+  "severity_bins": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    "infinity"
+  ],
+  "syndrome_counts": {
+    "bell": 64,
+    "cube": 128,
+    "toric": 256,
+    "toric-state": 1024,
+    "color": 8,
+    "hgp3": 32,
+    "bb18": 128
+  }
+}

@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Degeneracy research phases 04–12 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-30T00:22:26.972556+00:00"
-last_activity: 2026-11-29
-last_activity_desc: Tuned decoder settings and validated failure criteria on held-out syndromes
+stopped_at: Degeneracy research phases 04–13 complete. Release Phase 01 awaits verification.
+last_updated: "2026-11-30T07:50:42.088283+00:00"
+last_activity: 2026-11-30
+last_activity_desc: Verified phase-sector marginal consistency and intervention difficulty
 state_head: fff21dea996257715a444d3b45ad18be40448677
 progress:
-  total_phases: 12
-  completed_phases: 9
-  total_plans: 11
-  completed_plans: 11
-  percent: 75
+  total_phases: 13
+  completed_phases: 10
+  total_plans: 12
+  completed_plans: 12
+  percent: 77
 ---
 
 # Project State
@@ -30,11 +30,13 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-29 — Completed Phase 12 on tuned decoder failure and held-out criterion rankings.
+Last activity: 2026-11-30 — Completed Phase 13 on phase-sector marginal consistency and decoding interventions.
 
-Progress: [███████░░░] 75%
+Progress: [███████░░░] 77%
 
 ## Completed Degeneracy Research
+
+Phase 13 validated three product-belief consistency scores, calibrated erasure and balanced-module costs, and tested their relationship to native interventions. [Study](../results/phase-consistency/REPORT.md) · [Verification](phases/13-phase-consistency/13-VERIFICATION.md)
 
 Phase 12 optimized decoder parameters separately for syndrome validity and logical success across nine families. [Report](../results/tuned-cutoff/REPORT.md) · [Tuned settings](../results/tuned-cutoff/refit.csv.gz)
 
@@ -174,5 +176,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Degeneracy research phases 04–12 complete. Release Phase 01 awaits verification.
+Stopped at: Degeneracy research phases 04–13 complete. Release Phase 01 awaits verification.
 Resume file: None

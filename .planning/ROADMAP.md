@@ -172,3 +172,7 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 ### Phase 12: Tune decoders and reassess failure criteria
 
 1/1 plan complete. [Plan](phases/12-tuned-cutoff/12-PLAN.md) · [Results](../results/tuned-cutoff/REPORT.md) · [Verification](phases/12-tuned-cutoff/12-VERIFICATION.md)
+
+### Phase 13. Independent marginal consistency and native intervention difficulty
+
+1/1 plan complete. [Phase plan](phases/13-phase-consistency/13-PLAN.md) · [Research report](../results/phase-consistency/REPORT.md) · [Verification](phases/13-phase-consistency/13-VERIFICATION.md)

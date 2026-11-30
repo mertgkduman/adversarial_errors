@@ -1,0 +1,42 @@
+[
+  {
+    "code": "cube",
+    "gen": 0,
+    "graph": "C4",
+    "automorphisms": 8,
+    "orbits": [
+      4,
+      2
+    ]
+  },
+  {
+    "code": "toric5",
+    "gen": 0,
+    "graph": "C4",
+    "automorphisms": 8,
+    "orbits": [
+      2,
+      4
+    ]
+  },
+  {
+    "code": "bb72",
+    "gen": 0,
+    "graph": "K3,3",
+    "automorphisms": 72,
+    "orbits": [
+      2,
+      18
+    ]
+  },
+  {
+    "code": "bb144",
+    "gen": 0,
+    "graph": "K3,3",
+    "automorphisms": 72,
+    "orbits": [
+      2,
+      18
+    ]
+  }
+]

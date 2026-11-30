@@ -1,0 +1,1322 @@
+[
+  {
+    "code": "toric",
+    "kind": "balanced",
+    "support": [
+      0,
+      3,
+      9,
+      10
+    ],
+    "syndrome": "0f",
+    "p": 0.1,
+    "beam": {
+      "valid": true,
+      "candidate": "0c",
+      "sweeps": 12,
+      "directed_edges": 184,
+      "events": [
+        {
+          "stage": "beam-branch-1",
+          "parent": "initial-bp",
+          "fixed": [
+            [
+              0,
+              0
+            ]
+          ],
+          "status": "valid",
+          "sweeps": 2,
+          "valid": true,
+          "active_edges": 6
+        }
+      ],
+      "wall_ns": 612345226,
+      "modified_coordinate_events": 1,
+      "distinct_modified_coordinates": 1,
+      "repeated_coordinate_events": 0,
+      "stage_count": 1
+    },
+    "bpgd": {
+      "valid": true,
+      "candidate": "03",
+      "sweeps": 10,
+      "directed_edges": 160,
+      "events": [
+        {
+          "stage": 1,
+          "modified": [
+            0
+          ],
+          "bit": 1,
+          "applied": true,
+          "signed_clamp_llr": -25
+        }
+      ],
+      "wall_ns": 36075320,
+      "modified_coordinate_events": 1,
+      "distinct_modified_coordinates": 1,
+      "repeated_coordinate_events": 0,
+      "stage_count": 1
+    },
+    "priortilt": {
+      "valid": true,
+      "candidate": "03",
+      "sweeps": 14,
+      "directed_edges": 224,
+      "events": [
+        {
+          "stage": 1,
+          "eligible": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "modified": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "offset": [
+            -1.7577796618689758,
+            -1.7577796618689758,
+            -1.7577796618689758,
+            1.0986122886681098
+          ],
+          "sweeps": 4,
+          "valid": true
+        }
+      ],
+      "wall_ns": 56936151,
+      "modified_coordinate_events": 4,
+      "distinct_modified_coordinates": 4,
+      "repeated_coordinate_events": 0,
+      "stage_count": 1
+    },
+    "relay": {
+      "valid": true,
+      "candidate": "03",
+      "sweeps": 13,
+      "directed_edges": 208,
+      "events": [
+        {
+          "stage": 0,
+          "gamma_nonzero": [],
+          "gamma": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "prior_modified_by_sweep": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "sweeps": 10,
+          "valid": false
+        },
+        {
+          "stage": 1,
+          "gamma_nonzero": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "gamma": [
+            0.3414725278609523,
+            0.4487427891480642,
+            0.4332597325256463,
+            -0.15196380083041994
+          ],
+          "prior_modified_by_sweep": [
+            [],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "sweeps": 3,
+          "valid": true
+        }
+      ],
+      "wall_ns": 26099288,
+      "modified_coordinate_events": 8,
+      "distinct_modified_coordinates": 4,
+      "repeated_coordinate_events": 4,
+      "stage_count": 2
+    }
+  },
+  {
+    "code": "bb72",
+    "kind": "balanced",
+    "support": [
+      3,
+      24,
+      30,
+      40,
+      41,
+      54
+    ],
+    "syndrome": "ff01",
+    "p": 0.1,
+    "beam": {
+      "valid": true,
+      "candidate": "38",
+      "sweeps": 12,
+      "directed_edges": 420,
+      "events": [
+        {
+          "stage": "beam-branch-1",
+          "parent": "initial-bp",
+          "fixed": [
+            [
+              0,
+              0
+            ]
+          ],
+          "status": "valid",
+          "sweeps": 2,
+          "valid": true,
+          "active_edges": 15
+        }
+      ],
+      "wall_ns": 639975,
+      "modified_coordinate_events": 1,
+      "distinct_modified_coordinates": 1,
+      "repeated_coordinate_events": 0,
+      "stage_count": 1
+    },
+    "bpgd": {
+      "valid": false,
+      "candidate": null,
+      "sweeps": 30,
+      "directed_edges": 1080,
+      "events": [
+        {
+          "stage": 1,
+          "modified": [
+            0
+          ],
+          "bit": 1,
+          "applied": true,
+          "signed_clamp_llr": -25
+        },
+        {
+          "stage": 2,
+          "modified": [
+            1
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 3,
+          "modified": [
+            2
+          ],
+          "bit": 1,
+          "applied": true,
+          "signed_clamp_llr": -25
+        },
+        {
+          "stage": 4,
+          "modified": [
+            3
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 5,
+          "modified": [
+            4
+          ],
+          "bit": 1,
+          "applied": true,
+          "signed_clamp_llr": -25
+        },
+        {
+          "stage": 6,
+          "modified": [
+            5
+          ],
+          "bit": 0,
+          "applied": false,
+          "signed_clamp_llr": 25
+        }
+      ],
+      "wall_ns": 484608,
+      "modified_coordinate_events": 5,
+      "distinct_modified_coordinates": 5,
+      "repeated_coordinate_events": 0,
+      "stage_count": 6
+    },
+    "priortilt": {
+      "valid": false,
+      "candidate": "00",
+      "sweeps": 50,
+      "directed_edges": 1800,
+      "events": [
+        {
+          "stage": 1,
+          "eligible": [],
+          "modified": [],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 2,
+          "eligible": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "modified": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "offset": [
+            -28799.461980061293,
+            35999.327475076614,
+            -28799.461980061293,
+            -28799.461980061293,
+            -28799.461980061293,
+            35999.327475076614
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 3,
+          "eligible": [],
+          "modified": [],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 4,
+          "eligible": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "modified": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "offset": [
+            -27659003.285650868,
+            -28592105.853804853,
+            -27659003.285650864,
+            -27659003.285650864,
+            -27659003.285650864,
+            -28592105.853804845
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 5,
+          "eligible": [],
+          "modified": [],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 6,
+          "eligible": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "modified": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "offset": [
+            -22748478446.09632,
+            -22705182486.933975,
+            -22748478446.09632,
+            -22748478446.09632,
+            -22748478446.09632,
+            -22705182486.933975
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 7,
+          "eligible": [],
+          "modified": [],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 8,
+          "eligible": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "modified": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "offset": [
+            -18477563318283.0,
+            23097233166257.227,
+            -18477563318283.0,
+            -18477563318282.992,
+            -18477563318282.992,
+            -18479572250788.125
+          ],
+          "sweeps": 5,
+          "valid": false
+        }
+      ],
+      "wall_ns": 1812840,
+      "modified_coordinate_events": 24,
+      "distinct_modified_coordinates": 6,
+      "repeated_coordinate_events": 18,
+      "stage_count": 8
+    },
+    "relay": {
+      "valid": true,
+      "candidate": "38",
+      "sweeps": 11,
+      "directed_edges": 396,
+      "events": [
+        {
+          "stage": 0,
+          "gamma_nonzero": [],
+          "gamma": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "prior_modified_by_sweep": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "sweeps": 10,
+          "valid": false
+        },
+        {
+          "stage": 1,
+          "gamma_nonzero": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "gamma": [
+            0.3414725278609523,
+            0.4487427891480642,
+            0.4332597325256463,
+            -0.15196380083041994,
+            -0.14154263465022704,
+            -0.22327374834716265
+          ],
+          "prior_modified_by_sweep": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "sweeps": 1,
+          "valid": true
+        }
+      ],
+      "wall_ns": 943107,
+      "modified_coordinate_events": 6,
+      "distinct_modified_coordinates": 6,
+      "repeated_coordinate_events": 0,
+      "stage_count": 2
+    }
+  },
+  {
+    "code": "toric",
+    "kind": "natural",
+    "support": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "syndrome": "0600",
+    "p": 0.06,
+    "beam": {
+      "valid": true,
+      "candidate": "020000",
+      "sweeps": 1,
+      "directed_edges": 72,
+      "events": [],
+      "wall_ns": 363026,
+      "modified_coordinate_events": 0,
+      "distinct_modified_coordinates": 0,
+      "repeated_coordinate_events": 0,
+      "stage_count": 0
+    },
+    "bpgd": {
+      "valid": true,
+      "candidate": "020000",
+      "sweeps": 5,
+      "directed_edges": 360,
+      "events": [],
+      "wall_ns": 433701,
+      "modified_coordinate_events": 0,
+      "distinct_modified_coordinates": 0,
+      "repeated_coordinate_events": 0,
+      "stage_count": 0
+    },
+    "priortilt": {
+      "valid": true,
+      "candidate": "020000",
+      "sweeps": 1,
+      "directed_edges": 72,
+      "events": [],
+      "wall_ns": 1580286,
+      "modified_coordinate_events": 0,
+      "distinct_modified_coordinates": 0,
+      "repeated_coordinate_events": 0,
+      "stage_count": 0
+    },
+    "relay": {
+      "valid": true,
+      "candidate": "020000",
+      "sweeps": 1,
+      "directed_edges": 72,
+      "events": [
+        {
+          "stage": 0,
+          "gamma_nonzero": [],
+          "gamma": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "prior_modified_by_sweep": [
+            []
+          ],
+          "sweeps": 1,
+          "valid": true
+        }
+      ],
+      "wall_ns": 1734569,
+      "modified_coordinate_events": 0,
+      "distinct_modified_coordinates": 0,
+      "repeated_coordinate_events": 0,
+      "stage_count": 1
+    }
+  },
+  {
+    "code": "cube",
+    "kind": "natural",
+    "support": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "syndrome": "12",
+    "p": 0.06,
+    "beam": {
+      "valid": true,
+      "candidate": "1001",
+      "sweeps": 11,
+      "directed_edges": 524,
+      "events": [
+        {
+          "stage": "beam-branch-1",
+          "parent": "initial-bp",
+          "fixed": [
+            [
+              0,
+              0
+            ]
+          ],
+          "status": "valid",
+          "sweeps": 1,
+          "valid": true,
+          "active_edges": 22
+        }
+      ],
+      "wall_ns": 790677,
+      "modified_coordinate_events": 1,
+      "distinct_modified_coordinates": 1,
+      "repeated_coordinate_events": 0,
+      "stage_count": 1
+    },
+    "bpgd": {
+      "valid": false,
+      "candidate": null,
+      "sweeps": 40,
+      "directed_edges": 1920,
+      "events": [
+        {
+          "stage": 1,
+          "modified": [
+            5
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 2,
+          "modified": [
+            1
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 3,
+          "modified": [
+            6
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 4,
+          "modified": [
+            9
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 5,
+          "modified": [
+            11
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 6,
+          "modified": [
+            10
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 7,
+          "modified": [
+            7
+          ],
+          "bit": 0,
+          "applied": true,
+          "signed_clamp_llr": 25
+        },
+        {
+          "stage": 8,
+          "modified": [
+            3
+          ],
+          "bit": 0,
+          "applied": false,
+          "signed_clamp_llr": 25
+        }
+      ],
+      "wall_ns": 870446,
+      "modified_coordinate_events": 7,
+      "distinct_modified_coordinates": 7,
+      "repeated_coordinate_events": 0,
+      "stage_count": 8
+    },
+    "priortilt": {
+      "valid": false,
+      "candidate": "0000",
+      "sweeps": 50,
+      "directed_edges": 2400,
+      "events": [
+        {
+          "stage": 1,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -4.4024565008671175,
+            0.0,
+            -4.4024565008671175,
+            0.0,
+            -4.4024565008671175,
+            0.0,
+            0.0,
+            0.0,
+            -4.4024565008671175,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 2,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -5.723193451127253,
+            0.0,
+            -5.723193451127253,
+            0.0,
+            -5.723193451127253,
+            0.0,
+            0.0,
+            0.0,
+            -5.723193451127253,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 3,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -2.7295230305376146,
+            0.0,
+            -2.7295230305376146,
+            0.0,
+            -2.7295230305376146,
+            0.0,
+            0.0,
+            0.0,
+            -2.7295230305376146,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 4,
+          "eligible": [],
+          "modified": [],
+          "offset": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 5,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -4.84270215095383,
+            0.0,
+            -4.84270215095383,
+            0.0,
+            -4.84270215095383,
+            0.0,
+            0.0,
+            0.0,
+            -4.84270215095383,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 6,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -5.6351443211099115,
+            0.0,
+            -5.6351443211099115,
+            0.0,
+            -5.635144321109912,
+            0.0,
+            0.0,
+            0.0,
+            -5.635144321109912,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 7,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -4.208748414828967,
+            0.0,
+            -4.208748414828967,
+            0.0,
+            -4.208748414828966,
+            0.0,
+            0.0,
+            0.0,
+            -4.208748414828966,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        },
+        {
+          "stage": 8,
+          "eligible": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "modified": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "offset": [
+            -4.363714883659491,
+            0.0,
+            -4.363714883659491,
+            0.0,
+            -4.363714883659491,
+            0.0,
+            0.0,
+            0.0,
+            -4.363714883659491,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sweeps": 5,
+          "valid": false
+        }
+      ],
+      "wall_ns": 3125972,
+      "modified_coordinate_events": 28,
+      "distinct_modified_coordinates": 4,
+      "repeated_coordinate_events": 24,
+      "stage_count": 8
+    },
+    "relay": {
+      "valid": true,
+      "candidate": "0500",
+      "sweeps": 15,
+      "directed_edges": 720,
+      "events": [
+        {
+          "stage": 0,
+          "gamma_nonzero": [],
+          "gamma": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "prior_modified_by_sweep": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "sweeps": 10,
+          "valid": false
+        },
+        {
+          "stage": 1,
+          "gamma_nonzero": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "gamma": [
+            0.3414725278609523,
+            0.4487427891480642,
+            0.4332597325256463,
+            -0.15196380083041994,
+            -0.14154263465022704,
+            -0.22327374834716265,
+            0.4602696162688872,
+            0.10702374029369832,
+            0.6002544504130861,
+            -0.04116944786159896,
+            -0.23920960161247004,
+            -0.16492352341618624
+          ],
+          "prior_modified_by_sweep": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "sweeps": 5,
+          "valid": true
+        }
+      ],
+      "wall_ns": 1212294,
+      "modified_coordinate_events": 58,
+      "distinct_modified_coordinates": 12,
+      "repeated_coordinate_events": 46,
+      "stage_count": 2
+    }
+  },
+  {
+    "code": "toric",
+    "kind": "balanced-full-asced",
+    "support": [
+      0,
+      3,
+      9,
+      10
+    ],
+    "syndrome": "1b0000",
+    "p": 0.1,
+    "asced": {
+      "valid": true,
+      "candidate": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        {
+          "path": [
+            0,
+            0
+          ],
+          "virtual_constraints": [
+            {
+              "role": "x",
+              "support": [
+                0,
+                3
+              ],
+              "bit": 0
+            },
+            {
+              "role": "z",
+              "support": [
+                0,
+                1
+              ],
+              "bit": 0
+            }
+          ],
+          "sweeps": 1,
+          "valid": true,
+          "extended_valid": true
+        },
+        {
+          "path": [
+            0,
+            1
+          ],
+          "virtual_constraints": [
+            {
+              "role": "x",
+              "support": [
+                0,
+                3
+              ],
+              "bit": 1
+            },
+            {
+              "role": "z",
+              "support": [
+                0,
+                1
+              ],
+              "bit": 0
+            }
+          ],
+          "sweeps": 20,
+          "valid": false,
+          "extended_valid": false
+        },
+        {
+          "path": [
+            0,
+            2
+          ],
+          "virtual_constraints": [
+            {
+              "role": "x",
+              "support": [
+                0,
+                3
+              ],
+              "bit": 0
+            },
+            {
+              "role": "z",
+              "support": [
+                0,
+                1
+              ],
+              "bit": 1
+            }
+          ],
+          "sweeps": 20,
+          "valid": true,
+          "extended_valid": false
+        },
+        {
+          "path": [
+            0,
+            3
+          ],
+          "virtual_constraints": [
+            {
+              "role": "x",
+              "support": [
+                0,
+                3
+              ],
+              "bit": 1
+            },
+            {
+              "role": "z",
+              "support": [
+                0,
+                1
+              ],
+              "bit": 1
+            }
+          ],
+          "sweeps": 20,
+          "valid": false,
+          "extended_valid": false
+        }
+      ],
+      "sweeps": 61,
+      "directed_edges": 9272,
+      "wall_ns": 63610308,
+      "modified_coordinate_events": 0,
+      "distinct_modified_coordinates": 0,
+      "repeated_coordinate_events": 0,
+      "stage_count": 4
+    }
+  }
+]

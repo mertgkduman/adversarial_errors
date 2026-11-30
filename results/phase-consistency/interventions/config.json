@@ -1,0 +1,19 @@
+{
+  "p0": 0.1,
+  "seed": 813801,
+  "root_sweeps": 10,
+  "branch_horizon": 20,
+  "horizons": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "physical": "phase",
+  "H": "HX",
+  "stabilizer": "HZ",
+  "known_zero": "eliminated",
+  "scores": "beam abs(sum over root) vs PriorTilt signed sum and eligibility sum < 2*prior",
+  "random_seeds": 4
+}

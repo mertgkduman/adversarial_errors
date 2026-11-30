@@ -1,0 +1,13 @@
+code,case,module,A,covariance_response,first_nonzero_field_round,covered,first_valid,later_loss,final_valid
+toric5,concentrated,0,3.0,2.25,1,True,2,False,True
+toric5,concentrated,1,0.0,0.0,,False,,False,False
+toric5,concentrated,global,,2.25,1,False,,False,False
+toric5,covered,0,2.1213203435596424,1.1249999999999998,1,True,2,False,True
+toric5,covered,1,2.1213203435596424,1.1249999999999998,1,True,2,False,True
+toric5,covered,global,,2.2499999999999996,1,True,2,False,True
+bb144,concentrated,0,3.0,2.25,1,True,,False,False
+bb144,concentrated,1,0.0,0.0,,False,,False,False
+bb144,concentrated,global,,2.25,1,False,,False,False
+bb144,covered,0,2.1213203435596424,1.1249999999999998,1,True,,False,False
+bb144,covered,1,2.1213203435596424,1.1249999999999998,1,True,,False,False
+bb144,covered,global,,2.2499999999999996,1,True,,False,False

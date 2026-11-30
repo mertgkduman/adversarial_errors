@@ -1,0 +1,3 @@
+# Independent marginal consistency and native intervention difficulty
+
+Validated syndrome and MAP-class product acceptance in the phase sector, including exact erasure ranks, balanced-module gauge dynamics, stable numerical tails and graph-disjoint packing. Compared the five intervention decoders under their own rules and under paired score and action controls. Exact natural syndrome weighting, logical-risk gates, capped work and grouped transfer distinguish several predictive associations from two direct counterexamples to monotonicity and homogeneity. [Study](../../../results/phase-consistency/REPORT.md) · [Reproduction](../../../results/phase-consistency/MANIFEST.md)

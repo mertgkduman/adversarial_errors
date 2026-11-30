@@ -8,3 +8,5 @@ results/degeneracy-size/degeneracy-channel.pdf binary
 results/intervention-symmetry/intervention-study.pdf binary
 results/degeneracy-cutoff/degeneracy-cutoff.pdf binary
 results/tuned-cutoff/tuned-cutoff.pdf binary
+results/phase-consistency/phase-consistency.pdf binary
+results/phase-consistency/**/*.csv whitespace=cr-at-eol

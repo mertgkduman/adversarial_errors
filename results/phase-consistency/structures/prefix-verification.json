@@ -1,0 +1,40 @@
+[
+  {
+    "code": "toric5",
+    "smaller": 1,
+    "larger": 2,
+    "trajectories": 64,
+    "updates": 12,
+    "llr_prefix_identical": true
+  },
+  {
+    "code": "toric5",
+    "smaller": 2,
+    "larger": 4,
+    "trajectories": 64,
+    "updates": 12,
+    "llr_prefix_identical": true
+  },
+  {
+    "code": "bb144",
+    "smaller": 1,
+    "larger": 2,
+    "trajectories": 64,
+    "updates": 12,
+    "llr_prefix_identical": true
+  },
+  {
+    "code": "bb144",
+    "smaller": 2,
+    "larger": 4,
+    "trajectories": 64,
+    "updates": 12,
+    "llr_prefix_identical": true
+  },
+  {
+    "code": "bb144",
+    "uncontrolled_formula": "-2 lambda (-2)^t",
+    "iterations": 9,
+    "verified": true
+  }
+]

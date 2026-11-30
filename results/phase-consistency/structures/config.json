@@ -1,0 +1,13 @@
+{
+  "seed": 131318,
+  "syndrome": "HX",
+  "stabilizers": "HZ",
+  "p0": 0.1,
+  "support_random_samples": 60,
+  "maximum_packed_modules": 8,
+  "ideal_iterations": 7,
+  "bias_iterations": 9,
+  "amplitude": "delta=lambda/4",
+  "syndrome_sweep": "all balanced patterns for first two greedily packed generators",
+  "cpu_threads": 1
+}

@@ -1,0 +1,641 @@
+{
+  "p": 0.1,
+  "seed": 130193,
+  "random_seeds": 16,
+  "orbit": "number of internal edges in a balanced half, up to complement",
+  "cap_M": 4,
+  "groups": [
+    {
+      "code": "toric5",
+      "M": 1,
+      "w": 4,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26
+      ],
+      "rank": 3,
+      "nu": 1,
+      "phase_logicals": 0,
+      "s": "0f"
+    },
+    {
+      "code": "toric5",
+      "M": 2,
+      "w": 4,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26,
+        2,
+        7,
+        27,
+        28
+      ],
+      "rank": 6,
+      "nu": 2,
+      "phase_logicals": 0,
+      "s": "ff"
+    },
+    {
+      "code": "toric5",
+      "M": 3,
+      "w": 4,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2,
+        10
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26,
+        2,
+        7,
+        27,
+        28,
+        10,
+        15,
+        35,
+        36
+      ],
+      "rank": 9,
+      "nu": 3,
+      "phase_logicals": 0,
+      "s": "ff0f"
+    },
+    {
+      "code": "toric5",
+      "M": 4,
+      "w": 4,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2,
+        10,
+        12
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26,
+        2,
+        7,
+        27,
+        28,
+        10,
+        15,
+        35,
+        36,
+        12,
+        17,
+        37,
+        38
+      ],
+      "rank": 12,
+      "nu": 4,
+      "phase_logicals": 0,
+      "s": "ffff"
+    },
+    {
+      "code": "toric5",
+      "M": 1,
+      "w": 4,
+      "orbit_internal_edges": 1,
+      "generator_rows": [
+        0
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26
+      ],
+      "rank": 3,
+      "nu": 1,
+      "phase_logicals": 0,
+      "s": "06"
+    },
+    {
+      "code": "toric5",
+      "M": 2,
+      "w": 4,
+      "orbit_internal_edges": 1,
+      "generator_rows": [
+        0,
+        2
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26,
+        2,
+        7,
+        27,
+        28
+      ],
+      "rank": 6,
+      "nu": 2,
+      "phase_logicals": 0,
+      "s": "5a"
+    },
+    {
+      "code": "toric5",
+      "M": 3,
+      "w": 4,
+      "orbit_internal_edges": 1,
+      "generator_rows": [
+        0,
+        2,
+        10
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26,
+        2,
+        7,
+        27,
+        28,
+        10,
+        15,
+        35,
+        36
+      ],
+      "rank": 9,
+      "nu": 3,
+      "phase_logicals": 0,
+      "s": "5a06"
+    },
+    {
+      "code": "toric5",
+      "M": 4,
+      "w": 4,
+      "orbit_internal_edges": 1,
+      "generator_rows": [
+        0,
+        2,
+        10,
+        12
+      ],
+      "support": [
+        0,
+        5,
+        25,
+        26,
+        2,
+        7,
+        27,
+        28,
+        10,
+        15,
+        35,
+        36,
+        12,
+        17,
+        37,
+        38
+      ],
+      "rank": 12,
+      "nu": 4,
+      "phase_logicals": 0,
+      "s": "5a5a"
+    },
+    {
+      "code": "bb72",
+      "M": 1,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0
+      ],
+      "support": [
+        3,
+        24,
+        30,
+        40,
+        41,
+        54
+      ],
+      "rank": 5,
+      "nu": 1,
+      "phase_logicals": 0,
+      "s": "ff01"
+    },
+    {
+      "code": "bb72",
+      "M": 2,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2
+      ],
+      "support": [
+        3,
+        24,
+        30,
+        40,
+        41,
+        54,
+        5,
+        26,
+        32,
+        36,
+        37,
+        56
+      ],
+      "rank": 10,
+      "nu": 2,
+      "phase_logicals": 0,
+      "s": "ffff03"
+    },
+    {
+      "code": "bb72",
+      "M": 3,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2,
+        4
+      ],
+      "support": [
+        3,
+        24,
+        30,
+        40,
+        41,
+        54,
+        5,
+        26,
+        32,
+        36,
+        37,
+        56,
+        1,
+        28,
+        34,
+        38,
+        39,
+        58
+      ],
+      "rank": 15,
+      "nu": 3,
+      "phase_logicals": 0,
+      "s": "ffffff07"
+    },
+    {
+      "code": "bb72",
+      "M": 1,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0
+      ],
+      "support": [
+        3,
+        24,
+        30,
+        40,
+        41,
+        54
+      ],
+      "rank": 5,
+      "nu": 1,
+      "phase_logicals": 0,
+      "s": "d600"
+    },
+    {
+      "code": "bb72",
+      "M": 2,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0,
+        2
+      ],
+      "support": [
+        3,
+        24,
+        30,
+        40,
+        41,
+        54,
+        5,
+        26,
+        32,
+        36,
+        37,
+        56
+      ],
+      "rank": 10,
+      "nu": 2,
+      "phase_logicals": 0,
+      "s": "3a6b01"
+    },
+    {
+      "code": "bb72",
+      "M": 3,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0,
+        2,
+        4
+      ],
+      "support": [
+        3,
+        24,
+        30,
+        40,
+        41,
+        54,
+        5,
+        26,
+        32,
+        36,
+        37,
+        56,
+        1,
+        28,
+        34,
+        38,
+        39,
+        58
+      ],
+      "rank": 15,
+      "nu": 3,
+      "phase_logicals": 0,
+      "s": "d571b502"
+    },
+    {
+      "code": "bb144",
+      "M": 1,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126
+      ],
+      "rank": 5,
+      "nu": 1,
+      "phase_logicals": 0,
+      "s": "ff01"
+    },
+    {
+      "code": "bb144",
+      "M": 2,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126,
+        5,
+        62,
+        68,
+        72,
+        73,
+        128
+      ],
+      "rank": 10,
+      "nu": 2,
+      "phase_logicals": 0,
+      "s": "ffff03"
+    },
+    {
+      "code": "bb144",
+      "M": 3,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2,
+        4
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126,
+        5,
+        62,
+        68,
+        72,
+        73,
+        128,
+        1,
+        64,
+        70,
+        74,
+        75,
+        130
+      ],
+      "rank": 15,
+      "nu": 3,
+      "phase_logicals": 0,
+      "s": "ffffff07"
+    },
+    {
+      "code": "bb144",
+      "M": 4,
+      "w": 6,
+      "orbit_internal_edges": 0,
+      "generator_rows": [
+        0,
+        2,
+        4,
+        36
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126,
+        5,
+        62,
+        68,
+        72,
+        73,
+        128,
+        1,
+        64,
+        70,
+        74,
+        75,
+        130,
+        24,
+        30,
+        39,
+        90,
+        112,
+        113
+      ],
+      "rank": 20,
+      "nu": 4,
+      "phase_logicals": 0,
+      "s": "ffffffff0f"
+    },
+    {
+      "code": "bb144",
+      "M": 1,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126
+      ],
+      "rank": 5,
+      "nu": 1,
+      "phase_logicals": 0,
+      "s": "d600"
+    },
+    {
+      "code": "bb144",
+      "M": 2,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0,
+        2
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126,
+        5,
+        62,
+        68,
+        72,
+        73,
+        128
+      ],
+      "rank": 10,
+      "nu": 2,
+      "phase_logicals": 0,
+      "s": "3a6b01"
+    },
+    {
+      "code": "bb144",
+      "M": 3,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0,
+        2,
+        4
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126,
+        5,
+        62,
+        68,
+        72,
+        73,
+        128,
+        1,
+        64,
+        70,
+        74,
+        75,
+        130
+      ],
+      "rank": 15,
+      "nu": 3,
+      "phase_logicals": 0,
+      "s": "d571b502"
+    },
+    {
+      "code": "bb144",
+      "M": 4,
+      "w": 6,
+      "orbit_internal_edges": 2,
+      "generator_rows": [
+        0,
+        2,
+        4,
+        36
+      ],
+      "support": [
+        3,
+        60,
+        66,
+        76,
+        77,
+        126,
+        5,
+        62,
+        68,
+        72,
+        73,
+        128,
+        1,
+        64,
+        70,
+        74,
+        75,
+        130,
+        24,
+        30,
+        39,
+        90,
+        112,
+        113
+      ],
+      "rank": 20,
+      "nu": 4,
+      "phase_logicals": 0,
+      "s": "159fe36a05"
+    }
+  ]
+}

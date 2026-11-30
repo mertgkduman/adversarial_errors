@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "counts": {
+    "exact_metric_syndromes": 4920,
+    "sampled_exact_toric4_records": 384,
+    "native_seed_outcomes": 82080,
+    "natural_records": 6840,
+    "erasure_supports": 584,
+    "module_levels": 28,
+    "coupled_levels": 30,
+    "intervention_module_cases": 184,
+    "gate_selected_syndrome_records": 7999,
+    "evaluation_instances": 41040,
+    "packed_native_runs": 770,
+    "packed_asced_prefixes": 22,
+    "evaluated_raw_orbit_set_rows": 120
+  },
+  "beam_stopping_reasons": {
+    "initial_bp_converged": 2311,
+    "solution_limit": 3316,
+    "round_limit": 1213
+  },
+  "code_audit": {
+    "bell": {
+      "exact_syndromes": 192,
+      "syndrome_mass_by_p": {
+        "0.02": 1.0000000000000007,
+        "0.06": 0.9999999999999997,
+        "0.1": 1.0000000000000007
+      },
+      "natural_records": 192,
+      "gate_counts": {
+        "selected_gate_0.9": 192,
+        "selected_gate_0.99": 192
+      }
+    },
+    "cube": {
+      "exact_syndromes": 384,
+      "syndrome_mass_by_p": {
+        "0.02": 1.0000000000000018,
+        "0.06": 1.0000000000000009,
+        "0.1": 0.9999999999999992
+      },
+      "natural_records": 384,
+      "gate_counts": {
+        "selected_gate_0.9": 384,
+        "selected_gate_0.99": 384
+      }
+    },
+    "toric-state": {
+      "exact_syndromes": 3072,
+      "syndrome_mass_by_p": {
+        "0.02": 0.9999999999999932,
+        "0.06": 1.0000000000000016,
+        "0.1": 0.999999999999992
+      },
+      "natural_records": 3072,
+      "gate_counts": {
+        "selected_gate_0.9": 3072,
+        "selected_gate_0.99": 3072
+      }
+    },
+    "toric": {
+      "exact_syndromes": 768,
+      "syndrome_mass_by_p": {
+        "0.02": 1.000000000000001,
+        "0.06": 0.9999999999999929,
+        "0.1": 0.9999999999999974
+      },
+      "natural_records": 768,
+      "gate_counts": {
+        "selected_gate_0.9": 153,
+        "selected_gate_0.99": 3
+      }
+    },
+    "color": {
+      "exact_syndromes": 24,
+      "syndrome_mass_by_p": {
+        "0.02": 1.0,
+        "0.06": 0.9999999999999999,
+        "0.1": 1.0000000000000004
+      },
+      "natural_records": 24,
+      "gate_counts": {
+        "selected_gate_0.9": 10,
+        "selected_gate_0.99": 3
+      }
+    },
+    "hgp3": {
+      "exact_syndromes": 96,
+      "syndrome_mass_by_p": {
+        "0.02": 0.9999999999999991,
+        "0.06": 0.9999999999999997,
+        "0.1": 1.0000000000000009
+      },
+      "natural_records": 96,
+      "gate_counts": {
+        "selected_gate_0.9": 2,
+        "selected_gate_0.99": 1
+      }
+    },
+    "bb18": {
+      "exact_syndromes": 384,
+      "syndrome_mass_by_p": {
+        "0.02": 1.0000000000000002,
+        "0.06": 0.9999999999999981,
+        "0.1": 1.0000000000000027
+      },
+      "natural_records": 384,
+      "gate_counts": {
+        "selected_gate_0.9": 57,
+        "selected_gate_0.99": 21
+      }
+    },
+    "toric4": {
+      "natural_records": 384,
+      "gate_counts": {
+        "selected_gate_0.9": 270,
+        "selected_gate_0.99": 183
+      }
+    },
+    "bb72": {
+      "natural_records": 768,
+      "gate_counts": {}
+    },
+    "bb144": {
+      "natural_records": 768,
+      "gate_counts": {}
+    }
+  },
+  "independent_toric3_comparisons": 20,
+  "pair_exact_weights": "verified",
+  "repository_test_log": "repository-tests.log"
+}

@@ -1,0 +1,78 @@
+{
+  "perfect_syndrome": true,
+  "sector": "phase; H=HX, G=HZ",
+  "rates": [
+    0.02,
+    0.06,
+    0.1
+  ],
+  "small": [
+    "bell",
+    "cube",
+    "toric-state",
+    "toric",
+    "color",
+    "hgp3",
+    "bb18"
+  ],
+  "sampled": [
+    "toric4",
+    "bb72",
+    "bb144"
+  ],
+  "shots": {
+    "toric4": 128,
+    "bb72": 256,
+    "bb144": 256
+  },
+  "seeds_per_stochastic_policy": 4,
+  "seed": 130193,
+  "bp_sweeps": 50,
+  "bpgd_sweeps_per_round": 5,
+  "bpgd_max_rounds": 9,
+  "beam_initial": 10,
+  "beam_sweeps_per_node": 5,
+  "beam_width": 2,
+  "beam_depth": 4,
+  "beam_max_extra_nodes": 16,
+  "tilt_relay_initial": 10,
+  "tilt_relay_per_round": 5,
+  "tilt_relay_rounds": 8,
+  "asced_paths": 4,
+  "asced_sweeps_per_path": 20,
+  "mc_proposals": 2048,
+  "diagnostic_iteration": 5,
+  "gates": [
+    0,
+    0.9,
+    0.99
+  ],
+  "bin_edges": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "runtime_cap_ms": 10,
+  "work_budgets": [
+    1,
+    5,
+    10,
+    20,
+    40,
+    50,
+    80,
+    90
+  ],
+  "full_trace_per_code_rate": 2,
+  "threads_per_process": 1,
+  "controller_seed": 26112911,
+  "indexed_seed_stride": 1000000,
+  "prior_floor": 1e-12,
+  "relay_g0": 0.0,
+  "relay_low": -0.24,
+  "relay_high": 0.66
+}

@@ -1,0 +1,45 @@
+{
+  "observed_affinity": [
+    45,
+    93
+  ],
+  "gpu": "nvidia-smi -L: No devices found",
+  "disk_free_GiB": 152,
+  "trial": "4 cube syndromes at p=.06",
+  "trial_count": 4,
+  "call_ns": [
+    {
+      "SPA": 143109,
+      "BPGD": 116631,
+      "Beam": 235424,
+      "PriorTilt": 154265,
+      "Relay": 53551,
+      "aSCED": 1301341
+    },
+    {
+      "SPA": 205861,
+      "BPGD": 207897,
+      "Beam": 7704151,
+      "PriorTilt": 359369,
+      "Relay": 314245,
+      "aSCED": 4825097
+    },
+    {
+      "SPA": 413685,
+      "BPGD": 211539,
+      "Beam": 610701,
+      "PriorTilt": 248016,
+      "Relay": 96915,
+      "aSCED": 1468286
+    },
+    {
+      "SPA": 105415,
+      "BPGD": 106688,
+      "Beam": 168095,
+      "PriorTilt": 140538,
+      "Relay": 50142,
+      "aSCED": 1529502
+    }
+  ],
+  "decision": "Use exact small fibers up to n=18 and packed 2^17 toric4 fibers, 128 toric4 and 256 BB IID draws per rate, 2048 product proposals per BB draw, one thread per process; no large-BB Fourier."
+}
