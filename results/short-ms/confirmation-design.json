@@ -1,0 +1,28 @@
+{
+  "start": 100000,
+  "counts": {
+    "bb72": {
+      "6": 8192,
+      "8": 2048,
+      "10": 2048
+    },
+    "bb144": {
+      "6": 8192,
+      "8": 2048,
+      "10": 2048
+    },
+    "hgp450": {
+      "6": 2048,
+      "8": 1024,
+      "10": 512
+    }
+  },
+  "frozen_sha256": "9d9257e9112d698f1f12273881d53427dc25cbf828760539422e5dff2efe4fe8",
+  "purpose": "Independent confirmation, including unseen 8% interpolation, defined after primary analysis. No retuning.",
+  "horizon_diagnostic": [
+    5,
+    10,
+    15,
+    20
+  ]
+}

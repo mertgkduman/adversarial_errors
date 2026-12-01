@@ -1,0 +1,49 @@
+{
+  "code": "bb288",
+  "matrix": "db52e21230a4491b29e35efcd94984336c57a3e8acfcc68d131b9c69180761f7",
+  "p": 10,
+  "cap": 20,
+  "start": 50000,
+  "count": 384,
+  "stream_sha256": "360794291fe8639497f16cda844639895727e0a836ac3fbc55fec6bfdf7ff400",
+  "setting_indices": {
+    "local": 4,
+    "plain_bp4": 0,
+    "plain_sector": 9,
+    "pooled": 4,
+    "leave_out": 4
+  },
+  "baseline_batch_seconds": {
+    "local": 1.5962573401629925,
+    "plain_bp4": 3.4910649731755257,
+    "plain_sector": 0.9894912168383598,
+    "pooled": 1.5962573401629925,
+    "leave_out": 1.5962573401629925
+  },
+  "methods": [
+    "BPGD",
+    "Beam",
+    "Relay",
+    "PriorTilt",
+    "aSCED"
+  ],
+  "rescue_execution_seconds": {
+    "BPGD": 0.40564226917922497,
+    "Beam": 1.7712741047143936,
+    "Relay": 0.1360524296760559,
+    "PriorTilt": 0.1303531639277935,
+    "aSCED": 3.0647844504565
+  },
+  "catalog": {
+    "stress": {
+      "count": 27,
+      "bytes": 29,
+      "sha256": "544a65ee36c8fde0bb004e071b2723d99b378aeb1ca3068e009c69d665b26d3d"
+    },
+    "invalid": {
+      "count": 27,
+      "bytes": 29,
+      "sha256": "544a65ee36c8fde0bb004e071b2723d99b378aeb1ca3068e009c69d665b26d3d"
+    }
+  }
+}

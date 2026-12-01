@@ -14,3 +14,6 @@ results/depol-stress/depolarizing-stress.pdf binary
 results/depol-stress/*.csv whitespace=cr-at-eol
 results/depol-stress/**/*.csv whitespace=cr-at-eol
 results/depol-stress/**/*.idx binary
+results/short-ms/short-minsum-stress.pdf binary
+results/short-ms/**/*.idx binary
+results/short-ms/*.csv whitespace=cr-at-eol

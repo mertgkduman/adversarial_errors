@@ -1,0 +1,513 @@
+{
+  "code": {
+    "id": "bb18",
+    "n": 18,
+    "k": 4,
+    "distance": 4,
+    "family": "exploratory bivariate bicycle",
+    "budget": 10,
+    "matrix_hash": "fc977f0308f0018be725fc786dd6a0f2737c84c85f38a5a723ab08f63253ffbc",
+    "canonical_hash": "b49263ee6b95e96d3d40074ba03ce4a75eafde68ba5d101b790c109a0ba7bc2b",
+    "source": null
+  },
+  "cap": 10,
+  "grid_settings": [
+    {
+      "family": "bp4",
+      "normalization": 1.0,
+      "damping": 0.0
+    },
+    {
+      "family": "bp4",
+      "normalization": 1.0,
+      "damping": 0.25
+    },
+    {
+      "family": "bp4",
+      "normalization": 1.0,
+      "damping": 0.5
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.8,
+      "damping": 0.0
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.8,
+      "damping": 0.25
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.8,
+      "damping": 0.5
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.65,
+      "damping": 0.0
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.65,
+      "damping": 0.25
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.65,
+      "damping": 0.5
+    },
+    {
+      "family": "sector",
+      "normalization": 1.0,
+      "damping": 0.0
+    },
+    {
+      "family": "sector",
+      "normalization": 1.0,
+      "damping": 0.25
+    },
+    {
+      "family": "sector",
+      "normalization": 1.0,
+      "damping": 0.5
+    },
+    {
+      "family": "sector",
+      "normalization": 0.8,
+      "damping": 0.0
+    },
+    {
+      "family": "sector",
+      "normalization": 0.8,
+      "damping": 0.25
+    },
+    {
+      "family": "sector",
+      "normalization": 0.8,
+      "damping": 0.5
+    },
+    {
+      "family": "sector",
+      "normalization": 0.65,
+      "damping": 0.0
+    },
+    {
+      "family": "sector",
+      "normalization": 0.65,
+      "damping": 0.25
+    },
+    {
+      "family": "sector",
+      "normalization": 0.65,
+      "damping": 0.5
+    }
+  ],
+  "rates": [
+    {
+      "p": 2,
+      "count": 384,
+      "stream_sha256": "c8f65c5fca9256d0ca97094229a27128acbaab931e31605675b600ba3152ca01",
+      "grid": [
+        {
+          "invalid": 5,
+          "wrong": 9,
+          "correct": 370,
+          "sweeps": 534,
+          "seconds": 0.012932822108268738
+        },
+        {
+          "invalid": 1,
+          "wrong": 40,
+          "correct": 343,
+          "sweeps": 496,
+          "seconds": 0.007087046280503273
+        },
+        {
+          "invalid": 1,
+          "wrong": 7,
+          "correct": 376,
+          "sweeps": 489,
+          "seconds": 0.0071437060832977295
+        },
+        {
+          "invalid": 1,
+          "wrong": 43,
+          "correct": 340,
+          "sweeps": 532,
+          "seconds": 0.00738937221467495
+        },
+        {
+          "invalid": 1,
+          "wrong": 7,
+          "correct": 376,
+          "sweeps": 492,
+          "seconds": 0.007003301754593849
+        },
+        {
+          "invalid": 1,
+          "wrong": 7,
+          "correct": 376,
+          "sweeps": 456,
+          "seconds": 0.011143071576952934
+        },
+        {
+          "invalid": 1,
+          "wrong": 7,
+          "correct": 376,
+          "sweeps": 570,
+          "seconds": 0.007766077294945717
+        },
+        {
+          "invalid": 1,
+          "wrong": 7,
+          "correct": 376,
+          "sweeps": 508,
+          "seconds": 0.006584910675883293
+        },
+        {
+          "invalid": 4,
+          "wrong": 4,
+          "correct": 376,
+          "sweeps": 471,
+          "seconds": 0.0069615039974451065
+        },
+        {
+          "invalid": 3,
+          "wrong": 11,
+          "correct": 370,
+          "sweeps": 803,
+          "seconds": 0.01013081707060337
+        },
+        {
+          "invalid": 1,
+          "wrong": 11,
+          "correct": 372,
+          "sweeps": 803,
+          "seconds": 0.004948992282152176
+        },
+        {
+          "invalid": 3,
+          "wrong": 11,
+          "correct": 370,
+          "sweeps": 811,
+          "seconds": 0.004566119983792305
+        },
+        {
+          "invalid": 3,
+          "wrong": 11,
+          "correct": 370,
+          "sweeps": 811,
+          "seconds": 0.0047993529587984085
+        },
+        {
+          "invalid": 1,
+          "wrong": 11,
+          "correct": 372,
+          "sweeps": 809,
+          "seconds": 0.0044155362993478775
+        },
+        {
+          "invalid": 3,
+          "wrong": 11,
+          "correct": 370,
+          "sweeps": 811,
+          "seconds": 0.00465119443833828
+        },
+        {
+          "invalid": 3,
+          "wrong": 11,
+          "correct": 370,
+          "sweeps": 827,
+          "seconds": 0.004782551899552345
+        },
+        {
+          "invalid": 3,
+          "wrong": 11,
+          "correct": 370,
+          "sweeps": 835,
+          "seconds": 0.009764580056071281
+        },
+        {
+          "invalid": 10,
+          "wrong": 4,
+          "correct": 370,
+          "sweeps": 867,
+          "seconds": 0.004991540685296059
+        }
+      ]
+    },
+    {
+      "p": 6,
+      "count": 384,
+      "stream_sha256": "911a7e7b4f41dc4efa2ac5f428c34146384fe2427d1f297346d3cfd7212ea48d",
+      "grid": [
+        {
+          "invalid": 38,
+          "wrong": 43,
+          "correct": 303,
+          "sweeps": 1159,
+          "seconds": 0.03270450420677662
+        },
+        {
+          "invalid": 22,
+          "wrong": 48,
+          "correct": 314,
+          "sweeps": 1050,
+          "seconds": 0.027462063357234
+        },
+        {
+          "invalid": 26,
+          "wrong": 38,
+          "correct": 320,
+          "sweeps": 911,
+          "seconds": 0.02997184731066227
+        },
+        {
+          "invalid": 31,
+          "wrong": 42,
+          "correct": 311,
+          "sweeps": 1085,
+          "seconds": 0.03492549620568752
+        },
+        {
+          "invalid": 27,
+          "wrong": 37,
+          "correct": 320,
+          "sweeps": 904,
+          "seconds": 0.03051147237420082
+        },
+        {
+          "invalid": 28,
+          "wrong": 37,
+          "correct": 319,
+          "sweeps": 877,
+          "seconds": 0.029135407879948616
+        },
+        {
+          "invalid": 35,
+          "wrong": 33,
+          "correct": 316,
+          "sweeps": 1014,
+          "seconds": 0.032985441386699677
+        },
+        {
+          "invalid": 36,
+          "wrong": 30,
+          "correct": 318,
+          "sweeps": 965,
+          "seconds": 0.032330479472875595
+        },
+        {
+          "invalid": 45,
+          "wrong": 24,
+          "correct": 315,
+          "sweeps": 939,
+          "seconds": 0.024075716733932495
+        },
+        {
+          "invalid": 40,
+          "wrong": 50,
+          "correct": 294,
+          "sweeps": 1289,
+          "seconds": 0.015157187357544899
+        },
+        {
+          "invalid": 31,
+          "wrong": 52,
+          "correct": 301,
+          "sweeps": 1307,
+          "seconds": 0.008919214829802513
+        },
+        {
+          "invalid": 40,
+          "wrong": 50,
+          "correct": 294,
+          "sweeps": 1351,
+          "seconds": 0.008731797337532043
+        },
+        {
+          "invalid": 40,
+          "wrong": 50,
+          "correct": 294,
+          "sweeps": 1351,
+          "seconds": 0.014006488025188446
+        },
+        {
+          "invalid": 31,
+          "wrong": 52,
+          "correct": 301,
+          "sweeps": 1340,
+          "seconds": 0.015134984627366066
+        },
+        {
+          "invalid": 40,
+          "wrong": 50,
+          "correct": 294,
+          "sweeps": 1351,
+          "seconds": 0.0094249676913023
+        },
+        {
+          "invalid": 40,
+          "wrong": 50,
+          "correct": 294,
+          "sweeps": 1475,
+          "seconds": 0.015574375167489052
+        },
+        {
+          "invalid": 40,
+          "wrong": 50,
+          "correct": 294,
+          "sweeps": 1537,
+          "seconds": 0.012637265026569366
+        },
+        {
+          "invalid": 87,
+          "wrong": 20,
+          "correct": 277,
+          "sweeps": 1785,
+          "seconds": 0.005684526637196541
+        }
+      ]
+    },
+    {
+      "p": 10,
+      "count": 384,
+      "stream_sha256": "55085adf5ffc5a8580bb59ba723765ce12eb9fd5a2334f58cef1c74835d32542",
+      "grid": [
+        {
+          "invalid": 73,
+          "wrong": 50,
+          "correct": 261,
+          "sweeps": 1695,
+          "seconds": 0.05003617703914642
+        },
+        {
+          "invalid": 49,
+          "wrong": 78,
+          "correct": 257,
+          "sweeps": 1514,
+          "seconds": 0.06295870803296566
+        },
+        {
+          "invalid": 51,
+          "wrong": 66,
+          "correct": 267,
+          "sweeps": 1316,
+          "seconds": 0.05026295594871044
+        },
+        {
+          "invalid": 78,
+          "wrong": 51,
+          "correct": 255,
+          "sweeps": 1617,
+          "seconds": 0.0679662935435772
+        },
+        {
+          "invalid": 58,
+          "wrong": 60,
+          "correct": 266,
+          "sweeps": 1394,
+          "seconds": 0.06148156151175499
+        },
+        {
+          "invalid": 70,
+          "wrong": 51,
+          "correct": 263,
+          "sweeps": 1346,
+          "seconds": 0.05072864703834057
+        },
+        {
+          "invalid": 81,
+          "wrong": 41,
+          "correct": 262,
+          "sweeps": 1594,
+          "seconds": 0.06657586805522442
+        },
+        {
+          "invalid": 75,
+          "wrong": 46,
+          "correct": 263,
+          "sweeps": 1523,
+          "seconds": 0.06327810324728489
+        },
+        {
+          "invalid": 93,
+          "wrong": 35,
+          "correct": 256,
+          "sweeps": 1489,
+          "seconds": 0.05560457147657871
+        },
+        {
+          "invalid": 97,
+          "wrong": 69,
+          "correct": 218,
+          "sweeps": 1974,
+          "seconds": 0.02312788926064968
+        },
+        {
+          "invalid": 60,
+          "wrong": 86,
+          "correct": 238,
+          "sweeps": 1735,
+          "seconds": 0.010771669447422028
+        },
+        {
+          "invalid": 83,
+          "wrong": 80,
+          "correct": 221,
+          "sweeps": 1859,
+          "seconds": 0.022408662363886833
+        },
+        {
+          "invalid": 83,
+          "wrong": 80,
+          "correct": 221,
+          "sweeps": 1859,
+          "seconds": 0.011810053139925003
+        },
+        {
+          "invalid": 60,
+          "wrong": 86,
+          "correct": 238,
+          "sweeps": 1828,
+          "seconds": 0.011033255606889725
+        },
+        {
+          "invalid": 83,
+          "wrong": 80,
+          "correct": 221,
+          "sweeps": 1859,
+          "seconds": 0.022123880684375763
+        },
+        {
+          "invalid": 83,
+          "wrong": 80,
+          "correct": 221,
+          "sweeps": 2077,
+          "seconds": 0.011146344244480133
+        },
+        {
+          "invalid": 83,
+          "wrong": 80,
+          "correct": 221,
+          "sweeps": 2186,
+          "seconds": 0.02247517928481102
+        },
+        {
+          "invalid": 158,
+          "wrong": 26,
+          "correct": 200,
+          "sweeps": 2622,
+          "seconds": 0.012077225372195244
+        }
+      ]
+    }
+  ],
+  "winner": 2,
+  "setting": {
+    "family": "bp4",
+    "normalization": 1.0,
+    "damping": 0.5
+  }
+}

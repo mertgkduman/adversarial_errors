@@ -1,0 +1,169 @@
+{
+  "pooled": 4,
+  "grid": [
+    {
+      "family": "bp4",
+      "normalization": 1.0,
+      "damping": 0.0
+    },
+    {
+      "family": "bp4",
+      "normalization": 1.0,
+      "damping": 0.25
+    },
+    {
+      "family": "bp4",
+      "normalization": 1.0,
+      "damping": 0.5
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.8,
+      "damping": 0.0
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.8,
+      "damping": 0.25
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.8,
+      "damping": 0.5
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.65,
+      "damping": 0.0
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.65,
+      "damping": 0.25
+    },
+    {
+      "family": "bp4",
+      "normalization": 0.65,
+      "damping": 0.5
+    },
+    {
+      "family": "sector",
+      "normalization": 1.0,
+      "damping": 0.0
+    },
+    {
+      "family": "sector",
+      "normalization": 1.0,
+      "damping": 0.25
+    },
+    {
+      "family": "sector",
+      "normalization": 1.0,
+      "damping": 0.5
+    },
+    {
+      "family": "sector",
+      "normalization": 0.8,
+      "damping": 0.0
+    },
+    {
+      "family": "sector",
+      "normalization": 0.8,
+      "damping": 0.25
+    },
+    {
+      "family": "sector",
+      "normalization": 0.8,
+      "damping": 0.5
+    },
+    {
+      "family": "sector",
+      "normalization": 0.65,
+      "damping": 0.0
+    },
+    {
+      "family": "sector",
+      "normalization": 0.65,
+      "damping": 0.25
+    },
+    {
+      "family": "sector",
+      "normalization": 0.65,
+      "damping": 0.5
+    }
+  ],
+  "codes": {
+    "color": {
+      "cap": 10,
+      "matrix": "df6707f12b50ee601604f8717cc91a8c7adfda4ac9c32bb73abeadaf11ef0fe6",
+      "local": 2,
+      "leave_out": 4
+    },
+    "bb18": {
+      "cap": 10,
+      "matrix": "fc977f0308f0018be725fc786dd6a0f2737c84c85f38a5a723ab08f63253ffbc",
+      "local": 2,
+      "leave_out": 4
+    },
+    "hgp3": {
+      "cap": 10,
+      "matrix": "4208b3d49faca4c521f2e1a3b4c135ed83c8a77181f8f99dbfd4c3ee86053c69",
+      "local": 1,
+      "leave_out": 4
+    },
+    "bb72": {
+      "cap": 15,
+      "matrix": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02",
+      "local": 4,
+      "leave_out": 4
+    },
+    "bb90": {
+      "cap": 15,
+      "matrix": "df1bbfe8b45ba193b62bb1f9f3b6712844a0407193c675e7df5b3a170b1d3010",
+      "local": 4,
+      "leave_out": 4
+    },
+    "bb108": {
+      "cap": 15,
+      "matrix": "836fdca61795e7ae52607512b12346ce3fbdfc5d8f53ab2700c4bf2919042140",
+      "local": 1,
+      "leave_out": 4
+    },
+    "gb126": {
+      "cap": 15,
+      "matrix": "fda9cc75be234df2b7e3a67536c9856a829faedc5779b5331344f89f982e109c",
+      "local": 4,
+      "leave_out": 4
+    },
+    "bb144": {
+      "cap": 20,
+      "matrix": "96c83f72c43aad7ad1e24782375e7a8e804ce7141ada3c2d7f43a3a7a8883fd8",
+      "local": 4,
+      "leave_out": 4
+    },
+    "gb154": {
+      "cap": 20,
+      "matrix": "464a69b84c4f233c6c36c3160207c4c40b3501128b5dbe15dbe57124a6f9b943",
+      "local": 4,
+      "leave_out": 4
+    },
+    "gb254": {
+      "cap": 20,
+      "matrix": "ab998282a57ed9f84c1f3b663c141df0218698d0e7a021b37f26f421718ad850",
+      "local": 7,
+      "leave_out": 4
+    },
+    "bb288": {
+      "cap": 20,
+      "matrix": "db52e21230a4491b29e35efcd94984336c57a3e8acfcc68d131b9c69180761f7",
+      "local": 4,
+      "leave_out": 4
+    },
+    "hgp450": {
+      "cap": 20,
+      "matrix": "2ded87ac7ac6b7bbabbcbeb88fb526696995809c8d7c862dc7a165f0d80f2851",
+      "local": 4,
+      "leave_out": 4
+    }
+  }
+}

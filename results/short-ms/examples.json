@@ -1,0 +1,38 @@
+[
+  {
+    "code": "color",
+    "p_percent": 6,
+    "syndrome": "111111",
+    "sid": "d9bd6446b3f0552df5f83f3a",
+    "correction": "IIIYIII",
+    "valid_wrong": {
+      "index": 50345,
+      "error": "IIYIIYI"
+    },
+    "correct": {
+      "index": 50118,
+      "error": "IIIYIII"
+    }
+  },
+  {
+    "code": "bb72",
+    "p_percent": 6,
+    "index": 100413,
+    "baseline_outcome": 0,
+    "aSCED_outcome": 2
+  },
+  {
+    "code": "bb144",
+    "p_percent": 6,
+    "index": 100185,
+    "baseline_outcome": 0,
+    "aSCED_outcome": 2
+  },
+  {
+    "code": "hgp450",
+    "p_percent": 6,
+    "index": 100350,
+    "baseline_outcome": 0,
+    "aSCED_outcome": 2
+  }
+]

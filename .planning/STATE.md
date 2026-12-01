@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Degeneracy research phases 04–14 complete. Release Phase 01 awaits verification.
-last_updated: "2026-12-01T06:36:00.571160+00:00"
+stopped_at: Degeneracy research phases 04–15 complete. Release Phase 01 awaits verification.
+last_updated: "2026-12-01T23:38:11.044344+00:00"
 last_activity: 2026-12-01
-last_activity_desc: Verified replayable depolarizing stress channels and intervention rescue
-state_head: f1dcab16f2c7310c4f5c6ec5f1972f8d0690db8a
+last_activity_desc: Verified short min-sum baselines and physical-error stress catalogs
+state_head: 350ee3d965ffcf169d85b9e95f6156b45b0ced28
 progress:
-  total_phases: 14
-  completed_phases: 11
-  total_plans: 13
-  completed_plans: 13
-  percent: 79
+  total_phases: 15
+  completed_phases: 12
+  total_plans: 14
+  completed_plans: 14
+  percent: 80
 ---
 
 # Project State
@@ -30,11 +30,13 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-12-01 — Completed Phase 14 on perfect-syndrome depolarizing stress channels.
+Last activity: 2026-12-01 — Completed Phase 15 on tuned short min-sum baselines and baseline-first rescue.
 
-Progress: [███████░░░] 79%
+Progress: [████████░░] 80%
 
 ## Completed Degeneracy Research
+
+Phase 15 trained short min-sum policies on twelve non-surface codes and tested baseline-first cascades on 54,272 independent primary and confirmation draws. [Report](../results/short-ms/REPORT.md) · [Verification](phases/15-short-minsum-cascade/15-VERIFICATION.md)
 
 Phase 14 screened 53,632 replayable depolarizing or planted draws, tested five interventions and verified ideal-symmetry witnesses. [Report](../results/depol-stress/REPORT.md) · [Verification](phases/14-depolarizing-stress/14-VERIFICATION.md)
 
@@ -178,5 +180,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Degeneracy research phases 04–14 complete. Release Phase 01 awaits verification.
+Stopped at: Degeneracy research phases 04–15 complete. Release Phase 01 awaits verification.
 Resume file: None

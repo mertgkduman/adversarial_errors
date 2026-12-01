@@ -1,0 +1,11 @@
+{
+  "version":"short-ms-v1", "physical_channel":"iid depolarizing, perfect syndrome", "rates_percent":[2,6,10],
+  "codes":["color","bb18","hgp3","bb72","bb90","bb108","gb126","bb144","gb154","gb254","bb288","hgp450"],
+  "families":["bp4","sector"], "normalizations":[1.0,0.8,0.65], "damping":[0.0,0.25,0.5],
+  "sizes":[{"max_n":64,"cap":10,"train":384,"test":1024},{"max_n":128,"cap":15,"train":256,"test":768},{"max_n":200,"cap":20,"train":256,"test":768},{"max_n":300,"cap":20,"train":128,"test":384},{"max_n":450,"cap":20,"train":96,"test":256}],
+  "generator":"depol-stress-v1","root_seed":140231,"train_start":50000,"test_start":50000,"controller_seed":26112911,"controller_seed_index":0,
+  "select":"One setting per code, common across physical rates. Maximize mean training logical success; minimize mean actual summed sweeps; fixed grid order for ties.",
+  "controls":["plain bp4","plain sector","equal-code pooled winner","leave-one-code-out winner"],
+  "seed_rule":"Physical draw uses its own named train or test stream and absolute address. Rescue uses Phase 14 shot_key(test,absolute_address); one paired deployment seed per shot.",
+  "rescue_methods":["BPGD","Beam","Relay","PriorTilt","aSCED"],"process_limit":2
+}

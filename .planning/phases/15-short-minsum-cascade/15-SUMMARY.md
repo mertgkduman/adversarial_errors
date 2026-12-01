@@ -1,0 +1,5 @@
+# Phase 15 results
+
+A single short deterministic flooding min-sum decoder is trained per code on physical logical correctness. The empirical failure catalog includes invalid syndromes and valid errors in a wrong logical class. All five native alternatives inherit any valid baseline candidate and use intervention work only after a syndrome mismatch. A usable deployment API accepts perfect syndrome measurements and public parameters.
+
+Across twelve non-surface code instances, 9,120 training draws and 26,112 primary test draws, joint four-state min-sum won on every training code. The shared normalization .8 and damping .25 was also selected under each leave-one-code-out fit. The empirical physical-error catalog had 3,728 primary members, including 1,331 routed to each rescue. A fresh 28,160-shot confirmation evaluated BB72, Gross144 and HGP450 with an additional 8% physical error rate. [Research report](../../../results/short-ms/short-minsum-stress.pdf) · [Archive guide](../../../results/short-ms/README.md)

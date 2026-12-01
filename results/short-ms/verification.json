@@ -1,0 +1,1339 @@
+{
+  "status": "passed",
+  "checks": {
+    "train_streams": 36,
+    "test_streams": 45,
+    "catalogs": 90,
+    "scalar_probes": 109,
+    "rescue_probes": 374,
+    "valid_bypasses": 360,
+    "cells": 36,
+    "stored_shots": 26112,
+    "confirmation_cells": 9,
+    "confirmation_shots": 28160
+  },
+  "coverage": [
+    {
+      "group": "cells",
+      "code": "color",
+      "p": 2,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          1,
+          2
+        ],
+        "Beam": [
+          1,
+          2
+        ],
+        "Relay": [
+          1
+        ],
+        "PriorTilt": [
+          1,
+          2
+        ],
+        "aSCED": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "color",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          1,
+          2
+        ],
+        "Beam": [
+          1,
+          2
+        ],
+        "Relay": [
+          1,
+          2
+        ],
+        "PriorTilt": [
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "color",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          1,
+          2
+        ],
+        "Beam": [
+          1,
+          2
+        ],
+        "Relay": [
+          1,
+          2
+        ],
+        "PriorTilt": [
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb18",
+      "p": 2,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0
+        ],
+        "Beam": [
+          1,
+          2
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb18",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          1,
+          2
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb18",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1
+        ],
+        "Beam": [
+          1,
+          2
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "hgp3",
+      "p": 2,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          1
+        ],
+        "Beam": [
+          1
+        ],
+        "Relay": [
+          1
+        ],
+        "PriorTilt": [
+          1
+        ],
+        "aSCED": [
+          1
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "hgp3",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1
+        ],
+        "Beam": [
+          1
+        ],
+        "Relay": [
+          1
+        ],
+        "PriorTilt": [
+          0,
+          1
+        ],
+        "aSCED": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "hgp3",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1
+        ],
+        "Beam": [
+          1
+        ],
+        "Relay": [
+          0,
+          1
+        ],
+        "PriorTilt": [
+          0,
+          1
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb72",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb72",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          1,
+          2
+        ],
+        "Relay": [
+          0,
+          1
+        ],
+        "PriorTilt": [
+          1
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb72",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "bb72",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          1,
+          2
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "bb72",
+      "p": 8,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          1
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "bb72",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb90",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb90",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0,
+          1
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb90",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb108",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb108",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb108",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb126",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb126",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb126",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb144",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb144",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb144",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "bb144",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          2
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "bb144",
+      "p": 8,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "bb144",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb154",
+      "p": 2,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          2
+        ],
+        "Beam": [
+          2
+        ],
+        "Relay": [
+          2
+        ],
+        "PriorTilt": [
+          2
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb154",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb154",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb254",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb254",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "gb254",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb288",
+      "p": 2,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb288",
+      "p": 6,
+      "baseline_statuses": [
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [],
+        "Beam": [],
+        "Relay": [],
+        "PriorTilt": [],
+        "aSCED": []
+      }
+    },
+    {
+      "group": "cells",
+      "code": "bb288",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "hgp450",
+      "p": 2,
+      "baseline_statuses": [
+        0,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          2
+        ],
+        "Beam": [
+          2
+        ],
+        "Relay": [
+          2
+        ],
+        "PriorTilt": [
+          2
+        ],
+        "aSCED": [
+          2
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "hgp450",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          2
+        ],
+        "Relay": [
+          0,
+          2
+        ],
+        "PriorTilt": [
+          0,
+          2
+        ],
+        "aSCED": [
+          0
+        ]
+      }
+    },
+    {
+      "group": "cells",
+      "code": "hgp450",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "hgp450",
+      "p": 6,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0,
+          1
+        ],
+        "Relay": [
+          0,
+          1
+        ],
+        "PriorTilt": [
+          0,
+          1,
+          2
+        ],
+        "aSCED": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "hgp450",
+      "p": 8,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0,
+          1
+        ],
+        "PriorTilt": [
+          0
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "group": "confirmation",
+      "code": "hgp450",
+      "p": 10,
+      "baseline_statuses": [
+        0,
+        1,
+        2
+      ],
+      "rescue_statuses": {
+        "BPGD": [
+          0,
+          1,
+          2
+        ],
+        "Beam": [
+          0
+        ],
+        "Relay": [
+          0
+        ],
+        "PriorTilt": [
+          0,
+          1
+        ],
+        "aSCED": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "distance_evidence": {
+    "bb18": {
+      "distance": 4,
+      "witness_support": [
+        0,
+        1,
+        7,
+        10
+      ],
+      "supports_examined": 1055,
+      "method": "Exhaustive increasing weight, both CSS sectors; syndrome zero and outside stabilizer row span"
+    },
+    "hgp3": {
+      "distance": 2,
+      "witness_support": [
+        0,
+        1
+      ],
+      "supports_examined": 19,
+      "method": "Exhaustive increasing weight, both CSS sectors; syndrome zero and outside stabilizer row span"
+    }
+  },
+  "metadata_mismatches": [],
+  "methods": "Independent SHAKE draws and digest; packed GF(2) stabilizer-span checks; native scalar baseline and rescue replays sampled by observed class; every stored catalog and cascade status checked."
+}
