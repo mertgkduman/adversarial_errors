@@ -10,3 +10,7 @@ results/degeneracy-cutoff/degeneracy-cutoff.pdf binary
 results/tuned-cutoff/tuned-cutoff.pdf binary
 results/phase-consistency/phase-consistency.pdf binary
 results/phase-consistency/**/*.csv whitespace=cr-at-eol
+results/depol-stress/depolarizing-stress.pdf binary
+results/depol-stress/*.csv whitespace=cr-at-eol
+results/depol-stress/**/*.csv whitespace=cr-at-eol
+results/depol-stress/**/*.idx binary

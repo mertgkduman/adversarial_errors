@@ -1,0 +1,49 @@
+{
+  "format": "depol-stress-v1",
+  "seed": 140231,
+  "codes": [
+    "bell3",
+    "bell",
+    "cube",
+    "toric-state",
+    "color",
+    "toric",
+    "toric4",
+    "bb18",
+    "hgp3",
+    "bb72",
+    "bb144"
+  ],
+  "rates_percent": [
+    2,
+    6,
+    10
+  ],
+  "sweeps": 50,
+  "pilot_draws": 6,
+  "train_draws": 96,
+  "test_draws": 256,
+  "plant_draws": 96,
+  "plant_rates_percent": [
+    6
+  ],
+  "plant": "uniform eligible generator of even weight, uniform half, Pauli of that generator; pure half only",
+  "streams": [
+    "pilot",
+    "train",
+    "test",
+    "plant",
+    "fresh"
+  ],
+  "raw_outcome": [
+    "syndrome_invalid",
+    "valid_wrong_logical",
+    "valid_correct_logical"
+  ],
+  "lead_search_max_weight": 3,
+  "max_parallel_processes": 2,
+  "expanded_bb_draws": {
+    "6": 16384,
+    "10": 4096
+  }
+}

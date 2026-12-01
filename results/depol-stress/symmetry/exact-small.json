@@ -1,0 +1,702 @@
+{
+  "bell3-single-X": {
+    "words_enumerated": 4096,
+    "all_syndrome_counts": {
+      "reachable_syndromes": 64,
+      "q4_obstructed": 63,
+      "sector_obstructed": 63,
+      "portfolio_obstructed": 63
+    },
+    "unconditional_obstruction_mass": [
+      {
+        "physical_p": 0.02,
+        "q4_obstructed": 0.11378862064829633,
+        "sector_obstructed": 0.11378862064829633,
+        "portfolio_obstructed": 0.11378862064829633
+      },
+      {
+        "physical_p": 0.06,
+        "q4_obstructed": 0.3073157038079997,
+        "sector_obstructed": 0.3073157038079997,
+        "portfolio_obstructed": 0.3073157038079997
+      },
+      {
+        "physical_p": 0.1,
+        "q4_obstructed": 0.4619709629629632,
+        "sector_obstructed": 0.4619709629629632,
+        "portfolio_obstructed": 0.4619709629629632
+      }
+    ],
+    "examples": {
+      "fixture": {
+        "syndrome": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "fiber_size": 64,
+        "metrics": [
+          {
+            "physical_p": 0.02,
+            "exact_syndrome_probability": 0.012137635030913576,
+            "mixture_of_class_product_acceptances_deficit_bits": 1.0202963687921192,
+            "mixture_of_class_product_acceptances": 0.4930150631429055,
+            "exact_site_product_syndrome_mass": 0.4930150631429044,
+            "D_ind_syndrome_exact": 1.0202963687921223,
+            "exact_site_product_logical_self_hit_mass": 0.49301506314290416,
+            "exact_site_map_syndrome_valid": false,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 0.5,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "": 0.9999999999999996
+            },
+            "c_star": "",
+            "pi_star": 1.0,
+            "exactly_tied_map_class_labels": [
+              ""
+            ],
+            "D_ind_class_exact": 1.0202963687921194,
+            "exact_map_class_product_acceptance_mass": 0.4930150631429054,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.06,
+            "exact_syndrome_probability": 0.030062247935999983,
+            "mixture_of_class_product_acceptances_deficit_bits": 1.0679244407604553,
+            "mixture_of_class_product_acceptances": 0.4770047571111546,
+            "exact_site_product_syndrome_mass": 0.4770047571111546,
+            "D_ind_syndrome_exact": 1.0679244407604553,
+            "exact_site_product_logical_self_hit_mass": 0.4770047571111546,
+            "exact_site_map_syndrome_valid": false,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 0.5,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "": 1.0
+            },
+            "c_star": "",
+            "pi_star": 1.0,
+            "exactly_tied_map_class_labels": [
+              ""
+            ],
+            "D_ind_class_exact": 1.0679244407604542,
+            "exact_map_class_product_acceptance_mass": 0.4770047571111549,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.1,
+            "exact_syndrome_probability": 0.0411606913580247,
+            "mixture_of_class_product_acceptances_deficit_bits": 1.1266402381107545,
+            "mixture_of_class_product_acceptances": 0.45798103475744756,
+            "exact_site_product_syndrome_mass": 0.45798103475744734,
+            "D_ind_syndrome_exact": 1.1266402381107552,
+            "exact_site_product_logical_self_hit_mass": 0.4579810347574473,
+            "exact_site_map_syndrome_valid": false,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 0.5,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "": 0.9999999999999999
+            },
+            "c_star": "",
+            "pi_star": 1.0,
+            "exactly_tied_map_class_labels": [
+              ""
+            ],
+            "D_ind_class_exact": 1.1266402381107572,
+            "exact_map_class_product_acceptance_mass": 0.4579810347574467,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          }
+        ]
+      },
+      "zero_syndrome_control": {
+        "syndrome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fiber_size": 64,
+        "metrics": [
+          {
+            "physical_p": 0.02,
+            "exact_syndrome_probability": 0.8862113793517036,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.0012016339216357112,
+            "mixture_of_class_product_acceptances": 0.9991674376077081,
+            "exact_site_product_syndrome_mass": 0.9991674376077053,
+            "D_ind_syndrome_exact": 0.0012016339216397189,
+            "exact_site_product_logical_self_hit_mass": 0.9991674376077048,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "": 0.9999999999999994
+            },
+            "c_star": "",
+            "pi_star": 1.0,
+            "exactly_tied_map_class_labels": [
+              ""
+            ],
+            "D_ind_class_exact": 0.0012016339216368334,
+            "exact_map_class_product_acceptance_mass": 0.9991674376077073,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.06,
+            "exact_syndrome_probability": 0.6926842961919999,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.011745140395407078,
+            "mixture_of_class_product_acceptances": 0.9918919381471275,
+            "exact_site_product_syndrome_mass": 0.991891938147127,
+            "D_ind_syndrome_exact": 0.011745140395407886,
+            "exact_site_product_logical_self_hit_mass": 0.9918919381471268,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "": 0.9999999999999999
+            },
+            "c_star": "",
+            "pi_star": 1.0,
+            "exactly_tied_map_class_labels": [
+              ""
+            ],
+            "D_ind_class_exact": 0.011745140395407886,
+            "exact_map_class_product_acceptance_mass": 0.991891938147127,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.1,
+            "exact_syndrome_probability": 0.5380290370370371,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.03552457164439085,
+            "mixture_of_class_product_acceptances": 0.9756769349122781,
+            "exact_site_product_syndrome_mass": 0.9756769349122792,
+            "D_ind_syndrome_exact": 0.035524571644389207,
+            "exact_site_product_logical_self_hit_mass": 0.9756769349122795,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "": 1.0000000000000002
+            },
+            "c_star": "",
+            "pi_star": 1.0,
+            "exactly_tied_map_class_labels": [
+              ""
+            ],
+            "D_ind_class_exact": 0.03552457164439216,
+            "exact_map_class_product_acceptance_mass": 0.9756769349122772,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          }
+        ]
+      }
+    }
+  },
+  "toric2-half-path": {
+    "words_enumerated": 65536,
+    "all_syndrome_counts": {
+      "reachable_syndromes": 64,
+      "q4_obstructed": 55,
+      "sector_obstructed": 63,
+      "portfolio_obstructed": 55
+    },
+    "unconditional_obstruction_mass": [
+      {
+        "physical_p": 0.02,
+        "q4_obstructed": 0.10161994889663463,
+        "sector_obstructed": 0.14891967326808872,
+        "portfolio_obstructed": 0.10161994889663463
+      },
+      {
+        "physical_p": 0.06,
+        "q4_obstructed": 0.27652161357742305,
+        "sector_obstructed": 0.3881627761508383,
+        "portfolio_obstructed": 0.27652161357742305
+      },
+      {
+        "physical_p": 0.1,
+        "q4_obstructed": 0.4178573746197181,
+        "sector_obstructed": 0.5645423171345837,
+        "portfolio_obstructed": 0.4178573746197181
+      }
+    ],
+    "examples": {
+      "fixture": {
+        "syndrome": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fiber_size": 1024,
+        "metrics": [
+          {
+            "physical_p": 0.02,
+            "exact_syndrome_probability": 0.011660849896406462,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.0018544964585266949,
+            "mixture_of_class_product_acceptances": 0.9987153868312282,
+            "exact_site_product_syndrome_mass": 0.4925156188743827,
+            "D_ind_syndrome_exact": 1.0217586182060239,
+            "exact_site_product_logical_self_hit_mass": 0.24447347119432283,
+            "exact_site_map_syndrome_valid": false,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 0.0,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "00": 0.496388733812005,
+              "08": 9.220232419444261e-05,
+              "04": 0.003423051472133098,
+              "0c": 9.546281060767588e-07,
+              "02": 9.220232419444262e-05,
+              "0a": 1.5711095326802485e-06,
+              "06": 9.546281060767588e-07,
+              "0e": 3.29701728423906e-07,
+              "01": 0.49638873381200493,
+              "09": 9.220232419444261e-05,
+              "05": 0.0034230514721330985,
+              "0d": 9.546281060767588e-07,
+              "03": 9.220232419444261e-05,
+              "0b": 1.5711095326802485e-06,
+              "07": 9.546281060767588e-07,
+              "0f": 3.29701728423906e-07
+            },
+            "c_star": "00",
+            "pi_star": 0.49638873381200477,
+            "exactly_tied_map_class_labels": [
+              "00",
+              "01"
+            ],
+            "D_ind_class_exact": 0.0008085914359323839,
+            "exact_map_class_product_acceptance_mass": 0.9994396841615404,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.06,
+            "exact_syndrome_probability": 0.026653525750579193,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.018289540452937972,
+            "mixture_of_class_product_acceptances": 0.9874026756193492,
+            "exact_site_product_syndrome_mass": 0.4720010382201802,
+            "D_ind_syndrome_exact": 1.0831380619242754,
+            "exact_site_product_logical_self_hit_mass": 0.2299407954831516,
+            "exact_site_map_syndrome_valid": false,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 0.0,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "00": 0.48727910033552535,
+              "08": 0.0008921311277808438,
+              "04": 0.010818379878411912,
+              "0c": 2.975948933070375e-05,
+              "02": 0.0008921311277808438,
+              "0a": 4.7709306239620685e-05,
+              "06": 2.975948933070375e-05,
+              "0e": 1.1029245599659984e-05,
+              "01": 0.4872791003355254,
+              "09": 0.0008921311277808438,
+              "05": 0.01081837987841191,
+              "0d": 2.9759489330703752e-05,
+              "03": 0.0008921311277808438,
+              "0b": 4.7709306239620685e-05,
+              "07": 2.9759489330703752e-05,
+              "0f": 1.1029245599659986e-05
+            },
+            "c_star": "00",
+            "pi_star": 0.4872791003355257,
+            "exactly_tied_map_class_labels": [
+              "00",
+              "01"
+            ],
+            "D_ind_class_exact": 0.008075038888709618,
+            "exact_map_class_product_acceptance_mass": 0.9944184446473298,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.1,
+            "exact_syndrome_probability": 0.03370327284255453,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.05600096367035061,
+            "mixture_of_class_product_acceptances": 0.9619268121307453,
+            "exact_site_product_syndrome_mass": 0.4426678907544064,
+            "D_ind_syndrome_exact": 1.1757033646171844,
+            "exact_site_product_logical_self_hit_mass": 0.2101459354254312,
+            "exact_site_map_syndrome_valid": false,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 0.0,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "00": 0.4751036614708028,
+              "08": 0.0026585765634555064,
+              "04": 0.018949550255978966,
+              "0c": 0.00015912074261857236,
+              "02": 0.0026585765634555064,
+              "0a": 0.00024814245678536726,
+              "06": 0.00015912074261857236,
+              "0e": 6.325120428510096e-05,
+              "01": 0.47510366147080274,
+              "09": 0.002658576563455506,
+              "05": 0.018949550255978963,
+              "0d": 0.00015912074261857238,
+              "03": 0.0026585765634555064,
+              "0b": 0.0002481424567853672,
+              "07": 0.00015912074261857238,
+              "0f": 6.325120428510096e-05
+            },
+            "c_star": "00",
+            "pi_star": 0.4751036614708024,
+            "exactly_tied_map_class_labels": [
+              "00",
+              "01"
+            ],
+            "D_ind_class_exact": 0.02506400770907488,
+            "exact_map_class_product_acceptance_mass": 0.9827769949438884,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          }
+        ]
+      },
+      "zero_syndrome_control": {
+        "syndrome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fiber_size": 1024,
+        "metrics": [
+          {
+            "physical_p": 0.02,
+            "exact_syndrome_probability": 0.8510803267319101,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.00047131721152380966,
+            "mixture_of_class_product_acceptances": 0.9996733611617677,
+            "exact_site_product_syndrome_mass": 0.9992516329945197,
+            "D_ind_syndrome_exact": 0.0010800695622102615,
+            "exact_site_product_logical_self_hit_mass": 0.9988790994416966,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "00": 0.9996272048242734,
+              "08": 9.254093334540947e-05,
+              "04": 9.254093334540946e-05,
+              "0c": 2.569312616969954e-08,
+              "02": 9.254093334540946e-05,
+              "0a": 1.2591185427376027e-06,
+              "06": 2.569312616969954e-08,
+              "0e": 4.660381352659111e-10,
+              "01": 9.254093334540946e-05,
+              "09": 2.5693126169699545e-08,
+              "05": 1.259118542737603e-06,
+              "0d": 4.660381352659111e-10,
+              "03": 2.569312616969954e-08,
+              "0b": 4.660381352659111e-10,
+              "07": 4.660381352659111e-10,
+              "0f": 8.5686022975589e-09
+            },
+            "c_star": "00",
+            "pi_star": 0.9996272048242734,
+            "exactly_tied_map_class_labels": [
+              "00"
+            ],
+            "D_ind_class_exact": 1.7304622190489e-07,
+            "exact_map_class_product_acceptance_mass": 0.9999998800535064,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.06,
+            "exact_syndrome_probability": 0.6118372238491645,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.004719393122617063,
+            "mixture_of_class_product_acceptances": 0.9967341106197035,
+            "exact_site_product_syndrome_mass": 0.9924893573605057,
+            "D_ind_syndrome_exact": 0.01087646282374916,
+            "exact_site_product_logical_self_hit_mass": 0.9888109990523255,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "00": 0.9962955267642825,
+              "08": 0.0009040757098341671,
+              "04": 0.0009040757098341672,
+              "0c": 2.4537577445110016e-06,
+              "02": 0.0009040757098341671,
+              "0a": 3.8488604428235023e-05,
+              "06": 2.4537577445110016e-06,
+              "0e": 1.3907343437635813e-07,
+              "01": 0.0009040757098341671,
+              "09": 2.4537577445110016e-06,
+              "05": 3.848860442823502e-05,
+              "0d": 1.3907343437635813e-07,
+              "03": 2.4537577445110016e-06,
+              "0b": 1.3907343437635813e-07,
+              "07": 1.3907343437635816e-07,
+              "0f": 8.218628086021218e-07
+            },
+            "c_star": "00",
+            "pi_star": 0.9962955267642827,
+            "exactly_tied_map_class_labels": [
+              "00"
+            ],
+            "D_ind_class_exact": 1.6582269034946676e-05,
+            "exact_map_class_product_acceptance_mass": 0.9999885061130264,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.1,
+            "exact_syndrome_probability": 0.43545768286541703,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.014785722206377507,
+            "mixture_of_class_product_acceptances": 0.9898036571242089,
+            "exact_site_product_syndrome_mass": 0.9765045470178957,
+            "D_ind_syndrome_exact": 0.03430133296178185,
+            "exact_site_product_logical_self_hit_mass": 0.9653229095570124,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "00": 0.9885658297467922,
+              "08": 0.0027307412186087085,
+              "04": 0.002730741218608709,
+              "0c": 2.2423448060639906e-05,
+              "02": 0.002730741218608709,
+              "0a": 0.00020254891566292822,
+              "06": 2.2423448060639906e-05,
+              "0e": 2.2076011292355345e-06,
+              "01": 0.0027307412186087085,
+              "09": 2.2423448060639903e-05,
+              "05": 0.00020254891566292822,
+              "0d": 2.2076011292355345e-06,
+              "03": 2.2423448060639906e-05,
+              "0b": 2.2076011292355345e-06,
+              "07": 2.2076011292355345e-06,
+              "0f": 7.583350687773776e-06
+            },
+            "c_star": "00",
+            "pi_star": 0.9885658297467921,
+            "exactly_tied_map_class_labels": [
+              "00"
+            ],
+            "D_ind_class_exact": 0.00015273502165913627,
+            "exact_map_class_product_acceptance_mass": 0.9998941377541672,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          }
+        ]
+      }
+    }
+  },
+  "color3-single-X-control": {
+    "words_enumerated": 16384,
+    "all_syndrome_counts": {
+      "reachable_syndromes": 64,
+      "q4_obstructed": 0,
+      "sector_obstructed": 0,
+      "portfolio_obstructed": 0
+    },
+    "unconditional_obstruction_mass": [
+      {
+        "physical_p": 0.02,
+        "q4_obstructed": 0.0,
+        "sector_obstructed": 0.0,
+        "portfolio_obstructed": 0.0
+      },
+      {
+        "physical_p": 0.06,
+        "q4_obstructed": 0.0,
+        "sector_obstructed": 0.0,
+        "portfolio_obstructed": 0.0
+      },
+      {
+        "physical_p": 0.1,
+        "q4_obstructed": 0.0,
+        "sector_obstructed": 0.0,
+        "portfolio_obstructed": 0.0
+      }
+    ],
+    "examples": {
+      "fixture": {
+        "syndrome": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "fiber_size": 256,
+        "metrics": [
+          {
+            "physical_p": 0.02,
+            "exact_syndrome_probability": 0.006028965576164609,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.028631920819008536,
+            "mixture_of_class_product_acceptances": 0.9803495029930618,
+            "exact_site_product_syndrome_mass": 0.9399479906218996,
+            "D_ind_syndrome_exact": 0.08934716336061442,
+            "exact_site_product_logical_self_hit_mass": 0.9208861883303557,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "00": 0.0199937564751284,
+              "02": 0.9797243184925949,
+              "01": 0.00014096251613868435,
+              "03": 0.00014096251613868435
+            },
+            "c_star": "02",
+            "pi_star": 0.9797243184925942,
+            "exactly_tied_map_class_labels": [
+              "02"
+            ],
+            "D_ind_class_exact": 0.0010829484652334998,
+            "exact_map_class_product_acceptance_mass": 0.9992496389863645,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.06,
+            "exact_syndrome_probability": 0.014747418623999996,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.09784486309639902,
+            "mixture_of_class_product_acceptances": 0.9344278230344644,
+            "exact_site_product_syndrome_mass": 0.8194796390632576,
+            "D_ind_syndrome_exact": 0.28721999057469244,
+            "exact_site_product_logical_self_hit_mass": 0.7680477549900016,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "00": 0.059812689768261915,
+              "02": 0.9373507267437015,
+              "01": 0.0014182917440182376,
+              "03": 0.0014182917440182376
+            },
+            "c_star": "02",
+            "pi_star": 0.9373507267437016,
+            "exactly_tied_map_class_labels": [
+              "02"
+            ],
+            "D_ind_class_exact": 0.010912888736162588,
+            "exact_map_class_product_acceptance_mass": 0.9924642987909638,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.1,
+            "exact_syndrome_probability": 0.01997379423868314,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.18740783002780356,
+            "mixture_of_class_product_acceptances": 0.8781821831325792,
+            "exact_site_product_syndrome_mass": 0.6988030050707857,
+            "D_ind_syndrome_exact": 0.5170422825808892,
+            "exact_site_product_logical_self_hit_mass": 0.6230626788345479,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 1,
+            "logical_class_posterior": {
+              "00": 0.09903595676163515,
+              "02": 0.8921604824318505,
+              "01": 0.004401780403257235,
+              "03": 0.004401780403257236
+            },
+            "c_star": "02",
+            "pi_star": 0.8921604824318503,
+            "exactly_tied_map_class_labels": [
+              "02"
+            ],
+            "D_ind_class_exact": 0.03417798989202938,
+            "exact_map_class_product_acceptance_mass": 0.9765880367464308,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          }
+        ]
+      },
+      "zero_syndrome_control": {
+        "syndrome": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fiber_size": 256,
+        "metrics": [
+          {
+            "physical_p": 0.02,
+            "exact_syndrome_probability": 0.8681313130656132,
+            "mixture_of_class_product_acceptances_deficit_bits": 9.21465707740555e-06,
+            "mixture_of_class_product_acceptances": 0.9999936129068245,
+            "exact_site_product_syndrome_mass": 0.999979978204505,
+            "D_ind_syndrome_exact": 2.8885634242402713e-05,
+            "exact_site_product_logical_self_hit_mass": 0.9999733655432487,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "00": 0.9999933872063437,
+              "02": 2.2042645525901697e-06,
+              "01": 2.2042645525901697e-06,
+              "03": 2.2042645525901706e-06
+            },
+            "c_star": "00",
+            "pi_star": 0.9999933872063422,
+            "exactly_tied_map_class_labels": [
+              "00"
+            ],
+            "D_ind_class_exact": 2.5956418008008913e-07,
+            "exact_map_class_product_acceptance_mass": 0.9999998200838366,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.06,
+            "exact_syndrome_probability": 0.6486119096319997,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.0002996677436662039,
+            "mixture_of_class_product_acceptances": 0.9997923077194015,
+            "exact_site_product_syndrome_mass": 0.9993735109167947,
+            "D_ind_syndrome_exact": 0.0009041159324726901,
+            "exact_site_product_logical_self_hit_mass": 0.9991708631522083,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "00": 0.9997972251997727,
+              "02": 6.759160007541899e-05,
+              "01": 6.7591600075419e-05,
+              "03": 6.759160007541899e-05
+            },
+            "c_star": "00",
+            "pi_star": 0.9997972251997738,
+            "exactly_tied_map_class_labels": [
+              "00"
+            ],
+            "D_ind_class_exact": 2.48685500183374e-05,
+            "exact_map_class_product_acceptance_mass": 0.9999827625832362,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          },
+          {
+            "physical_p": 0.1,
+            "exact_syndrome_probability": 0.478830353909465,
+            "mixture_of_class_product_acceptances_deficit_bits": 0.0016877579208519045,
+            "mixture_of_class_product_acceptances": 0.9988308193805719,
+            "exact_site_product_syndrome_mass": 0.9966053620222135,
+            "D_ind_syndrome_exact": 0.004905758732617618,
+            "exact_site_product_logical_self_hit_mass": 0.9955345118814108,
+            "exact_site_map_syndrome_valid": true,
+            "sitewise_uniform_argmax_ties_syndrome_mass": 1.0,
+            "min_physical_weight": 0,
+            "logical_class_posterior": {
+              "00": 0.9989255024176891,
+              "02": 0.0003581658607705618,
+              "01": 0.00035816586077056195,
+              "03": 0.00035816586077056184
+            },
+            "c_star": "00",
+            "pi_star": 0.9989255024176883,
+            "exactly_tied_map_class_labels": [
+              "00"
+            ],
+            "D_ind_class_exact": 0.00022896549347361267,
+            "exact_map_class_product_acceptance_mass": 0.999841305807009,
+            "class_map_tie_rule": "lexicographically first packed logical label among equal integer numerators"
+          }
+        ]
+      }
+    }
+  }
+}

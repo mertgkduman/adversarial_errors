@@ -1,0 +1,54 @@
+{
+  "code": "bb72",
+  "p_percent": 6,
+  "matrix": "9c9658255fa8c5b9fde813538d63044810eea9173c684bbf554d838e8f867b02",
+  "stream": "fresh",
+  "count": 16384,
+  "seed": 140231,
+  "hard": 8,
+  "unique_hard": 8,
+  "sha256_catalog": "709a374bf89f9f3de404764fe4417f0c62226de9d06a4a6d26f9249af2565232",
+  "hash_draw_stream": "9267c6b7930dc67c39b951d82493242ea705e61f57cac90f0b1362647440d33f",
+  "outcomes": {
+    "BPGD": [
+      3,
+      3,
+      2
+    ],
+    "Beam": [
+      7,
+      0,
+      1
+    ],
+    "MS10": [
+      8,
+      0,
+      0
+    ],
+    "MS50": [
+      8,
+      0,
+      0
+    ],
+    "PriorTilt": [
+      5,
+      17,
+      10
+    ],
+    "Relay": [
+      11,
+      13,
+      8
+    ],
+    "SPA": [
+      8,
+      0,
+      0
+    ],
+    "aSCED": [
+      2,
+      2,
+      4
+    ]
+  }
+}

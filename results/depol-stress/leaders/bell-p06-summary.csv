@@ -1,0 +1,3 @@
+stream,draws,global_found,class_found,class_tied,class_generator_linked,unique,cross-only,tie,uncertified,global_minimum_above_cap,global_unique_physical,global_same_class_pair,global_distinct_classes,global_generator_linked,global_multiple_classes
+test,256,256,256,121,80,135,0,121,0,0,135,121,0,80,0
+plant,96,96,96,96,96,0,0,96,0,0,0,96,0,96,0

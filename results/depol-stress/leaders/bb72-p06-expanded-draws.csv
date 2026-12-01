@@ -1,0 +1,9 @@
+code,percent,stream,i,sid,hard,global_min,leader_classes,class_min,class_ties,global_class_ties,category,global_category,global_leaders,global_generator_linked,global_multiple_classes,certified_minimum_four,class_linked,class_generator_edges,enumerated_words,enumerated_syndrome_mass,global_mass_fraction_within_bound,same_class_global_mass_fraction_within_bound
+bb72,6,fresh,1968,94b53eb9a9d5a5c184feb6a8,True,,0,,0,0,uncertified,minimum_above_cap,0,False,False,False,0,0,0,0,,
+bb72,6,fresh,2078,92340241889e27e2ca0cd470,True,3,1,3,2,2,tie,same_class_pair,2,True,False,False,2,1,2,2.2384215643048876e-07,1.0,1.0
+bb72,6,fresh,2292,6ecb1b15a6c8eb74e5e5196f,True,3,2,3,1,1,unique,distinct_classes,2,False,True,False,0,0,2,2.2384215643048876e-07,1.0,0.5
+bb72,6,fresh,2450,5d62486479e7c18ffca4b18a,True,,0,,0,0,uncertified,minimum_above_cap,0,False,False,True,0,0,0,0,,
+bb72,6,fresh,6529,0cc9c6d135a4740666447625,True,,0,,0,0,uncertified,minimum_above_cap,0,False,False,False,0,0,0,0,,
+bb72,6,fresh,8304,60fabc3b021495d54c898e3e,True,,0,,0,0,uncertified,minimum_above_cap,0,False,False,True,0,0,0,0,,
+bb72,6,fresh,10227,6b9f93efd99ca9a55c94ef3d,True,,0,,0,0,uncertified,minimum_above_cap,0,False,False,False,0,0,0,0,,
+bb72,6,fresh,14513,d742bb249f0a4754f5e5d725,True,,0,,0,0,uncertified,minimum_above_cap,0,False,False,False,0,0,0,0,,

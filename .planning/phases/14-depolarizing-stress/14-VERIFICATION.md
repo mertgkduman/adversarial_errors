@@ -1,0 +1,8 @@
+# Phase 14 verification
+
+- Reconstructed 53,632 production draws from counter addresses. Checked all stream hashes and catalogs, 215,424 primary baseline outcome records and 133,056 primary native outcome records for consistency. Re-executed 131 distinct probe addresses with an independent perfect-syndrome and GF(2) stabilizer-row-space outcome check. [Verification record](../../../results/depol-stress/verification.json)
+- The sparse expanded scan checked its initial 128 draws in every cell and all accepted draws with the full portfolio. Each of its 240 accepted indices regenerates the original input. Tested CLI replay, archived listing, bounded sampling, certificate-positive sampling at BB72 address 2078, supplied-syndrome screening, rejection of an unreachable syndrome, and an external CSS matrix input.
+- Recomputed and verified symmetry witnesses on every hard primary test, planted and expanded draw. Used the first sixteen available nonmember controls per primary cell. Replayed all eight BB72 planted native disagreements, verifying the symmetry-breaking candidate and original syndrome. [Certificates](../../../results/depol-stress/certificates)
+- Used exhaustive Pauli enumeration on small codes to check the syndrome/class calculations and channel mass, including the closed three-Bell-pair law. The published BB searches certify global leaders through weight three and minimum-weight-four existence on the fresh hard sets. [Physical leader results](../../../results/depol-stress/leaders)
+- Ran the existing repository tests, with 138 passing. [Test record](../../../results/depol-stress/repository-tests.log)
+- Rendered the five-page study and inspected its tables and both figures. [Study PDF](../../../results/depol-stress/depolarizing-stress.pdf)

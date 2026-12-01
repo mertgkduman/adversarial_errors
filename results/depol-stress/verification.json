@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "original_and_expanded_draws_replayed": 53632,
+  "distinct_probe_addresses": 131,
+  "primary_baseline_outputs_checked": 215424,
+  "primary_native_outputs_checked": 133056,
+  "expanded_draws": 40960,
+  "method": "original symplectic syndrome, GF(2) row-space outcome replay on probes; all primary result masks and work; all catalog addresses and stream digests"
+}

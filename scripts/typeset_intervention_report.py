@@ -1,5 +1,6 @@
 """Render the study Markdown as a printable PDF with Pandoc and Typst."""
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import subprocess
@@ -27,6 +28,7 @@ def main():
     parser.add_argument('--pandoc',default='pandoc')
     parser.add_argument('--directory',type=Path)
     parser.add_argument('--title',default='How BP interventions resolve physical ambiguity')
+    parser.add_argument('--date', type=date.fromisoformat, default=date(2026, 11, 29))
     parser.add_argument('--filename',default='intervention-study.pdf')
     parser.add_argument('--page-before',action='append',default=[],metavar='SECTION')
     args=parser.parse_args()
@@ -41,6 +43,8 @@ def main():
             raise ValueError(f'missing section {section}')
         body=body.replace(token,'\n#pagebreak()\n'+token)
     header=HEADER.replace('"How BP interventions resolve physical ambiguity"',json.dumps(args.title))
+    header=header.replace("year: 2026, month: 11, day: 29",
+                          f"year: {args.date.year}, month: {args.date.month}, day: {args.date.day}")
     with NamedTemporaryFile('w',dir=d,suffix='.typ') as src:
         src.write(header+body);src.flush()
         data,warnings=typst.compile_with_warnings(src.name)

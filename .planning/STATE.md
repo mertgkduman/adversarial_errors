@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Degeneracy research phases 04–13 complete. Release Phase 01 awaits verification.
-last_updated: "2026-11-30T07:50:42.088283+00:00"
-last_activity: 2026-11-30
-last_activity_desc: Verified phase-sector marginal consistency and intervention difficulty
-state_head: fff21dea996257715a444d3b45ad18be40448677
+stopped_at: Degeneracy research phases 04–14 complete. Release Phase 01 awaits verification.
+last_updated: "2026-12-01T06:36:00.571160+00:00"
+last_activity: 2026-12-01
+last_activity_desc: Verified replayable depolarizing stress channels and intervention rescue
+state_head: f1dcab16f2c7310c4f5c6ec5f1972f8d0690db8a
 progress:
-  total_phases: 13
-  completed_phases: 10
-  total_plans: 12
-  completed_plans: 12
-  percent: 77
+  total_phases: 14
+  completed_phases: 11
+  total_plans: 13
+  completed_plans: 13
+  percent: 79
 ---
 
 # Project State
@@ -30,11 +30,13 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-11-30 — Completed Phase 13 on phase-sector marginal consistency and decoding interventions.
+Last activity: 2026-12-01 — Completed Phase 14 on perfect-syndrome depolarizing stress channels.
 
-Progress: [███████░░░] 77%
+Progress: [███████░░░] 79%
 
 ## Completed Degeneracy Research
+
+Phase 14 screened 53,632 replayable depolarizing or planted draws, tested five interventions and verified ideal-symmetry witnesses. [Report](../results/depol-stress/REPORT.md) · [Verification](phases/14-depolarizing-stress/14-VERIFICATION.md)
 
 Phase 13 validated three product-belief consistency scores, calibrated erasure and balanced-module costs, and tested their relationship to native interventions. [Study](../results/phase-consistency/REPORT.md) · [Verification](phases/13-phase-consistency/13-VERIFICATION.md)
 
@@ -176,5 +178,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Degeneracy research phases 04–13 complete. Release Phase 01 awaits verification.
+Stopped at: Degeneracy research phases 04–14 complete. Release Phase 01 awaits verification.
 Resume file: None

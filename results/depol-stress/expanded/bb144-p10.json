@@ -1,0 +1,54 @@
+{
+  "code": "bb144",
+  "p_percent": 10,
+  "matrix": "96c83f72c43aad7ad1e24782375e7a8e804ce7141ada3c2d7f43a3a7a8883fd8",
+  "stream": "fresh",
+  "count": 4096,
+  "seed": 140231,
+  "hard": 199,
+  "unique_hard": 199,
+  "sha256_catalog": "5c778ef1f5eae037a155cc128d84c519342fe605d4b37dde31c3ba06088ca126",
+  "hash_draw_stream": "77620f501e803b2cbf43f0b2c6ac40d46b2b913ef16083e1c2221463a2f63736",
+  "outcomes": {
+    "BPGD": [
+      199,
+      0,
+      0
+    ],
+    "Beam": [
+      199,
+      0,
+      0
+    ],
+    "MS10": [
+      199,
+      0,
+      0
+    ],
+    "MS50": [
+      199,
+      0,
+      0
+    ],
+    "PriorTilt": [
+      783,
+      11,
+      2
+    ],
+    "Relay": [
+      796,
+      0,
+      0
+    ],
+    "SPA": [
+      199,
+      0,
+      0
+    ],
+    "aSCED": [
+      186,
+      2,
+      11
+    ]
+  }
+}
