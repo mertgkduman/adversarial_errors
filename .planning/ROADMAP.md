@@ -8,7 +8,7 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 
 **Phase Numbering:**
 
-- Integer phases 1–3 cover the release. Phases 4–15 cover degeneracy research.
+- Integer phases 1–3 cover the release. Phases 4–16 cover degeneracy research.
 - Decimal phases: Urgent insertions, if required
 
 - [ ] **Phase 1: Binary Adversarial Trace MVP** - Run a half-stabilizer experiment end to end on validated surface and color codes with binary BP and quantitative trace diagnostics.
@@ -33,6 +33,8 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 - [x] **Phase 14: Replayable depolarizing stress channels**
 
 - [x] **Phase 15: Short min-sum and baseline-first physical-error stress channels**
+
+- [x] **Phase 16: Public research results and GitHub Pages**
 
 ## Phase Details
 
@@ -190,3 +192,7 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 ### Phase 15. Short min-sum and baseline-first physical-error stress channels
 
 1/1 plan complete. [Plan](phases/15-short-minsum-cascade/15-PLAN.md) · [Report](../results/short-ms/REPORT.md) · [Verification](phases/15-short-minsum-cascade/15-VERIFICATION.md)
+
+### Phase 16. Public research results and GitHub Pages
+
+1/1 plan complete. [Plan](phases/16-public-research-report/16-PLAN.md) · [Verification](phases/16-public-research-report/16-VERIFICATION.md) · [Published report](https://mertgkduman.github.io/adversarial_errors/)
