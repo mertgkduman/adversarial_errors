@@ -1,5 +1,7 @@
 # Adversarial Errors
 
+Explore the [research results and interactive report](https://mertgkduman.github.io/adversarial_errors/).
+
 [Decoder interventions and physical ambiguity — k=0, encoded codes and memory circuits](results/intervention-symmetry/REPORT.md) · [PDF](results/intervention-symmetry/intervention-study.pdf)
 
 `adversarial-errors` is a reproducible Python research toolkit for exposing a characteristic failure mode of bit-wise quantum belief-propagation decoders.

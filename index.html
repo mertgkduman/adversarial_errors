@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Theory and experiments on degeneracy, belief propagation, and quantum error correction.">
+<title>Degeneracy &amp; quantum decoding | Adversarial Errors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/research.css">
+<script defer src="assets/research-data.js"></script>
+<script defer src="assets/research.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">a<span>e</span></span><span>Adversarial Errors<small>Quantum decoding research</small></span></a>
+  <nav aria-label="Main navigation">
+    <a href="#theory">Theory</a><a href="#evidence">Evidence</a><a href="#interventions">Interventions</a><a href="#baseline">Stress channel</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/mertgkduman/adversarial_errors">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> Research report · code capacity</p>
+    <h1>When many corrections <em>look equally likely.</em></h1>
+    <p class="hero-lede">Quantum errors can share a syndrome and a logical action while pointing to different physical corrections. We study when that ambiguity confuses belief propagation, how it scales, and what decoder interventions actually change.</p>
+    <div class="actions"><a class="button primary" href="#theory">Explore the research <span>↓</span></a><a class="button secondary" href="#archive">Browse the archive <span>↗</span></a></div>
+  </div>
+  <div class="hero-figure" aria-label="Illustration of two physical corrections with a common syndrome and logical action">
+    <div class="diagram-heading"><span>THE DECODING PROBLEM</span><span>PERFECT SYNDROME</span></div>
+    <div class="diagram-input"><span class="diagram-node">Observed syndrome <strong>s</strong></span><span class="stem"></span></div>
+    <div class="branch"><div class="path coral"><span class="path-label">correction e₁</span><div class="qubits"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></div><small>physical representative</small></div><div class="path blue"><span class="path-label">correction e₂</span><div class="qubits"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i></div><small>physical representative</small></div></div>
+    <div class="diagram-result"><strong>same syndrome · same logical class</strong><span>e₁ ⊕ e₂ is a stabilizer</span></div>
+  </div>
+</section>
+<div class="context-strip"><div><strong>Noise models</strong><span>Phase &amp; depolarizing</span></div><div><strong>Measurement</strong><span>Perfect syndrome</span></div><div><strong>Code families</strong><span>Surface · BB · HGP · color</span></div><div><strong>Method</strong><span>Proofs · exact posteriors · simulation</span></div></div>
+
+<section id="theory" class="section">
+  <div class="section-heading"><p class="eyebrow">01 / Theory</p><h2>Logical certainty can coexist<br><em>with physical ambiguity.</em></h2><p>A logical decoder chooses an equivalence class. A bit-wise decoder still has to assemble a valid member of that class.</p></div>
+  <div class="two-col">
+    <article class="paper-card">
+      <p class="tag">POSTERIOR SIMILARITY</p><h3>A channel defined by its cutoff</h3>
+      <p>Within the logical class of the sampled error, order distinct physical corrections by posterior probability. Their runner-up to leader ratio <b>R</b> equals one for a tie. The degeneracy-channel probability is the chance that R exceeds a chosen cutoff.</p>
+      <div class="equation">F<sub>n</sub>(p, t) = Pr<sub>p</sub>(R ≥ t)</div>
+      <p class="fine">The drawn class is an evaluation quantity. A syndrome-only score needs a declared rule for handling the compatible logical classes.</p>
+      <a class="text-link" href="results/degeneracy-size/degeneracy-channel.pdf">Read the theory and proofs <span>↗</span></a>
+    </article>
+    <article class="paper-card dark-card">
+      <p class="tag">THE SCALING RESULT</p><h3>Protection improves.<br>Physical ties proliferate.</h3>
+      <p>On periodic square surface codes, for every fixed phase-flip rate 0 &lt; p &lt; 1/2, the probability of tied physical leaders in the drawn class tends to one as the lattice grows.</p>
+      <p>In the subthreshold regime, ideal logical error simultaneously tends to zero. The proof also establishes that ties become typical even among logical failures.</p>
+      <a class="text-link light" href="https://github.com/mertgkduman/adversarial_errors/blob/main/results/degeneracy-size/JOINT-SCALING.md">Explore the joint scaling theorem <span>↗</span></a>
+    </article>
+  </div>
+  <div class="note"><b>A condition that matters.</b> Half of a stabilizer creates equal-weight representatives. They are leading representatives only when that equal-weight pair minimizes within the class. Bounded stabilizer weight alone does not prove the leader-tie limit for every code family.</div>
+</section>
+
+<section id="evidence" class="section alt">
+ <div class="section-heading split-heading"><div><p class="eyebrow">02 / Scaling evidence</p><h2>Two trends on<br><em>the same code family.</em></h2></div><p>At 6% independent phase noise, tied physical leaders become more common as the surface code grows. Ideal logical error falls across the displayed endpoints.</p></div>
+ <div class="stat-row"><div><span>Surface d = 3</span><strong>14.27%</strong><small>tied physical leaders</small></div><div><span>Surface d = 9</span><strong>75.78%</strong><small>tied physical leaders</small></div><div><span>Ideal logical error</span><strong>8.83% <i>→</i> 2.01%</strong><small>between those endpoints</small></div></div>
+ <figure class="figure large"><img src="results/degeneracy-size/surface-size-and-risk.png" alt="Physical leader tie probability and ideal logical error as surface code size grows" loading="lazy"><figcaption>Phase errors at fixed rates. The distance 2–4 populations are exact; larger distances use sampled draws with exact per-draw class calculations. <a href="results/degeneracy-size/degeneracy-channel.pdf">Methods and uncertainty ↗</a></figcaption></figure>
+ <div class="feature-grid"><article><span class="feature-number">01</span><h3>Fixed cutoff</h3><p>Choose a posterior similarity threshold and measure the probability that a physical error lands above it.</p></article><article><span class="feature-number">02</span><h3>Fixed coverage</h3><p>Choose a target probability and find the strongest cutoff that covers at least that mass. Discrete ties can cause jumps.</p></article><article><span class="feature-number">03</span><h3>Beyond the surface</h3><p>Five BB and three cyclic HGP instances show an increasing range of tied-leader estimates. Their recipes and dimensions also change with size.</p></article></div>
+ <details class="details"><summary>Explore the infinite-family result <span>+</span></summary><div><p>For the proved cyclic HGP family, the number of minimum-weight tied triples is 10n and the distance grows. Under independent phase noise p = c n<sup>−1/3</sup>, the exact-tie probability tends to 1 − exp(−10c³), while ideal logical error tends to zero. Under depolarizing noise, the same family has a different exponent, 20c³/27, because a matching X or Z letter occurs with probability p/3. These are family theorems under their stated hypotheses.</p><a class="text-link" href="https://github.com/mertgkduman/adversarial_errors/blob/main/results/degeneracy-size/INFINITE-PAULI-FAMILY.md">Read the Pauli and infinite-family proof ↗</a></div></details>
+</section>
+
+<section id="consistency" class="section">
+ <div class="section-heading"><p class="eyebrow">03 / Marginal consistency</p><h2>How hard is it to assemble<br><em>a valid correction?</em></h2><p>Even exact single-site marginals can point to an invalid combination. The independent-marginal consistency deficit measures the probability of drawing a valid word from their product distribution.</p></div>
+ <div class="two-col align-center">
+  <article><div class="equation block">D<sub>ind</sub> = −log₂ Q(F)</div><p>Here Q independently samples each coordinate from its posterior marginal, and F is the declared target set. Independent proposals require an average of 2<sup>D<sub>ind</sub></sup> attempts before a valid proposal.</p><p>The syndrome-only score and the score conditioned on a selected logical class have different targets and answer different questions. BP beliefs supply a separate diagnostic, not exact posteriors.</p><div class="highlight"><strong>Calibration</strong><span>For uniform flagged erasures, the deficit equals a GF(2) rank expression. Balanced modules give an exact intervention-count law under a targeted hard-pin policy.</span></div><a class="text-link" href="results/phase-consistency/phase-consistency.pdf">Read the full consistency study ↗</a></article>
+  <figure class="figure"><img src="results/phase-consistency/metrics/acceptance-calibration.png" alt="Calibration of exact independent marginal acceptance against structural predictions" loading="lazy"><figcaption>Exact acceptance calibration on controlled examples.</figcaption></figure>
+ </div>
+ <div class="note warn"><b>Where the score stops.</b> Equal static scores can have different intervention utility. On a toric stabilizer state, two syndromes with equal deficit, entropy and mode repair distance had one-coordinate rescue fractions of 0/18 and 7/18. Natural-noise work was not monotone in every score interval.</div>
+</section>
+
+<section id="interventions" class="section alt">
+ <div class="section-heading split-heading"><div><p class="eyebrow">04 / Decoder interventions</p><h2>Changing a path changes<br><em>the posterior seen on it.</em></h2></div><p>Beam conditions on branch decisions, aSCED adds virtual constraints, and PriorTilt reweights priors. Their resulting beliefs are specific to the intervention.</p></div>
+ <div class="story">
+  <div class="story-copy"><p class="tag">AN EXACT BEAM EXAMPLE</p><h3>One correction gained confidence as its class lost mass.</h3><p>After a beam branch pins one bit, the returned physical correction becomes much more probable inside that branch. At the same time, the full logical class containing it occupies a smaller share of the retained distribution.</p><p class="fine">These conditional probabilities refer to the branch. The original physical posterior remains unchanged.</p><a class="text-link" href="https://github.com/mertgkduman/adversarial_errors/blob/main/results/controller-mechanisms/REPORT.md">Explore posterior paths ↗</a></div>
+  <div class="compare"><div class="compare-head"><span>Posterior probability</span><span>Before</span><span>After pin</span></div><div><b>Returned correction</b><strong>41.11%</strong><strong>73.46%</strong></div><div><b>Its full logical class</b><strong>82.92%</strong><strong>74.38%</strong></div><p>Conditioning on Beam's E₃ = 0 branch.</p></div>
+ </div>
+ <div class="two-col image-cards"><figure class="figure"><img src="results/intervention-symmetry/localization-and-horizon.png" alt="Symmetry localization and intervention response at finite update horizons" loading="lazy"><figcaption>Reliability scoring, symmetry and finite-time response. <a href="results/intervention-symmetry/intervention-study.pdf">Study ↗</a></figcaption></figure><figure class="figure"><img src="results/phase-consistency/interventions/interventions.png" alt="Intervention survival and coordinate action utility" loading="lazy"><figcaption>Native controller survival and matched coordinate utility. <a href="results/phase-consistency/phase-consistency.pdf">Study ↗</a></figcaption></figure></div>
+</section>
+
+<section id="baseline" class="section">
+ <div class="section-heading"><p class="eyebrow">05 / Operational stress channel</p><h2>A short baseline.<br><em>Then a chance to recover.</em></h2><p>We tuned symmetric min-sum updates on non-surface codes under depolarizing noise. The empirical stress channel contains physical errors the frozen baseline fails to correct.</p></div>
+ <div class="stat-row four"><div><span>Primary evaluation</span><strong>26,112</strong><small>held-out draws</small></div><div><span>Code instances</span><strong>12</strong><small>color, BB, GB &amp; HGP</small></div><div><span>Shared setting</span><strong>0.8 / 0.25</strong><small>normalization / damping</small></div><div><span>Evaluation horizon</span><strong>10–20</strong><small>sweeps, based on code size</small></div></div>
+ <div class="explorer">
+  <div class="explorer-head"><div><p class="tag">INTERACTIVE RESULTS</p><h3>Inspect a code and physical error rate</h3><p>Held-out primary draws, with the code-specific tuned baseline.</p></div><div class="controls"><label for="code-select">Code</label><select id="code-select"></select><label for="rate-select">Physical error rate</label><select id="rate-select"><option value="2">2%</option><option value="6" selected>6%</option><option value="10">10%</option></select></div></div>
+  <noscript>Interactive results require JavaScript. The complete data are available in <a href="results/short-ms/cells.csv">cells.csv</a> and <a href="results/short-ms/cascades.csv">cascades.csv</a>.</noscript>
+  <div id="explorer-output" aria-live="polite"></div>
+ </div>
+ <div class="note"><b>Why the baseline comes first.</b> Each cascade returns a syndrome-valid baseline result unchanged and calls its rescue only after a syndrome mismatch. Thus every baseline success is retained. Valid wrong-class results also remain unchanged because their logical error is not observable from the syndrome alone.</div>
+ <figure class="figure large"><img src="results/short-ms/short-ms-performance.png" alt="Held-out logical error rates across code instances and performance of baseline-first decoder cascades" loading="lazy"><figcaption>Held-out primary study. Rescue policies use their declared budgets; equal sweep counts do not imply equal runtime. <a href="results/short-ms/short-minsum-stress.pdf">Read the full study ↗</a></figcaption></figure>
+</section>
+
+<section id="archive" class="section archive">
+ <div class="section-heading"><p class="eyebrow">Research archive</p><h2>Follow the evidence.</h2><p>Each study records its code, noise model, decoder conventions, data, and limitations. These links open the complete reports and reproducible artifacts.</p></div>
+ <div class="archive-grid">
+  <a href="results/degeneracy-size/degeneracy-channel.pdf"><span>01 · THEORY &amp; SCALING</span><strong>Degeneracy and logical recovery</strong><small>Proofs, finite-size measurements, BB and HGP families</small><i>↗</i></a>
+  <a href="results/degeneracy-cutoff/degeneracy-cutoff.pdf"><span>02 · DEFINING A CHANNEL</span><strong>Posterior cutoffs and difficulty</strong><small>Consistency, intervention depth and counterexamples</small><i>↗</i></a>
+  <a href="results/tuned-cutoff/tuned-cutoff.pdf"><span>03 · DECODER TUNING</span><strong>Which criteria predict failure?</strong><small>Held-out tuning across BP families</small><i>↗</i></a>
+  <a href="results/intervention-symmetry/intervention-study.pdf"><span>04 · DYNAMICS</span><strong>How interventions resolve ambiguity</strong><small>Reliability scores and finite-horizon behavior</small><i>↗</i></a>
+  <a href="results/phase-consistency/phase-consistency.pdf"><span>05 · EXACT CALIBRATION</span><strong>Marginal consistency and BP work</strong><small>Erasure laws, balanced modules, natural noise</small><i>↗</i></a>
+  <a href="results/depol-stress/depolarizing-stress.pdf"><span>06 · DEPOLARIZING NOISE</span><strong>Replayable symmetric-BP stress sets</strong><small>Symmetry certificates and five interventions</small><i>↗</i></a>
+  <a href="results/short-ms/short-minsum-stress.pdf"><span>07 · BASELINE FIRST</span><strong>Short min-sum and rescue</strong><small>12 codes, held-out tuning, independent confirmation</small><i>↗</i></a>
+  <a href="https://github.com/mertgkduman/adversarial_errors/tree/main/results"><span>DATA &amp; REPRODUCTION</span><strong>Browse the result repository</strong><small>Tables, configurations, commands and checksums</small><i>↗</i></a>
+ </div>
+ <div class="legacy"><div><strong>Original interactive results report</strong><p>The earlier standalone report includes the half-stabilizer traces and diagnostic comparisons. It is a 165 MB standalone HTML file, available to open in your browser or download.</p></div><a class="button secondary" href="original-report.html">Open original report ↗</a></div>
+</section>
+</main>
+<footer><span>Adversarial Errors <span class="muted">/ Quantum decoding research</span></span><a href="https://github.com/mertgkduman/adversarial_errors">Repository ↗</a></footer>
+</body>
+</html>

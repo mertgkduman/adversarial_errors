@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original interactive report | Adversarial Errors</title>
+<link rel="stylesheet" href="assets/research.css">
+</head>
+<body>
+<header class="topbar"><a class="wordmark" href="index.html"><span class="mark">a<span>e</span></span><span>Adversarial Errors<small>Quantum decoding research</small></span></a><a class="repo-link" href="index.html">← Research report</a></header>
+<main class="section" style="max-width:900px">
+<p class="eyebrow">Earlier interactive report</p>
+<h1 style="font-size:clamp(3.2rem,7vw,5rem);margin-top:16px">Half-stabilizer<br><em>decoding results.</em></h1>
+<p style="color:var(--muted);max-width:650px;font-size:1rem;margin:24px 0">The original report is a self-contained 165 MB interactive HTML file. It contains the earlier code-by-code diagnostics, traces and experiments. Opening it can take time and memory.</p>
+<div class="actions"><button id="open-report" class="button primary" type="button">Load interactive report ↗</button><a class="button secondary" href="https://media.githubusercontent.com/media/mertgkduman/adversarial_errors/main/results/adversarial-errors-report.html" download="adversarial-errors-report.html">Download HTML ↓</a></div>
+<p id="load-status" role="status" aria-live="polite" style="color:var(--muted);font-size:.85rem"></p>
+<noscript><p>JavaScript is required to open the report here. Download the HTML file and open it locally.</p></noscript>
+</main>
+<script>
+document.querySelector("#open-report").addEventListener("click", async function () {
+ const status = document.querySelector("#load-status");
+ this.disabled = true; status.textContent = "Loading the original report…";
+ try {
+  const response = await fetch("https://media.githubusercontent.com/media/mertgkduman/adversarial_errors/main/results/adversarial-errors-report.html");
+  if (!response.ok) throw new Error("The report server returned HTTP " + response.status + ".");
+  const chunks = [], reader = response.body.getReader();
+  let received = 0;
+  while (true) {
+   const {done,value} = await reader.read();
+   if (done) break;
+   chunks.push(value); received += value.byteLength;
+   status.textContent = "Loading the original report… " + (received / 1048576).toFixed(1) + " MB received.";
+  }
+  const url = URL.createObjectURL(new Blob(chunks, {type:"text/html;charset=utf-8"}));
+  status.textContent = "Report loaded. Opening…";
+  window.location.href = url;
+ } catch (error) {
+  status.textContent = "The report could not be loaded. You can download it using the link above. " + error.message;
+  this.disabled = false;
+ }
+});
+</script>
+</body>
+</html>
