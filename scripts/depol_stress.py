@@ -9,8 +9,16 @@ import struct
 from time import perf_counter
 import numpy as np
 from adversarial_errors.models import CSSCode
-from phase_natural import code_named
-from run_degeneracy_channel import logical_labels, syndromes
+
+
+def syndromes(code, errors):
+    """Return X-check then Z-check syndrome blocks for native Pauli words."""
+    return np.concatenate(((errors >> 1) @ code.hx.T, (errors & 1) @ code.hz.T), axis=1) & 1
+
+
+def logical_labels(code, paulis):
+    """Return logical commutation labels for native Pauli words."""
+    return np.concatenate(((paulis >> 1) @ code.logical_x.T, (paulis & 1) @ code.logical_z.T), axis=1) & 1
 
 OUT = Path(__file__).resolve().parents[1] / 'results/depol-stress'
 CONFIG = json.loads((OUT / 'config.json').read_text())
@@ -23,6 +31,7 @@ def get_code(name):
     if name == 'bell3':
         h = np.repeat(np.eye(3, dtype=np.uint8), 2, axis=1)
         return CSSCode('bell3', h, h)
+    from phase_natural import code_named
     return code_named(name)
 
 

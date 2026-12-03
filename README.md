@@ -185,3 +185,7 @@ ranks, encoded dimension, and paired logical bases.
 Paulis use the phase-free integer encoding `I=0`, `X=1`, `Z=2`, `Y=3`; multiplication is bitwise XOR.
 
 Odd-weight stabilizer constructions are deliberately deferred until this even-weight baseline is characterized.
+
+## Trapping and absorbing sets
+
+The code-capacity study catalogues small CSS Tanner absorbing sets and balanced generator splits, tests both families with binary SPA and BP4, and measures their overlap with replayable depolarizing stress draws. The report includes exact BB72 and gross weight-three syndrome classes, decoder trajectories, and replay commands. [Study and results](results/tanner-sets/REPORT.md)
