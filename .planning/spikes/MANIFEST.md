@@ -16,6 +16,14 @@ Determine when a diagnostic that localizes half-stabilizer degeneracy also impro
 - Treat adversarial and balanced challenge-set gains as mechanism evidence; promote a selector only after a fresh paired IID confirmation curve under the target channel.
 - Use paired rescue/regression counts and an exact paired test as the primary selector-comparison endpoint.
 
+### qldpc-tanner-sets
+Study small Tanner subgraphs as candidates for decoder failures and relate their structure to the half-stabilizer and operational stress experiments.
+
+**Requirements**
+
+- Apply the binary structural definitions to the ordered CSS sector graph and record BP4 outcomes separately.
+- Keep exact bounded counts, sampled decoder outcomes, and natural-channel denominators identifiable.
+
 ## Spikes
 
 | # | Idea | Name | Type | Validates | Verdict | Tags |
@@ -25,3 +33,4 @@ Determine when a diagnostic that localizes half-stabilizer degeneracy also impro
 | 002b | diagnostic-beam-transfer | Archived failure replay | comparison | Given reconstructed paper-policy failures, when all selectors replay identical hard errors with full path capture, then structured transfer missed by uniform supports can be exposed. | VALIDATED | beam, hard-errors, replay, comparison |
 | 003 | diagnostic-beam-transfer | 4D-toric L=3 scale control | standard | Given the strong L=2 message-sign result, when the same mechanism is tested on L=3 challenge errors, then a family effect can be distinguished from a small-lattice artifact. | INVALIDATED | toric, scaling, beam |
 | 004 | diagnostic-beam-transfer | Paired rate-curve confirmation design | standard | Given selectors surviving the challenge screen, when independent paired IID streams descend through the suppression regime, then winner consistency can be confirmed with adequate failures and discordant outcomes. | INVALIDATED | iid, rates, confirmation |
+| 005 | qldpc-tanner-sets | [QLDPC Tanner sets](005-qldpc-tanner-sets/README.md) | standard | Exact bounded structure and full-graph decoder probes establish a feasible comparison. | VALIDATED | qldpc, tanner, bp4 |
