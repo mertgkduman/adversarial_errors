@@ -8,7 +8,7 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 
 **Phase Numbering:**
 
-- Integer phases 1–3 cover the release. Phases 4–16 cover degeneracy research.
+- Integer phases 1–3 cover the release. Phases 4–17 cover degeneracy research.
 - Decimal phases: Urgent insertions, if required
 
 - [ ] **Phase 1: Binary Adversarial Trace MVP** - Run a half-stabilizer experiment end to end on validated surface and color codes with binary BP and quantitative trace diagnostics.
@@ -35,6 +35,8 @@ The v1 roadmap delivers the experiment vertically: first a complete binary-BP pa
 - [x] **Phase 15: Short min-sum and baseline-first physical-error stress channels**
 
 - [x] **Phase 16: Public research results and GitHub Pages**
+
+- [x] **Phase 17: QLDPC trapping and absorbing sets** (completed 2026-12-03)
 
 ## Phase Details
 
@@ -106,7 +108,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 → 7 → 8.
+The release sequence is 1 → 2 → 3. Phases 4–17 are research phases.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -196,3 +198,17 @@ The release sequence is 1 → 2 → 3. The research sequence is 4 → 5 → 6 �
 ### Phase 16. Public research results and GitHub Pages
 
 1/1 plan complete. [Plan](phases/16-public-research-report/16-PLAN.md) · [Verification](phases/16-public-research-report/16-VERIFICATION.md) · [Published report](https://mertgkduman.github.io/adversarial_errors/)
+
+### Phase 17: QLDPC trapping and absorbing sets
+
+**Goal:** Catalogue bounded CSS Tanner absorbing sets and generator splits, measure full-graph binary BP and BP4 trajectories, and quantify their overlap with operational stress draws.
+
+**Requirements:** TAN-01, TAN-02, TAN-03
+**Depends on:** Phase 14
+**Plans:** 3/3 plans complete
+
+- [x] 17-01-PLAN.md — Exact structural enumeration and independent graph fixtures.
+- [x] 17-02-PLAN.md — Inducing subsets, matched controls, and full decoder traces.
+- [x] 17-03-PLAN.md — Verified archive overlap and research findings.
+
+[Spike](spikes/005-qldpc-tanner-sets/README.md) · [Report](../results/tanner-sets/REPORT.md) · [Verification](phases/17-qldpc-trapping-and-absorbing-sets/17-VERIFICATION.md)

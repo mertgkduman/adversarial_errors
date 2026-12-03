@@ -72,6 +72,12 @@
 - **EXTD-01**: Researcher can construct and study adversarial errors for odd-weight stabilizer codes.
 - **EXTD-02**: Researcher can run phenomenological and circuit-level repeated-syndrome experiments.
 
+## Phase 17 research requirements
+
+- **TAN-01**: Enumerate and verify bounded CSS sector structures and balanced generator splits.
+- **TAN-02**: Compare finite-horizon binary SPA and BP4 dynamics on selected structures, inducing subsets, and matched controls.
+- **TAN-03**: Replay archived depolarizing cohorts and report structural coverage with operational hard-event denominators.
+
 ## Out of Scope
 
 | Feature | Reason |
@@ -118,6 +124,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EXPR-03 | Phase 3 | Pending |
 | EXPR-04 | Phase 3 | Pending |
 | EXPR-05 | Phase 3 | Pending |
+| TAN-01 | Phase 17 | Complete |
+| TAN-02 | Phase 17 | Complete |
+| TAN-03 | Phase 17 | Complete |
 
 **Coverage:**
 

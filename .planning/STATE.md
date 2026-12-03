@@ -3,17 +3,17 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Binary Adversarial Trace MVP
 status: verifying
-stopped_at: Degeneracy research phases 04–16 complete. Release Phase 01 awaits verification.
-last_updated: "2026-12-02T20:21:27.331558+00:00"
-last_activity: 2026-12-02
-last_activity_desc: Published the research results and interactive GitHub Pages report
-state_head: 39072867029eccd7f9abd383133581ddf57f4ca6
+stopped_at: Degeneracy research phases 04–17 complete. Release Phase 01 awaits verification.
+last_updated: "2026-12-03T20:27:07.113Z"
+last_activity: 2026-12-03
+last_activity_desc: Completed the QLDPC trapping and absorbing sets study
+state_head: 43a7f201859588d9d2bd8a3f8386421f63c069c7
 progress:
-  total_phases: 16
-  completed_phases: 13
-  total_plans: 15
-  completed_plans: 15
-  percent: 81
+  total_phases: 17
+  completed_phases: 14
+  total_plans: 18
+  completed_plans: 18
+  percent: 82
 ---
 
 # Project State
@@ -30,11 +30,13 @@ See: .planning/PROJECT.md (updated 2026-10-11)
 Phase: 01 — Binary Adversarial Trace MVP
 Plan: 2 of 2 executed
 Status: Ready for release verification
-Last activity: 2026-12-02 — Published the research report on GitHub Pages.
+Last activity: 2026-12-03 — Completed the QLDPC trapping and absorbing sets study
 
-Progress: [████████░░] 81%
+Progress: [████████░░] 82%
 
 ## Completed Degeneracy Research
+
+Phase 17 catalogued CSS Tanner absorbing sets, tested their inducing subsets and generator halves under binary SPA and BP4, and replayed 44,416 archived stress draws. [Report](../results/tanner-sets/REPORT.md) · [Verification](phases/17-qldpc-trapping-and-absorbing-sets/17-VERIFICATION.md)
 
 Phase 16 published the theory, experiments and interactive code-rate results on [GitHub Pages](https://mertgkduman.github.io/adversarial_errors/). [Verification](phases/16-public-research-report/16-VERIFICATION.md)
 
@@ -58,7 +60,7 @@ The extension adds 580,608 homogeneous IID shots, 18,432 certified near-tie tria
 
 **Velocity:**
 
-- Total plans completed: 5
+- Total plans completed: 8
 - Average duration: —
 - Total execution time: 0.0 hours
 
@@ -71,6 +73,7 @@ The extension adds 580,608 homogeneous IID shots, 18,432 certified near-tie tria
 | 6 | 1 | - | - |
 | 7 | 1 | - | - |
 | 8 | 1 | - | - |
+| 17 | 3 | - | - |
 
 **Recent Trend:** No execution data yet.
 **Per-Plan Metrics:**
@@ -81,6 +84,10 @@ The extension adds 580,608 homogeneous IID shots, 18,432 certified near-tie tria
 | Phase 01 P02 | 11 min | 2 tasks | 7 files |
 
 ## Accumulated Context
+
+### Roadmap Evolution
+
+- Phase 17 added and completed the QLDPC trapping and absorbing sets study.
 
 ### Decisions
 
@@ -182,5 +189,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-10-15T01:09:36.776Z
-Stopped at: Degeneracy research phases 04–16 complete. Release Phase 01 awaits verification.
+Stopped at: Phase 17 complete, ready to plan Phase 1
 Resume file: None

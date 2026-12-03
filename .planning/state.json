@@ -42,12 +42,57 @@
       "number": "8",
       "name": "High-resolution posterior-similarity rates",
       "status": "complete"
+    },
+    {
+      "number": "9",
+      "name": "Code-capacity size scaling of the degeneracy channel",
+      "status": "complete"
+    },
+    {
+      "number": "10",
+      "name": "Decoder intervention symmetry",
+      "status": "complete"
+    },
+    {
+      "number": "11",
+      "name": "Degeneracy cutoff and decoding difficulty",
+      "status": "complete"
+    },
+    {
+      "number": "12",
+      "name": "Tune decoders and reassess failure criteria",
+      "status": "complete"
+    },
+    {
+      "number": "13",
+      "name": "Independent marginal consistency and native intervention difficulty",
+      "status": "complete"
+    },
+    {
+      "number": "14",
+      "name": "Replayable depolarizing stress channels",
+      "status": "complete"
+    },
+    {
+      "number": "15",
+      "name": "Short min-sum and baseline-first physical-error stress channels",
+      "status": "complete"
+    },
+    {
+      "number": "16",
+      "name": "Public research results and GitHub Pages",
+      "status": "complete"
+    },
+    {
+      "number": "17",
+      "name": "QLDPC trapping and absorbing sets",
+      "status": "complete"
     }
   ],
   "next": {
     "command": "/gsd:progress --next",
     "label": "Advance to the next step (verify)",
-    "reason": "Release Phase 01 is ready to verify. Research phases 04–08 are complete."
+    "reason": "Release Phase 01 is ready for verification. Research phases 04–17 are complete."
   },
-  "updated_at": "2026-11-25T03:17:22.921Z"
+  "updated_at": "2026-12-03T20:27:07.262Z"
 }
