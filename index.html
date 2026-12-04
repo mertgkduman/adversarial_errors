@@ -11,12 +11,14 @@
 <link rel="stylesheet" href="assets/research.css">
 <script defer src="assets/research-data.js"></script>
 <script defer src="assets/research.js"></script>
+<script defer src="assets/tanner-data.js"></script>
+<script defer src="assets/tanner.js"></script>
 </head>
 <body>
 <header class="topbar">
   <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">a<span>e</span></span><span>Adversarial Errors<small>Quantum decoding research</small></span></a>
   <nav aria-label="Main navigation">
-    <a href="#theory">Theory</a><a href="#evidence">Evidence</a><a href="#interventions">Interventions</a><a href="#baseline">Stress channel</a>
+    <a href="#theory">Theory</a><a href="#evidence">Evidence</a><a href="#interventions">Interventions</a><a href="#baseline">Stress channel</a><a href="#tanner-sets">Tanner sets</a>
   </nav>
   <a class="repo-link" href="https://github.com/mertgkduman/adversarial_errors">GitHub <span aria-hidden="true">↗</span></a>
 </header>
@@ -26,7 +28,7 @@
     <p class="eyebrow">Research report · quantum error correction</p>
     <h1>Stabilizer degeneracy and belief-propagation decoding</h1>
     <p class="hero-lede">This project investigates the relationship between posterior degeneracy and the performance of belief-propagation (BP) decoders for quantum error-correcting codes. It characterizes physical representatives within stabilizer-equivalent classes, their scaling with code size, and the effects of decoder interventions on syndrome validity and logical recovery.</p><p class="hero-methods">The analysis combines asymptotic proofs, exact posterior enumeration, and code-capacity experiments under independent phase and depolarizing noise. Results include controlled stabilizer-state experiments and studies of encoded surface, bivariate-bicycle (BB), generalized-bicycle (GB), hypergraph-product (HGP), and color codes.</p>
-    <div class="actions"><a class="button primary" href="#theory">Research findings <span>↓</span></a><a class="button secondary" href="#archive">Reports and data <span>↗</span></a></div>
+    <div class="actions"><a class="button primary" href="#theory">Research findings <span>↓</span></a><a class="button secondary" href="#tanner-sets">Tanner sets <span aria-hidden="true">↓</span></a><a class="button secondary" href="#archive">Reports and data <span>↗</span></a></div>
   </div>
   <aside class="hero-figure research-scope" aria-labelledby="scope-title">
     <p class="tag">RESEARCH SCOPE</p><h2 id="scope-title">Physical and logical decoding</h2>
@@ -94,6 +96,69 @@
  <figure class="figure large"><img src="results/short-ms/short-ms-performance.png" alt="Held-out logical error rates across code instances and performance of baseline-first decoder cascades" loading="lazy"><figcaption>Held-out primary study. Rescue policies use their declared budgets; equal sweep counts do not imply equal runtime. <a href="results/short-ms/short-minsum-stress.pdf">Read the full study ↗</a></figcaption></figure>
 </section>
 
+<section id="tanner-sets" class="section alt" aria-labelledby="tanner-title">
+ <div class="section-heading">
+  <h2 id="tanner-title">Trapping and absorbing sets</h2>
+  <p>An absorbing set has more even- than odd-degree neighboring checks at every variable in its induced Tanner subgraph. The study links exact CSS graph structure to binary SPA and BP4 trajectories and to replayed code-capacity depolarizing errors.</p>
+ </div>
+ <noscript><p>Enable JavaScript to explore the charts. The study report below includes the same results and replay instructions.</p></noscript>
+ <p id="tanner-load-error" hidden>The chart data could not be loaded. <a href="results/tanner-sets/REPORT.md" download>Download the study report</a>.</p>
+ <div class="tanner-stack" id="tanner-explorer" hidden>
+  <article class="explorer" aria-labelledby="tanner-catalogue-title">
+   <div class="explorer-head">
+    <div><h3 id="tanner-catalogue-title">Absorbing-set catalogue</h3><p>All connected supports through four variables in the selected CSS error sector.</p></div>
+    <div class="controls tanner-controls">
+     <label for="tanner-code">Code</label><select id="tanner-code"></select>
+     <label for="tanner-sector">Error sector</label><select id="tanner-sector"></select>
+    </div>
+   </div>
+   <div id="tanner-catalogue" aria-live="polite"></div>
+  </article>
+  <article class="explorer" aria-labelledby="tanner-trace-title">
+   <div class="explorer-head">
+    <div><h3 id="tanner-trace-title">Decoder trajectories</h3><p>Binary SPA and BP4 see the same pure Pauli error and target syndrome.</p><p id="tanner-settings"></p></div>
+    <div class="controls tanner-controls"><label for="tanner-case">Sampled error</label><select id="tanner-case"></select></div>
+   </div>
+   <p id="tanner-case-status" class="tanner-sr-only" role="status"></p>
+   <div id="tanner-case-detail"></div>
+   <div class="tanner-chart-grid">
+    <figure class="tanner-chart">
+     <figcaption>Unsatisfied checks</figcaption>
+     <canvas id="tanner-residual" role="img" aria-describedby="tanner-trace-table-label" aria-label="Residual syndrome weight by sweep for binary SPA and BP4"></canvas>
+    </figure>
+    <figure class="tanner-chart">
+     <figcaption>Correction weight</figcaption>
+     <canvas id="tanner-weight" role="img" aria-describedby="tanner-trace-table-label" aria-label="Number of nonidentity Paulis in the hard decision by sweep for binary SPA and BP4"></canvas>
+    </figure>
+   </div>
+   <div class="tanner-legend" aria-label="Trajectory chart series"><span><i class="tanner-key binary"></i>Binary SPA</span><span><i class="tanner-key pauli"></i>BP4</span></div>
+   <div class="tanner-sweep">
+    <label for="tanner-sweep">Inspect sweep <output for="tanner-sweep" id="tanner-sweep-number"></output></label>
+    <input type="range" id="tanner-sweep" min="1" max="20" value="3">
+    <div id="tanner-sweep-detail"></div>
+   </div>
+   <details class="details tanner-details">
+    <summary id="tanner-trace-table-label">Localization and sweep data</summary>
+    <div class="table-wrap" id="tanner-diagnostics"></div>
+    <div class="table-wrap" id="tanner-trace-table"></div>
+   </details>
+  </article>
+  <article class="explorer" aria-labelledby="tanner-stress-title">
+   <div class="explorer-head">
+    <div><h3 id="tanner-stress-title">Overlap with operational stress draws</h3><p>A hard draw left every decoder in the archived portfolio without a syndrome-valid candidate.</p></div>
+    <div class="controls tanner-controls">
+     <label for="tanner-stream">Draw cohort</label><select id="tanner-stream"><option value="fresh">Fresh BB IID</option><option value="test">Primary IID</option><option value="plant">Planted halves</option></select>
+     <label for="tanner-cell">Code and rate</label><select id="tanner-cell"></select>
+     <label for="tanner-feature">Structure</label><select id="tanner-feature"><option value="positive_absorbing">Positive-syndrome absorbing set</option><option value="generator_half">Generator half</option><option value="zero_absorbing">Zero-syndrome absorbing set</option></select>
+    </div>
+   </div>
+   <div id="tanner-stress" aria-live="polite"></div>
+   <p class="explainer">A whole-support match uses the entire X or Z projection. A component match uses one complete connected component. A contained match also includes motifs within larger components. These quantities describe overlap across physical draws.</p>
+  </article>
+ </div>
+ <p class="tanner-sources"><a class="text-link" href="results/tanner-sets/REPORT.md" download>Methods and findings ↓</a><a class="text-link" href="results/tanner-sets/three-three.json">Exact BB competitors ↗</a><a class="text-link" href="results/tanner-sets/stress-overlap.json">Stress replay counts ↗</a></p>
+</section>
+
 <section id="archive" class="section archive">
  <div class="section-heading"><p class="eyebrow">Research archive</p><h2>Reports and reproducibility</h2><p>The reports document code constructions, noise models, decoder configurations, evaluation procedures, results, and limitations. Supporting tables and reproducibility records are available in the repository.</p></div>
  <div class="archive-grid">
@@ -104,6 +169,7 @@
   <a href="results/phase-consistency/phase-consistency.pdf"><span>05 · EXACT CALIBRATION</span><strong>Marginal consistency and BP work</strong><small>Erasure laws, balanced modules, natural noise</small><i>↗</i></a>
   <a href="results/depol-stress/depolarizing-stress.pdf"><span>06 · DEPOLARIZING NOISE</span><strong>Replayable symmetric-BP stress sets</strong><small>Symmetry certificates and five interventions</small><i>↗</i></a>
   <a href="results/short-ms/short-minsum-stress.pdf"><span>07 · BASELINE FIRST</span><strong>Short min-sum and rescue</strong><small>12 codes, held-out tuning, independent confirmation</small><i>↗</i></a>
+  <a href="#tanner-sets"><strong>Trapping and absorbing sets</strong><small>Exact Tanner motifs, decoder trajectories and stress overlap</small><i>↗</i></a>
   <a href="https://github.com/mertgkduman/adversarial_errors/tree/main/results"><span>DATA &amp; REPRODUCTION</span><strong>Research data repository</strong><small>Tables, configurations, commands and checksums</small><i>↗</i></a>
  </div>
  <div class="legacy"><div><strong>Original interactive results report</strong><p>The earlier standalone report includes the half-stabilizer traces and diagnostic comparisons. It is a 165 MB standalone HTML file, available to open in your browser or download.</p></div><a class="button secondary" href="original-report.html">Open original report ↗</a></div>

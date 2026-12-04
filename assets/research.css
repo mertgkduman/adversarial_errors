@@ -16,3 +16,58 @@
 .paper-card h3,.story-copy h3{line-height:1.15}
 @media(max-width:850px){.hero h1{font-size:clamp(3.1rem,8vw,4.3rem)}}
 @media(max-width:560px){.hero h1{font-size:3.1rem}.research-scope{padding:25px}.section-heading h2{font-size:2.65rem}}
+
+/* Tanner-set catalogue and decoder plots */
+.tanner-stack:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.tanner-stack>.explorer{min-width:0}
+#tanner-sets .section-heading h2,#tanner-sets .explorer-head h3{margin-top:0}
+.tanner-controls select{max-width:min(18rem,100%);min-width:0;width:100%}
+.tanner-controls{grid-template-columns:max-content minmax(0,1fr)}
+.tanner-results{display:flex;flex-wrap:wrap;gap:14px 24px;margin:20px 0;color:var(--muted);font-size:.8rem}
+.tanner-results b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tanner-catalogue-bars,.tanner-stress-bars{display:grid;gap:12px;margin-top:18px}
+.tanner-catalogue-row{display:grid;grid-template-columns:4rem minmax(0,1fr) 4rem;gap:12px;align-items:center;font-size:.82rem}
+.tanner-unit{color:var(--muted);font-size:.73rem;margin:16px 0 5px}
+.tanner-unit strong{color:var(--ink)}
+.tanner-track{background:#edf1ef;height:10px;border-radius:2px}
+.tanner-track span{display:block;height:100%;width:var(--coverage);background:#19746b;border-radius:2px}
+.tanner-track .zero{background:#707c9b}
+.tanner-track .all{background:#557f9b}
+.tanner-value{text-align:right;font-variant-numeric:tabular-nums}
+.tanner-insight{background:#e9f2ee;border-left:3px solid #72aa97;margin:22px 0 0;padding:12px 15px;font-size:.83rem}
+.tanner-case-meta{margin:16px 0;color:var(--muted);font-size:.83rem}
+.tanner-case-meta b{color:var(--ink)}
+.tanner-competitors{margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}
+.tanner-competitor{background:#f7f4ec;border:1px solid #e7e1d7;padding:6px 11px;border-radius:4px;font-size:.76rem}
+.tanner-competitor strong{font-variant-numeric:tabular-nums;margin-left:4px}
+.tanner-competitor.injected{border-color:#a5c8b6;background:#e8f1ed}
+.tanner-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.tanner-chart{margin:0;padding:12px 12px 2px;background:#f9fbfa;border:1px solid var(--line);border-radius:5px}
+.tanner-chart figcaption{font-weight:700;color:var(--ink);font-size:.78rem;margin-left:4px}
+.tanner-chart canvas{display:block;width:100%;height:205px}
+.tanner-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 25px;font-size:.77rem;color:var(--muted);margin-top:8px}
+.tanner-legend i{display:inline-block;width:18px;margin-right:6px;vertical-align:middle;border-bottom:3px solid #10776c}
+.tanner-legend .pauli{border-bottom:3px dashed #aa4b37}
+.tanner-legend .all{border-bottom-color:#557f9b}
+.tanner-legend .hard{border-bottom-color:#19746b}
+.tanner-sweep{display:grid;grid-template-columns:max-content minmax(8rem,1fr);gap:6px 14px;align-items:center;margin-top:16px;font-size:.81rem}
+.tanner-sweep label{font-weight:700}
+.tanner-sweep output{min-width:2ch;display:inline-block;font-variant-numeric:tabular-nums}
+.tanner-sweep input{width:100%;accent-color:var(--teal);margin:0}
+#tanner-sweep-detail{grid-column:1/-1;color:var(--muted)}
+.tanner-details{margin-top:16px}
+.tanner-details summary::after{content:"+";color:var(--teal)}
+.tanner-details[open] summary::after{content:"−"}
+.tanner-details .table-wrap{margin-top:8px}
+.tanner-stress-measure{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:12px;align-items:center}
+.tanner-stress-measure h4{margin:0;font-size:.8rem}
+.tanner-stress-pair{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:5px 12px;align-items:center;font-size:.74rem}
+.tanner-stress-pair .tanner-value{white-space:nowrap}
+.tanner-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tanner-sources{display:flex;flex-wrap:wrap;gap:0 22px}
+@media(max-width:680px){
+  .tanner-chart-grid{grid-template-columns:1fr}
+  .tanner-chart canvas{height:182px}
+  .tanner-stress-measure{grid-template-columns:1fr;gap:4px}
+  .tanner-stress-bars{gap:16px}
+}
