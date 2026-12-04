@@ -178,6 +178,7 @@ None.
 | 261127-ooo | Prove joint logical-risk and degeneracy scaling | 2026-11-27 | [Results](../results/degeneracy-size/JOINT-SCALING.md) | [261127-ooo](./quick/261127-ooo-prove-joint-physical-degeneracy-and-idea/) |
 | 261127-ppi | Prove infinite HGP and non-CSS Pauli scaling | 2026-11-27 | [Results](../results/degeneracy-size/INFINITE-PAULI-FAMILY.md) | [261127-ppi](./quick/261127-ppi-prove-an-infinite-hypergraph-product-coe/) |
 | 261127-q1i | Typeset the degeneracy-channel theory manuscript | 2026-11-27 | [PDF](../results/degeneracy-size/degeneracy-channel.pdf) | [261127-q1i](./quick/261127-q1i-write-and-typeset-a-coherent-manuscript-/) |
+| 261203-sxt | Add Tanner-set visualizations to the HTML research report | 2026-12-03 | e52b20d | [261203-sxt](./quick/261203-sxt-visualize-the-tanner-set-study-in-the-re/) |
 
 ## Deferred Items
 
